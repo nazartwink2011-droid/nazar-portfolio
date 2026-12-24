@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShineLab — Студія детейлінгу, полірування та хімчистки авто</title>
+    <meta name="description" content="Преміальний догляд за авто: глибока хімчистка салону, відновлювальне полірування кузова, кераміка 9H та антигравійна бронеплівка.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: #080c0a; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+        .header { border-bottom: 1px solid #16261f; padding: 18px 0; position: sticky; top: 0; background: rgba(8,12,10,0.94); backdrop-filter: blur(8px); z-index: 50; }
+        .header-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .logo { font-size: 23px; font-weight: 900; color: #fff; text-decoration: none; }
+        .logo span { color: #10b981; }
+        .phone { color: #10b981; font-weight: 700; text-decoration: none; }
+        .hero { padding: 74px 0 64px; background: radial-gradient(circle at top right, rgba(16,185,129,0.16), transparent 55%); border-bottom: 1px solid #16261f; }
+        .tag { display: inline-block; background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.3); padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+        h1 { font-size: 44px; line-height: 1.15; max-width: 720px; margin-bottom: 16px; }
+        .sub { color: #94a3b8; font-size: 18px; max-width: 600px; margin-bottom: 28px; }
+        .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; cursor: pointer; border: none; font-family: inherit; }
+        .btn-green { background: #10b981; color: #05130d; }
+        .section { padding: 64px 0; }
+        h2 { font-size: 32px; margin-bottom: 8px; }
+        .sec-sub { color: #94a3b8; margin-bottom: 28px; }
+        .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+        .tab-btn { padding: 11px 20px; border-radius: 10px; border: 1px solid #1f352b; background: #0f1714; color: #cbd5e1; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .tab-btn.active { background: #10b981; color: #05130d; border-color: #10b981; }
+        .pkg-box { background: #0f1714; border: 1px solid #1f352b; border-radius: 16px; padding: 30px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
+        .pkg-price { font-size: 42px; font-weight: 900; color: #34d399; margin: 8px 0 16px; }
+        .pkg-list { list-style: none; color: #cbd5e1; }
+        .pkg-list li { margin-bottom: 8px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .card { background: #0f1714; border: 1px solid #1f352b; border-radius: 14px; padding: 24px; }
+        .card h3 { margin-bottom: 8px; font-size: 19px; }
+        .card p { color: #94a3b8; font-size: 15px; }
+        .form-wrap { background: #0f1714; border: 1px solid #1f352b; border-radius: 16px; padding: 30px; max-width: 540px; }
+        .form-wrap input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #1f352b; background: #080c0a; color: #fff; font-size: 15px; }
+        .ok { display: none; margin-top: 12px; color: #34d399; font-weight: 600; }
+        .footer { border-top: 1px solid #16261f; padding: 24px 0; color: #64748b; font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .footer a { color: #34d399; text-decoration: none; }
+        @media (max-width: 768px) {
+            h1 { font-size: 29px; }
+            .pkg-box, .grid-3 { grid-template-columns: 1fr; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-row">
+            <a href="#" class="logo">Shine<span>Lab</span></a>
+            <a href="tel:+380671871607" class="phone">+380 67 187 16 07</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="tag">✨ Преміальний детейлінг та хімчистка авто</span>
+            <h1>Повернемо вашому авто стан нового з салону за 1–2 дні</h1>
+            <p class="sub">Глибока хімчистка з розбором, дзеркальне полірування кузова, нанокераміка 9H та захист фар бронеплівкою.</p>
+            <a href="#packages" class="btn btn-green">Обрати пакет догляду</a>
+        </div>
+    </section>
+
+    <section id="packages" class="section">
+        <div class="container">
+            <h2>Пакети детейлінгу</h2>
+            <p class="sec-sub">Клікніть на пакет, щоб переглянути склад робіт і вартість</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-pkg="clean">🧼 Повна хімчистка</button>
+                <button class="tab-btn" data-pkg="polish">💎 Полірування + Віск</button>
+                <button class="tab-btn" data-pkg="ceramic">🛡️ Комплекс + Кераміка 9H</button>
+            </div>
+
+            <div class="pkg-box">
+                <div>
+                    <h3 id="pkgTitle" style="font-size:24px; margin-bottom:12px;">Глибока хімчистка салону + Озонація</h3>
+                    <ul class="pkg-list" id="pkgList">
+                        <li>✓ Делікатна чистка сидінь, стелі, підлоги та дверних карт</li>
+                        <li>✓ Гіпоалергенна німецька хімія KochChemie</li>
+                        <li>✓ Повне сушіння та усунення запахів озоном</li>
+                    </ul>
+                </div>
+                <div style="text-align:center;">
+                    <span style="color:#94a3b8; font-size:14px;">Вартість пакету:</span>
+                    <div class="pkg-price" id="pkgPrice">від 3 500 грн</div>
+                    <a href="#book" class="btn btn-green" id="choosePkgBtn">Забронювати бокс</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Безпечне світло та хімія</h3>
+                    <p>Працюємо під професійним детейлінг-освітленням — не пропускаємо жодної подряпини чи плями.</p>
+                </div>
+                <div class="card">
+                    <h3>Фото «До / Після»</h3>
+                    <p>Надсилаємо детальний фото- та відеозвіт кожного етапу роботи у ваш Telegram або Viber.</p>
+                </div>
+                <div class="card">
+                    <h3>Гарантія на покриття</h3>
+                    <p>Керамічний захист зберігає гідрофобний ефект і глибокий блиск кузова до 18 місяців.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="book" class="section" style="border-top:1px solid #16261f;">
+        <div class="container">
+            <h2>Запис у бокс ShineLab</h2>
+            <p class="sec-sub">Залиште контакти — узгодимо зручний день та точну ціну під ваше авто</p>
+            <div class="form-wrap">
+                <form id="detailForm">
+                    <input type="text" id="dName" placeholder="Ваше ім'я" required>
+                    <input type="tel" id="dPhone" placeholder="+380 ..." required>
+                    <input type="text" id="dPkg" value="Глибока хімчистка салону (від 3 500 грн)">
+                    <button type="submit" class="btn btn-green" style="width:100%;">Відправити заявку</button>
+                    <div class="ok" id="dOk">✅ Заявку відправлено майстру детейлінгу!</div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="container footer">
+        <span>© 2026 ShineLab Detailing Studio</span>
+        <a href="../index.html">← Повернутися до портфоліо розробника</a>
+    </footer>
+
+    <script>
+        const packages = {
+            clean: {
+                title: "Глибока хімчистка салону + Озонація",
+                price: "від 3 500 грн",
+                items: [
+                    "✓ Делікатна чистка сидінь, стелі, підлоги та дверних карт",
+                    "✓ Гіпоалергенна німецька хімія KochChemie",
+                    "✓ Повне сушіння та усунення запахів озоном"
+                ]
+            },
+            polish: {
+                title: "Відновлювальне полірування кузова + Твердий віск",
+                price: "від 5 500 грн",
+                items: [
+                    "✓ Усунення до 90% павутинки та дрібних подряпин",
+                    "✓ Глибока очистка лаку глиною та знежирення",
+                    "✓ Нанесення захисного преміум-воску на 6 місяців"
+                ]
+            },
+            ceramic: {
+                title: "Повний Детейлінг + Нанокераміка 9H (2 шари)",
+                price: "від 11 000 грн",
+                items: [
+                    "✓ Багатоетапне дзеркальне полірування кузова та фар",
+                    "✓ Нанесення 2 шарів кераміки 9H з потужним гідрофобом",
+                    "✓ Консервація пластику та шкіри в салоні у подарунок"
+                ]
+            }
+        };
+
+        const titleEl = document.getElementById("pkgTitle");
+        const priceEl = document.getElementById("pkgPrice");
+        const listEl = document.getElementById("pkgList");
+        const inputEl = document.getElementById("dPkg");
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                const p = packages[btn.dataset.pkg];
+                titleEl.textContent = p.title;
+                priceEl.textContent = p.price;
+                listEl.innerHTML = p.items.map((i) => `<li>${i}</li>`).join("");
+                inputEl.value = `${p.title} (${p.price})`;
+            });
+        });
+
+        document.getElementById("detailForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const res = await fetch("/api/lead", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    source: "✨ ShineLab Detailing (Демо №3)",
+                    name: document.getElementById("dName").value,
+                    phone: document.getElementById("dPhone").value,
+                    car: inputEl.value
+                })
+            });
+            const data = await res.json();
+            if (data.ok) {
+                document.getElementById("dOk").style.display = "block";
+                e.target.reset();
+            }
+        });
+    </script>
+</body>
+</html>
