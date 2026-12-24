@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СТО «Авторем» Одеса — Ремонт та обслуговування авто на Молдаванці</title>
+    <meta name="description" content="СТО Авторем в Одесі (вул. Геннадія Афанасьєва / Ген. Цвєтаєва, 3/5). Діагностика та ремонт іномарок, ходова, двигуни, ТО, автоелектрик.">
+    <meta property="og:title" content="СТО «Авторем» — Автосервіс у м. Одеса">
+    <meta property="og:description" content="Професійний ремонт та обслуговування іномарок. Запис онлайн та за телефоном (068) 677-47-47.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: #0a0e17; color: #f1f5f9; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+        /* Шапка */
+        .header { background: rgba(10, 14, 23, 0.94); border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 12px; }
+        .logo { font-size: 23px; font-weight: 900; color: #fff; text-decoration: none; letter-spacing: 0.5px; }
+        .logo span { color: #ef4444; }
+        .nav { display: flex; gap: 26px; }
+        .nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; }
+        .nav a:hover { color: #ef4444; }
+        .header-phone { color: #fff; background: #ef4444; padding: 8px 14px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 14px; white-space: nowrap; }
+
+        /* Перший екран */
+        .hero { padding: 72px 0 64px; background: radial-gradient(circle at top right, rgba(239, 68, 68, 0.16), transparent 55%); border-bottom: 1px solid #1e293b; }
+        .badge { display: inline-block; background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+        h1 { font-size: 44px; line-height: 1.15; max-width: 740px; margin-bottom: 16px; }
+        .hero-sub { color: #94a3b8; font-size: 18px; max-width: 640px; margin-bottom: 30px; }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 42px; }
+        .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; font-family: inherit; border: none; text-align: center; transition: transform 0.15s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-red { background: #ef4444; color: #fff; }
+        .btn-dark { background: #141c2b; color: #f1f5f9; border: 1px solid #2d3b55; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 640px; }
+        .stat { background: #131a29; border: 1px solid #222e45; padding: 14px 16px; border-radius: 12px; }
+        .stat strong { display: block; font-size: 20px; color: #ef4444; }
+        .stat span { font-size: 13px; color: #94a3b8; }
+
+        /* Секції */
+        .section { padding: 66px 0; }
+        .section-alt { background: #0e1320; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b; }
+        .sec-title { font-size: 32px; margin-bottom: 8px; }
+        .sec-sub { color: #94a3b8; margin-bottom: 34px; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .card { background: #131a29; border: 1px solid #222e45; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { font-size: 19px; margin-bottom: 10px; }
+        .card p { color: #94a3b8; font-size: 15px; margin-bottom: 16px; }
+        .price { color: #f87171; font-weight: 700; font-size: 16px; }
+
+        /* Контакти */
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+        .contacts-box { background: #131a29; border: 1px solid #222e45; border-radius: 14px; padding: 26px; }
+        .c-item { margin-bottom: 18px; }
+        .c-label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 4px; }
+        .phones-list { display: flex; flex-direction: column; gap: 6px; }
+        .phone-link { color: #f87171; font-size: 21px; font-weight: 800; text-decoration: none; }
+        .c-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+        .map-wrap { border-radius: 14px; overflow: hidden; border: 1px solid #222e45; min-height: 400px; }
+        .map-wrap iframe { width: 100% !important; height: 100% !important; min-height: 400px; border: 0; display: block; }
+
+        /* Плашка демо-прототипу */
+        .demo-banner { background: #172033; border-top: 1px solid #2d3b55; padding: 18px 0; text-align: center; font-size: 14px; color: #cbd5e1; }
+        .demo-banner a { color: #38bdf8; font-weight: 700; text-decoration: none; }
+
+        /* Модалка */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(5,8,15,0.84); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: #131a29; border: 1px solid #283652; border-radius: 16px; padding: 26px; width: 100%; max-width: 430px; position: relative; }
+        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; }
+        .modal-box input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #2d3b55; background: #0a0e17; color: #fff; font-size: 15px; }
+        .ok-msg { display: none; margin-top: 12px; padding: 10px; border-radius: 8px; background: rgba(34,197,94,0.16); color: #4ade80; text-align: center; font-size: 14px; }
+
+        @media (max-width: 900px) {
+            .nav { display: none; }
+            .grid-3, .contacts-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .hero { padding: 42px 0 38px; }
+            h1 { font-size: 28px; }
+            .hero-btns { flex-direction: column; }
+            .btn { width: 100%; }
+            .stats { grid-template-columns: 1fr; gap: 10px; }
+            .map-wrap, .map-wrap iframe { height: 300px; min-height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">СТО <span>АВТОРЕМ</span></a>
+            <nav class="nav">
+                <a href="#services">Послуги</a>
+                <a href="#why">Переваги</a>
+                <a href="#contacts">Контакти та карта</a>
+            </nav>
+            <a href="tel:+380686774747" class="header-phone">068 677-47-47</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge">📍 м. Одеса • вул. Геннадія Афанасьєва (Ген. Цвєтаєва), 3/5</span>
+            <h1>Професійний ремонт та обслуговування іномарок в Одесі</h1>
+            <p class="hero-sub">
+                Точна діагностика, ремонт ходової частини, двигунів та електроніки. Чесне узгодження вартості робіт до початку ремонту.
+            </p>
+            <div class="hero-btns">
+                <button type="button" class="btn btn-red" data-open-modal>Записатися на діагностику</button>
+                <a href="tel:+380686774747" class="btn btn-dark">📞 Подзвонити майстру</a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <strong>Щодня</strong>
+                    <span>працюємо за записом</span>
+                </div>
+                <div class="stat">
+                    <strong>Всі марки</strong>
+                    <span>спеціалізація на іномарках</span>
+                </div>
+                <div class="stat">
+                    <strong>Гарантія</strong>
+                    <span>на виконані роботи</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="sec-title">Основні послуги СТО «Авторем»</h2>
+            <p class="sec-sub">Комплексне обслуговування легкових автомобілів та позашляховиків</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <h3>Діагностика та ремонт ходової</h3>
+                        <p>Заміна амортизаторів, важелів, сайлентблоків, кульових опор, підшипників та гальмівної системи.</p>
+                    </div>
+                    <span class="price">Уточнити під ваше авто →</span>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Ремонт двигунів та ГРМ</h3>
+                        <p>Заміна комплектів і ланцюгів ГРМ, прокладок, сальників, поточний та капітальний ремонт ДВЗ.</p>
+                    </div>
+                    <span class="price">Запис на огляд →</span>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Планове ТО та заміна мастил</h3>
+                        <p>Заміна моторного масла, рідин АКПП/МКПП, антифризу, гальмівної рідини та всіх фільтрів.</p>
+                    </div>
+                    <span class="price">Швидкий запис →</span>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Комп'ютерна діагностика</h3>
+                        <p>Зчитування помилок електронних блоків, пошук несправностей датчиків та систем запуску.</p>
+                    </div>
+                    <span class="price">Точна перевірка →</span>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Автоелектрик</h3>
+                        <p>Ремонт стартерів, генераторів, електропроводки, систем запалювання та освітлення.</p>
+                    </div>
+                    <span class="price">Консультація майстра →</span>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Підбір автозапчастин</h3>
+                        <p>Швидкий підбір оригінальних деталей та надійних аналогів під бюджет власника без очікування.</p>
+                    </div>
+                    <span class="price">В наявності та під замовлення</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why" class="section section-alt">
+        <div class="container">
+            <h2 class="sec-title">Чому водії Одеси обирають «Авторем»</h2>
+            <p class="sec-sub">Працюємо на репутацію та постійних клієнтів</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Прозорий кошторис</h3>
+                    <p style="margin-bottom:0;">Називаємо причину поломки і вартість ремонту одразу після огляду — жодних несподіваних доплат.</p>
+                </div>
+                <div class="card">
+                    <h3>Зручне розташування</h3>
+                    <p style="margin-bottom:0;">Зручний заїзд у районі Молдаванки / Слобідки (вул. Геннадія Афанасьєва, 3/5, корп. 8).</p>
+                </div>
+                <div class="card">
+                    <h3>Зв'язок на будь-якому операторі</h3>
+                    <p style="margin-bottom:0;">Єдиний номер 677-47-47 для Київстар, Lifecell та Vodafone + миттєвий онлайн-запис із сайту.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="sec-title">Контакти та схема проїзду</h2>
+            <p class="sec-sub">Зателефонуйте або залиште заявку онлайн — узгодимо зручний час заїзду</p>
+
+            <div class="contacts-grid">
+                <div class="contacts-box">
+                    <div class="c-item">
+                        <span class="c-label">Адреса автосервісу</span>
+                        <strong>м. Одеса, вул. Геннадія Афанасьєва (Ген. Цвєтаєва), 3/5, корп. 8</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Телефони для запису</span>
+                        <div class="phones-list">
+                            <a href="tel:+380686774747" class="phone-link">(068) 677-47-47</a>
+                            <a href="tel:+380736774747" class="phone-link">(073) 677-47-47</a>
+                            <a href="tel:+380506774747" class="phone-link">(050) 677-47-47</a>
+                        </div>
+                    </div>
+
+                    <div class="c-btns">
+                        <button type="button" class="btn btn-red" data-open-modal>📝 Записатися онлайн</button>
+                        <a href="viber://chat?number=%2B380686774747" class="btn btn-dark">💬 Написати у Viber</a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=46.4592305,30.7219227" target="_blank" class="btn btn-dark">🗺️ Прокласти маршрут до СТО</a>
+                    </div>
+                </div>
+
+                <div class="map-wrap">
+                    <iframe
+                        src="https://maps.google.com/maps?q=46.4592305,30.7219227&z=16&output=embed"
+                        loading="lazy"
+                        title="Карта СТО Авторем Одеса">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="demo-banner">
+        <div class="container">
+            Демо-прототип розроблено спеціально для <strong>СТО «Авторем» (м. Одеса)</strong> • Розробник: <a href="https://t.me/NazarGervasiy" target="_blank">Назар (@NazarGervasiy)</a>
+        </div>
+    </div>
+
+    <!-- Модалка запису -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="closeBtn">✕</button>
+            <h3 style="font-size:21px; margin-bottom:6px;">Запис на СТО «Авторем»</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:16px;">Залиште номер — майстер передзвонить для уточнення часу</p>
+            <form id="leadForm">
+                <input type="text" id="cName" placeholder="Ваше ім'я" required>
+                <input type="tel" id="cPhone" placeholder="+380 ..." required>
+                <input type="text" id="cCar" placeholder="Марка авто та що потрібно зробити">
+                <button type="submit" class="btn btn-red" style="width:100%;">Відправити заявку</button>
+                <div class="ok-msg" id="okMsg">✅ Дякуємо! У робочій версії ця заявка за 1 секунду приходить власнику СТО в Telegram.</div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("modal");
+        document.querySelectorAll("[data-open-modal]").forEach((b) => {
+            b.addEventListener("click", () => {
+                modal.classList.add("open");
+                document.getElementById("okMsg").style.display = "none";
+            });
+        });
+        document.getElementById("closeBtn").addEventListener("click", () => modal.classList.remove("open"));
+        modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+        document.getElementById("leadForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                await fetch("/api/lead", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        source: "🔥 ХТОСЬ ПРОТЕСТУВАВ ПРОТОТИП СТО АВТОРЕМ (ОДЕСА)!",
+                        name: document.getElementById("cName").value,
+                        phone: document.getElementById("cPhone").value,
+                        car: document.getElementById("cCar").value
+                    })
+                });
+            } catch (_) {}
+            document.getElementById("okMsg").style.display = "block";
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
