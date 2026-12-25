@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СТО «Express» Вінниця — Комплексний автосервіс, 3D Розвал Hunter, Електромобілі</title>
+    <meta name="description" content="СТО Express у Вінниці (вул. Батозька, 1). Комп'ютерна діагностика, ремонт ходової, 3D розвал-сходження Hunter, автоелектрик, електромобілі, ТО та шиномонтаж.">
+    <meta property="og:title" content="СТО «Express» — Сучасний автосервіс у м. Вінниця">
+    <meta property="og:description" content="3D розвал-сходження Hunter, ремонт ходової, автоелектрик, обслуговування ДВЗ та електромобілів. Тел. (067) 996-27-27.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: #090b10; color: #f8fafc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+        /* Шапка */
+        .header { background: rgba(9, 11, 16, 0.94); border-bottom: 1px solid #1f2430; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 12px; }
+        .logo { font-size: 23px; font-weight: 900; color: #fff; text-decoration: none; font-style: italic; letter-spacing: 0.5px; white-space: nowrap; }
+        .logo span { color: #facc15; }
+        .nav { display: flex; gap: 26px; }
+        .nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; }
+        .nav a:hover { color: #facc15; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .header-phone { color: #090b10; background: #facc15; padding: 8px 14px; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 14px; white-space: nowrap; }
+        .burger { display: none; background: #161a24; color: #fff; border: 1px solid #2b3244; border-radius: 8px; width: 38px; height: 38px; font-size: 19px; cursor: pointer; align-items: center; justify-content: center; }
+
+        /* Перший екран */
+        .hero { padding: 74px 0 64px; background: radial-gradient(circle at top right, rgba(250, 204, 21, 0.15), transparent 56%); border-bottom: 1px solid #1f2430; }
+        .badge { display: inline-block; background: rgba(250, 204, 21, 0.14); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.35); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+        h1 { font-size: 44px; line-height: 1.15; max-width: 760px; margin-bottom: 16px; }
+        .hero-sub { color: #94a3b8; font-size: 18px; max-width: 660px; margin-bottom: 30px; }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 42px; }
+        .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer; font-family: inherit; border: none; text-align: center; transition: transform 0.15s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-yellow { background: #facc15; color: #090b10; }
+        .btn-dark { background: #141821; color: #f8fafc; border: 1px solid #2b3244; font-weight: 700; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 700px; }
+        .stat { background: #131720; border: 1px solid #232938; padding: 14px 16px; border-radius: 12px; }
+        .stat strong { display: block; font-size: 19px; color: #facc15; margin-bottom: 2px; }
+        .stat span { font-size: 13px; color: #94a3b8; }
+
+        /* Секції */
+        .section { padding: 68px 0; }
+        .section-alt { background: #0d1017; border-top: 1px solid #1f2430; border-bottom: 1px solid #1f2430; }
+        .sec-title { font-size: 32px; margin-bottom: 8px; }
+        .sec-sub { color: #94a3b8; margin-bottom: 34px; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .card { background: #131720; border: 1px solid #232938; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s; }
+        .card:hover { border-color: #facc15; }
+        .card-tag { display: inline-block; font-size: 12px; font-weight: 800; color: #facc15; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .card h3 { font-size: 19px; margin-bottom: 10px; }
+        .card p { color: #94a3b8; font-size: 15px; margin-bottom: 16px; }
+        .card-action { color: #fde047; font-weight: 700; font-size: 15px; cursor: pointer; background: none; border: none; text-align: left; padding: 0; font-family: inherit; }
+
+        /* Контакти */
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+        .contacts-box { background: #131720; border: 1px solid #232938; border-radius: 14px; padding: 28px; }
+        .c-item { margin-bottom: 18px; }
+        .c-label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 4px; }
+        .phones-list { display: flex; flex-direction: column; gap: 6px; }
+        .phone-link { color: #facc15; font-size: 23px; font-weight: 800; text-decoration: none; }
+        .c-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+        .map-wrap { border-radius: 14px; overflow: hidden; border: 1px solid #232938; min-height: 410px; }
+        .map-wrap iframe { width: 100% !important; height: 100% !important; min-height: 410px; border: 0; display: block; }
+
+        /* Демо-плашка */
+        .demo-banner { background: #151924; border-top: 1px solid #2b3244; padding: 18px 0; text-align: center; font-size: 14px; color: #cbd5e1; }
+        .demo-banner a { color: #facc15; font-weight: 700; text-decoration: none; }
+
+        /* Модалка */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(5, 7, 12, 0.85); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: #131720; border: 1px solid #2b3244; border-radius: 16px; padding: 26px; width: 100%; max-width: 430px; position: relative; }
+        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; }
+        .modal-box input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #2b3244; background: #090b10; color: #fff; font-size: 15px; font-family: inherit; }
+        .modal-box input:focus { outline: none; border-color: #facc15; }
+        .ok-msg { display: none; margin-top: 12px; padding: 10px; border-radius: 8px; background: rgba(34, 197, 94, 0.16); color: #4ade80; text-align: center; font-size: 14px; }
+
+        @media (max-width: 920px) {
+            .nav { display: none; }
+            .burger { display: inline-flex; }
+            .nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #0d1017; border-bottom: 1px solid #232938; padding: 18px 20px; gap: 16px; }
+            .grid-3, .contacts-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .hero { padding: 42px 0 38px; }
+            h1 { font-size: 28px; }
+            .hero-btns { flex-direction: column; }
+            .btn { width: 100%; }
+            .stats { grid-template-columns: 1fr; gap: 10px; }
+            .map-wrap, .map-wrap iframe { height: 300px; min-height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">СТО <span>EXPRESS</span></a>
+            <nav class="nav" id="navMenu">
+                <a href="#services">Послуги</a>
+                <a href="#comfort">Переваги</a>
+                <a href="#contacts">Контакти та карта</a>
+            </nav>
+            <div class="header-right">
+                <a href="tel:+380679962727" class="header-phone">067 996-27-27</a>
+                <button type="button" class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge">⚡ м. Вінниця • вул. Батозька, 1</span>
+            <h1>Комплексний автосервіс для авто з ДВЗ та електромобілів</h1>
+            <p class="hero-sub">
+                Точна комп'ютерна діагностика, 3D розвал-сходження на стенді Hunter, ремонт ходової, автоелектрик, шиномонтаж та комфортне очікування з Wi-Fi.
+            </p>
+            <div class="hero-btns">
+                <button type="button" class="btn btn-yellow" data-open-modal>Записатися на сервіс</button>
+                <a href="tel:+380679962727" class="btn btn-dark">📞 Подзвонити: 067 996-27-27</a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <strong>3D Hunter</strong>
+                    <span>преміум-стенд розвал-сходження</span>
+                </div>
+                <div class="stat">
+                    <strong>ДВЗ + Electro</strong>
+                    <span>ремонт і обслуговування електрокарів</span>
+                </div>
+                <div class="stat">
+                    <strong>Зона Wi-Fi</strong>
+                    <span>кімната відпочинку для клієнтів</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="sec-title">Послуги СТО «Express»</h2>
+            <p class="sec-sub">Усі види сервісу, діагностики та догляду за автомобілем на одній локації</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <span class="card-tag">Стенд Hunter</span>
+                        <h3>3D Розвал-сходження</h3>
+                        <p>Ідеальне регулювання геометрії коліс на сучасному американському 3D-обладнанні фірми Hunter.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal>Записатися на стенд →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-tag">Сучасний профіль</span>
+                        <h3>Автоелектрик та Електромобілі</h3>
+                        <p>Комп'ютерна діагностика, ремонт електроустаткування, обслуговування та підзарядка електромобілів.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal>Записатися до електрика →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-tag">Надійність у дорозі</span>
+                        <h3>Ходова та гальмівна система</h3>
+                        <p>Діагностика підвіски, заміна амортизаторів, важелів, гальмівних колодок, дисків та комплектуючих.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal>Записатися на огляд →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Планове ТО та заміна ГРМ</h3>
+                        <p>Заміна сертифікованих мастил, фільтрів, технічних рідин та комплектів ГРМ із підбором запчастин на місці.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal>Розрахувати ТО →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Шиномонтаж та Автомийка</h3>
+                        <p>Сезонна заміна гуми, точне балансування коліс та якісна мийка автомобіля без черг за записом.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal>Забронювати час →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Полірування та бронеплівка</h3>
+                        <p>Полірування й бронювання фар, захисні та тонувальні плівки, перевірка ЛФП та оновлення деталей салону.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal>Отримати консультацію →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comfort" class="section section-alt">
+        <div class="container">
+            <h2 class="sec-title">Сервіс, продуманий для водія</h2>
+            <p class="sec-sub">Чому клієнти у Вінниці обирають обслуговування на Батозькій, 1</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Все в одному комплексі</h3>
+                    <p style="margin-bottom:0;">Не потрібно їздити по різних точках міста: від ТО, ходової та 3D розвалу до шиномонтажу, мийки й запчастин — все на місці.</p>
+                </div>
+                <div class="card">
+                    <h3>Кімната відпочинку клієнтів</h3>
+                    <p style="margin-bottom:0;">Поки майстри працюють з авто, ви відпочиваєте в комфортній зоні з Wi-Fi, ТБ та підзарядкою гаджетів.</p>
+                </div>
+                <div class="card">
+                    <h3>Сертифіковані мастила і деталі</h3>
+                    <p style="margin-bottom:0;">В наявності перевірені мастила (зокрема Castrol), фільтри й автозапчастини з гарантією походження.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="sec-title">Контакти та локація</h2>
+            <p class="sec-sub">Зателефонуйте або залиште заявку онлайн — підберемо зручний час без очікування</p>
+
+            <div class="contacts-grid">
+                <div class="contacts-box">
+                    <div class="c-item">
+                        <span class="c-label">Адреса у Вінниці</span>
+                        <strong>вул. Батозька, 1 (м. Вінниця)</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Телефони автосервісу</span>
+                        <div class="phones-list">
+                            <a href="tel:+380679962727" class="phone-link">(067) 996-27-27</a>
+                            <a href="tel:+380979962727" class="phone-link">(097) 996-27-27</a>
+                        </div>
+                    </div>
+
+                    <div class="c-btns">
+                        <button type="button" class="btn btn-yellow" data-open-modal>📝 Записатися онлайн</button>
+                        <a href="viber://chat?number=%2B380679962727" class="btn btn-dark">💬 Написати у Viber</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Вінниця+вулиця+Батозька+1+СТО+Express" target="_blank" class="btn btn-dark">🗺️ Прокласти маршрут у Google Maps</a>
+                    </div>
+                </div>
+
+                <div class="map-wrap">
+                    <iframe
+                        src="https://maps.google.com/maps?q=%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F,+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%91%D0%B0%D1%82%D0%BE%D0%B7%D1%8C%D0%BA%D0%B0,+1&z=16&output=embed"
+                        loading="lazy"
+                        title="Карта СТО Express Вінниця Батозька 1">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="demo-banner">
+        <div class="container">
+            Демо-прототип розроблено спеціально для <strong>СТО «Express» (м. Вінниця, вул. Батозька, 1)</strong> • Розробник: <a href="https://t.me/NazarGervasiy" target="_blank">Назар (@NazarGervasiy)</a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="closeBtn">✕</button>
+            <h3 style="font-size:21px; margin-bottom:6px;">Запис на СТО «Express»</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:16
