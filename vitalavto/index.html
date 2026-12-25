@@ -3,18 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Автосервіс «Віталавто В» Вінниця — Діагностика, Розвал-сходження, Ремонт авто</title>
-    <meta name="description" content="Автомайстерня Віталавто В у м. Вінниця (вул. Євгена Коновальця / Гліба Успенського, 91). Діагностика авто, ремонт супортів та гальм, розвал-сходження, ТО за попереднім записом.">
-    <meta property="og:title" content="Автосервіс «Віталавто В» — м. Вінниця">
-    <meta property="og:description" content="Точна діагностика, ремонт супортів і ходової, розвал-сходження та ТО. Запис онлайн або за тел. (096) 933-33-60.">
+    <title>Автосервіс «Віталавто В» Вінниця — Ремонт супортів, Розвал-сходження, Діагностика</title>
+    <meta name="description" content="Автомайстерня ТОВ Віталавто В у Вінниці (вул. Євгена Коновальця / Гліба Успенського, 91). Попередній запис, діагностика авто, реставрація та ремонт супортів, розвал-сходження, ТО.">
+    <meta property="og:title" content="Автосервіс «Віталавто В» — м. Вінниця (Коновальця, 91)">
+    <meta property="og:description" content="Прийом авто за записом без черг: діагностика, ремонт супортів і гальм, розвал-сходження, ремонт ходової та ТО.">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
-        body { background: #0b1120; color: #f1f5f9; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; overflow-x: hidden; }
+        body { background: #0a101f; color: #f1f5f9; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; overflow-x: hidden; }
         .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-        /* Шапка */
-        .header { background: rgba(11, 17, 32, 0.94); border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+        .header { background: rgba(10, 16, 31, 0.94); border-bottom: 1px solid #1e2a44; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
         .header-inner { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 12px; }
         .logo { font-size: 22px; font-weight: 900; color: #fff; text-decoration: none; letter-spacing: 0.4px; white-space: nowrap; }
         .logo span { color: #3b82f6; }
@@ -23,73 +22,73 @@
         .nav a:hover { color: #60a5fa; }
         .header-right { display: flex; align-items: center; gap: 10px; }
         .header-phone { color: #fff; background: #2563eb; padding: 8px 14px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 14px; white-space: nowrap; }
-        .burger { display: none; background: #162033; color: #fff; border: 1px solid #2d3d5c; border-radius: 8px; width: 38px; height: 38px; font-size: 19px; cursor: pointer; align-items: center; justify-content: center; }
+        .burger { display: none; background: #152036; color: #fff; border: 1px solid #2b3c5e; border-radius: 8px; width: 38px; height: 38px; font-size: 19px; cursor: pointer; align-items: center; justify-content: center; }
 
-        /* Перший екран */
-        .hero { padding: 74px 0 64px; background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.2), transparent 58%); border-bottom: 1px solid #1e293b; }
+        .hero { padding: 72px 0 62px; background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.22), transparent 58%); border-bottom: 1px solid #1e2a44; }
         .badge { display: inline-block; background: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
-        h1 { font-size: 44px; line-height: 1.15; max-width: 760px; margin-bottom: 16px; }
-        .hero-sub { color: #94a3b8; font-size: 18px; max-width: 650px; margin-bottom: 30px; }
-        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 42px; }
-        .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; font-family: inherit; border: none; text-align: center; transition: transform 0.15s, background 0.2s; }
+        h1 { font-size: 43px; line-height: 1.15; max-width: 770px; margin-bottom: 16px; }
+        .hero-sub { color: #94a3b8; font-size: 18px; max-width: 650px; margin-bottom: 26px; }
+
+        /* Швидкий вибір послуги в 1 клік */
+        .quick-label { display: block; font-size: 13px; font-weight: 700; color: #f59e0b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+        .quick-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .chip { background: #131d31; color: #e2e8f0; border: 1px solid #283a5c; padding: 9px 15px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+        .chip:hover { border-color: #3b82f6; background: #1a2844; color: #fff; }
+
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+        .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; font-family: inherit; border: none; text-align: center; transition: transform 0.15s; }
         .btn:hover { transform: translateY(-2px); }
         .btn-blue { background: #2563eb; color: #fff; }
-        .btn-blue:hover { background: #3b82f6; }
-        .btn-dark { background: #151f32; color: #f1f5f9; border: 1px solid #2b3b59; }
-        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 680px; }
-        .stat { background: #131c2e; border: 1px solid #22304a; padding: 14px 16px; border-radius: 12px; }
+        .btn-dark { background: #151f33; color: #f1f5f9; border: 1px solid #2b3c5e; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 700px; }
+        .stat { background: #121b2e; border: 1px solid #223250; padding: 14px 16px; border-radius: 12px; }
         .stat strong { display: block; font-size: 19px; color: #60a5fa; margin-bottom: 2px; }
         .stat span { font-size: 13px; color: #94a3b8; }
 
-        /* Секції */
-        .section { padding: 68px 0; }
-        .section-alt { background: #0e1628; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b; }
+        .section { padding: 66px 0; }
+        .section-alt { background: #0d1527; border-top: 1px solid #1e2a44; border-bottom: 1px solid #1e2a44; }
         .sec-title { font-size: 32px; margin-bottom: 8px; }
         .sec-sub { color: #94a3b8; margin-bottom: 34px; }
 
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-        .card { background: #131c2e; border: 1px solid #22304a; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s; }
+        .card { background: #121b2e; border: 1px solid #223250; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s; }
         .card:hover { border-color: #3b82f6; }
-        .card-tag { display: inline-block; font-size: 12px; font-weight: 700; color: #f59e0b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .card-tag { display: inline-block; font-size: 12px; font-weight: 800; color: #f59e0b; text-transform: uppercase; margin-bottom: 8px; }
         .card h3 { font-size: 19px; margin-bottom: 10px; }
         .card p { color: #94a3b8; font-size: 15px; margin-bottom: 16px; }
         .card-action { color: #60a5fa; font-weight: 700; font-size: 15px; cursor: pointer; background: none; border: none; text-align: left; padding: 0; font-family: inherit; }
 
-        /* Відгуки / Довіра */
         .stars { color: #f59e0b; font-size: 17px; letter-spacing: 2px; margin-bottom: 10px; }
         .author { color: #cbd5e1; font-size: 14px; font-weight: 600; }
 
-        /* Контакти */
         .contacts-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
-        .contacts-box { background: #131c2e; border: 1px solid #22304a; border-radius: 14px; padding: 28px; }
+        .contacts-box { background: #121b2e; border: 1px solid #223250; border-radius: 14px; padding: 28px; }
         .c-item { margin-bottom: 18px; }
         .c-label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 3px; }
         .phone-link { color: #60a5fa; font-size: 24px; font-weight: 800; text-decoration: none; }
         .c-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
-        .map-wrap { border-radius: 14px; overflow: hidden; border: 1px solid #22304a; min-height: 410px; }
+        .map-wrap { border-radius: 14px; overflow: hidden; border: 1px solid #223250; min-height: 410px; }
         .map-wrap iframe { width: 100% !important; height: 100% !important; min-height: 410px; border: 0; display: block; }
 
-        /* Демо-плашка */
-        .demo-banner { background: #162138; border-top: 1px solid #2b3b59; padding: 18px 0; text-align: center; font-size: 14px; color: #cbd5e1; }
+        .demo-banner { background: #15213a; border-top: 1px solid #2b3c5e; padding: 18px 0; text-align: center; font-size: 14px; color: #cbd5e1; }
         .demo-banner a { color: #60a5fa; font-weight: 700; text-decoration: none; }
 
-        /* Модалка */
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(6, 10, 20, 0.84); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(5, 9, 18, 0.85); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
         .modal-overlay.open { display: flex; }
-        .modal-box { background: #131c2e; border: 1px solid #2b3b59; border-radius: 16px; padding: 26px; width: 100%; max-width: 430px; position: relative; }
+        .modal-box { background: #121b2e; border: 1px solid #2b3c5e; border-radius: 16px; padding: 26px; width: 100%; max-width: 430px; position: relative; }
         .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; }
-        .modal-box input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #2b3b59; background: #0b1120; color: #fff; font-size: 15px; font-family: inherit; }
+        .modal-box input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #2b3c5e; background: #0a101f; color: #fff; font-size: 15px; font-family: inherit; }
         .modal-box input:focus { outline: none; border-color: #3b82f6; }
         .ok-msg { display: none; margin-top: 12px; padding: 10px; border-radius: 8px; background: rgba(34, 197, 94, 0.16); color: #4ade80; text-align: center; font-size: 14px; }
 
         @media (max-width: 920px) {
             .nav { display: none; }
             .burger { display: inline-flex; }
-            .nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #0e1628; border-bottom: 1px solid #22304a; padding: 18px 20px; gap: 16px; }
+            .nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #0d1527; border-bottom: 1px solid #223250; padding: 18px 20px; gap: 16px; }
             .grid-3, .contacts-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
-            .hero { padding: 42px 0 38px; }
+            .hero { padding: 40px 0 36px; }
             h1 { font-size: 28px; }
             .hero-btns { flex-direction: column; }
             .btn { width: 100%; }
@@ -105,8 +104,8 @@
             <a href="#" class="logo">ВІТАЛ<span>АВТО В</span></a>
             <nav class="nav" id="navMenu">
                 <a href="#services">Послуги</a>
-                <a href="#reviews">Відгуки</a>
-                <a href="#contacts">Контакти та маршрут</a>
+                <a href="#reviews">Відгуки клієнтів</a>
+                <a href="#contacts">Контакти та карта</a>
             </nav>
             <div class="header-right">
                 <a href="tel:+380969333360" class="header-phone">096 933-33-60</a>
@@ -117,27 +116,37 @@
 
     <section class="hero">
         <div class="container">
-            <span class="badge">📍 м. Вінниця • вул. Євгена Коновальця (Гл. Успенського), 91</span>
-            <h1>Професійний автосервіс у Вінниці за попереднім записом</h1>
+            <span class="badge">📍 м. Вінниця • вул. Євгена Коновальця (Гліба Успенського), 91</span>
+            <h1>Автомайстерня «Віталавто В»: діагностика, ремонт супортів та розвал-сходження</h1>
             <p class="hero-sub">
-                Точна діагностика автомобіля, фаховий ремонт супортів і гальмівної системи, розвал-сходження, ремонт ходової частини та комплексне ТО без черг.
+                Працюємо за попереднім записом без черг. Професійне обслуговування гальмівної системи, ходової частини, двигунів та КПП із підбором запчастин на місці.
             </p>
+
+            <span class="quick-label">⚡ Швидкий запис в 1 клік — оберіть потрібну послугу:</span>
+            <div class="quick-chips">
+                <button type="button" class="chip" data-open-modal="Ремонт супортів та гальмівної системи">🔧 Ремонт супортів</button>
+                <button type="button" class="chip" data-open-modal="Розвал-сходження">📐 Розвал-сходження</button>
+                <button type="button" class="chip" data-open-modal="Комплексна діагностика авто">🔍 Діагностика ходової</button>
+                <button type="button" class="chip" data-open-modal="Планове ТО та заміна мастила">🛢️ Планове ТО</button>
+            </div>
+
             <div class="hero-btns">
-                <button type="button" class="btn btn-blue" data-open-modal>Записатися на зручний час</button>
+                <button type="button" class="btn btn-blue" data-open-modal="Попередній запис на СТО">Записатися на зручний час</button>
                 <a href="tel:+380969333360" class="btn btn-dark">📞 Подзвонити: 096 933-33-60</a>
             </div>
+
             <div class="stats">
                 <div class="stat">
                     <strong>За записом</strong>
-                    <span>прийом авто точно у ваш час</span>
+                    <span>прийом авто точно на ваш час</span>
                 </div>
                 <div class="stat">
-                    <strong>Власний підбір</strong>
-                    <span>запчастин та розхідників</span>
+                    <strong>Супорти і Розвал</strong>
+                    <span>вузька профільна експертиза</span>
                 </div>
                 <div class="stat">
-                    <strong>Досвід та якість</strong>
-                    <span>європейські й японські авто</span>
+                    <strong>Запчастини</strong>
+                    <span>підбір деталей безпосередньо на СТО</span>
                 </div>
             </div>
         </div>
@@ -145,59 +154,59 @@
 
     <section id="services" class="section">
         <div class="container">
-            <h2 class="sec-title">Ключові напрямки «Віталавто В»</h2>
-            <p class="sec-sub">Виконуємо повний цикл обслуговування легкових авто та комерційного транспорту</p>
+            <h2 class="sec-title">Основні послуги «Віталавто В»</h2>
+            <p class="sec-sub">Повний спектр слюсарного ремонту та сервісного обслуговування автомобілів</p>
 
             <div class="grid-3">
                 <div class="card">
                     <div>
-                        <span class="card-tag">Профільна спеціалізація</span>
+                        <span class="card-tag">Топ у відгуках</span>
                         <h3>Ремонт супортів та гальм</h3>
-                        <p>Реставрація та перебірка гальмівних супортів, заміна дисків, колодок, напрямних і гальмівної рідини.</p>
+                        <p>Професійна реставрація гальмівних супортів, заміна поршнів, пильовиків, напрямних, гальмівних дисків та колодок.</p>
                     </div>
-                    <button type="button" class="card-action" data-open-modal>Записатися на ремонт →</button>
+                    <button type="button" class="card-action" data-open-modal="Ремонт супортів та гальм">Записатися на ремонт →</button>
                 </div>
 
                 <div class="card">
                     <div>
                         <span class="card-tag">Точна геометрія</span>
                         <h3>Розвал-сходження</h3>
-                        <p>Точне налаштування кутів встановлення коліс після ремонту підвіски або сезонної заміни гуми.</p>
+                        <p>Налаштування кутів встановлення коліс для стабільного керування та захисту шин від нерівномірного зносу.</p>
                     </div>
-                    <button type="button" class="card-action" data-open-modal>Забронювати стенд →</button>
+                    <button type="button" class="card-action" data-open-modal="Розвал-сходження">Забронювати стенд →</button>
                 </div>
 
                 <div class="card">
                     <div>
-                        <span class="card-tag">Пошук причин</span>
-                        <h3>Комплексна діагностика авто</h3>
-                        <p>Ретельна перевірка ходової частини, вузлів та комп'ютерна діагностика електронних систем перед ремонтом.</p>
+                        <span class="card-tag">Точний діагноз</span>
+                        <h3>Діагностика ходової та авто</h3>
+                        <p>Ретельна перевірка підвіски, рульового управління та електронних систем із прозорим розрахунком робіт.</p>
                     </div>
-                    <button type="button" class="card-action" data-open-modal>Записатися на огляд →</button>
+                    <button type="button" class="card-action" data-open-modal="Діагностика автомобіля">Записатися на огляд →</button>
                 </div>
 
                 <div class="card">
                     <div>
-                        <h3>Ремонт ходової та КПП</h3>
-                        <p>Заміна амортизаторів, важелів, сайлентблоків, підшипників, зчеплення та обслуговування коробок передач.</p>
+                        <h3>Ремонт підвіски, КПП та зчеплення</h3>
+                        <p>Заміна амортизаторів, важелів, сайлентблоків, комплектів зчеплення та обслуговування коробок передач.</p>
                     </div>
-                    <button type="button" class="card-action" data-open-modal>Уточнити вартість →</button>
+                    <button type="button" class="card-action" data-open-modal="Ремонт ходової / КПП">Уточнити вартість →</button>
                 </div>
 
                 <div class="card">
                     <div>
-                        <h3>Планове ТО та двигуни</h3>
-                        <p>Заміна моторного мастила, фільтрів, ременів ГРМ, технічних рідин та поточний ремонт двигунів.</p>
+                        <h3>Планове ТО та ремонт двигунів</h3>
+                        <p>Заміна моторних олив, усіх фільтрів, комплектів ГРМ, технічних рідин та слюсарний ремонт ДВЗ.</p>
                     </div>
-                    <button type="button" class="card-action" data-open-modal>Записатися на ТО →</button>
+                    <button type="button" class="card-action" data-open-modal="Планове ТО">Записатися на ТО →</button>
                 </div>
 
                 <div class="card">
                     <div>
                         <h3>Автоелектрика та кондиціонери</h3>
-                        <p>Обслуговування та заправка автокондиціонерів, ремонт електрообладнання і підбір запчастин на місці.</p>
+                        <p>Пошук несправностей електрообладнання, обслуговування й заправка автокондиціонерів, продаж автозапчастин.</p>
                     </div>
-                    <button type="button" class="card-action" data-open-modal>Залишити заявку →</button>
+                    <button type="button" class="card-action" data-open-modal="Автоелектрик / Кондиціонер">Залишити заявку →</button>
                 </div>
             </div>
         </div>
@@ -205,30 +214,30 @@
 
     <section id="reviews" class="section section-alt">
         <div class="container">
-            <h2 class="sec-title">Чому водії Вінниці довіряють «Віталавто В»</h2>
-            <p class="sec-sub">За мотивами реальних звернень та відгуків клієнтів автомайстерні</p>
+            <h2 class="sec-title">Відгуки клієнтів автомайстерні</h2>
+            <p class="sec-sub">Що найчастіше відзначають водії Вінниці після візиту на Коновальця, 91</p>
 
             <div class="grid-3">
                 <div class="card">
                     <div>
                         <div class="stars">★★★★★</div>
-                        <p>«Записувався на реставрацію заклинивших супортів і одразу зробили розвал-сходження. Прийняли чітко на домовлений час, гальма працюють ідеально.»</p>
+                        <p>«Чудово відреставрували заклинивші супорти й одразу виставили розвал-сходження. Прийняли точно за записом, гальма як нові.»</p>
                     </div>
-                    <span class="author">Обслуговування гальмівної системи</span>
+                    <span class="author">Ремонт супортів + Розвал</span>
                 </div>
                 <div class="card">
                     <div>
                         <div class="stars">★★★★★</div>
-                        <p>«Толковий підхід до діагностики — спочатку реально знаходять причину стуку, узгоджують роботу й деталі, і тільки потім міняють. Без зайвих витрат.»</p>
+                        <p>«Грамотна діагностика: знайшли реальну причину стуку в ходовій, підібрали запчастини на місці й швидко все замінили.»</p>
                     </div>
-                    <span class="author">Діагностика та ремонт ходової</span>
+                    <span class="author">Діагностика та ходова</span>
                 </div>
                 <div class="card">
                     <div>
                         <div class="stars">★★★★★</div>
-                        <p>«Зручно, що прийом за записом — не треба стояти пів дня під боксом. Запчастини підібрали на місці, все швидко й професійно.»</p>
+                        <p>«Зручно, що прийом чітко за попереднім записом без черг. Професійні майстри і нормальне людське ставлення.»</p>
                     </div>
-                    <span class="author">Планове ТО за записом</span>
+                    <span class="author">Постійне обслуговування</span>
                 </div>
             </div>
         </div>
@@ -236,8 +245,8 @@
 
     <section id="contacts" class="section">
         <div class="container">
-            <h2 class="sec-title">Контакти та запис на СТО</h2>
-            <p class="sec-sub">Працюємо за попереднім записом — зателефонуйте або залиште заявку онлайн</p>
+            <h2 class="sec-title">Контакти та маршрут</h2>
+            <p class="sec-sub">Працюємо за попереднім записом — зателефонуйте або залиште онлайн-заявку</p>
 
             <div class="contacts-grid">
                 <div class="contacts-box">
@@ -255,7 +264,7 @@
                     </div>
 
                     <div class="c-btns">
-                        <button type="button" class="btn btn-blue" data-open-modal>📝 Записатися онлайн</button>
+                        <button type="button" class="btn btn-blue" data-open-modal="Попередній запис на СТО">📝 Записатися онлайн</button>
                         <a href="tel:+380969333360" class="btn btn-dark">📞 Зателефонувати</a>
                         <a href="viber://chat?number=%2B380969333360" class="btn btn-dark">💬 Написати у Viber</a>
                         <a href="https://www.google.com/maps/search/?api=1&query=Вінниця+вулиця+Євгена+Коновальця+91+Віталавто" target="_blank" class="btn btn-dark">🗺️ Прокласти маршрут у Google Maps</a>
@@ -282,14 +291,14 @@
     <div class="modal-overlay" id="modal">
         <div class="modal-box">
             <button type="button" class="modal-close" id="closeBtn">✕</button>
-            <h3 style="font-size:21px; margin-bottom:6px;">Попередній запис на «Віталавто В»</h3>
-            <p style="color:#94a3b8; font-size:14px; margin-bottom:16px;">Залиште контакти — узгодимо зручний день та годину заїзду</p>
+            <h3 style="font-size:21px; margin-bottom:6px;">Запис у «Віталавто В»</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:16px;">Залиште номер — узгодимо зручний день та годину заїзду</p>
             <form id="leadForm">
                 <input type="text" id="cName" placeholder="Ваше ім'я" required>
                 <input type="tel" id="cPhone" placeholder="+380 ..." required>
-                <input type="text" id="cCar" placeholder="Авто та послуга (напр. розвал-сходження, супорти)">
+                <input type="text" id="cCar" placeholder="Марка авто та послуга">
                 <button type="submit" class="btn btn-blue" style="width:100%;">Підтвердити заявку</button>
-                <div class="ok-msg" id="okMsg">✅ Дякуємо! У робочій версії ця заявка миттєво приходить адміністратору СТО в Telegram.</div>
+                <div class="ok-msg" id="okMsg">✅ Дякуємо! У робочій версії ця заявка миттєво надходить адміністратору СТО в Telegram.</div>
             </form>
         </div>
     </div>
@@ -307,8 +316,10 @@
         }));
 
         const modal = document.getElementById("modal");
+        const cCar = document.getElementById("cCar");
         document.querySelectorAll("[data-open-modal]").forEach((b) => {
             b.addEventListener("click", () => {
+                if (b.dataset.openModal) cCar.value = b.dataset.openModal;
                 modal.classList.add("open");
                 document.getElementById("okMsg").style.display = "none";
             });
@@ -326,7 +337,7 @@
                         source: "🔥 ХТОСЬ ПРОТЕСТУВАВ ПРОТОТИП ВІТАЛАВТО В (ВІННИЦЯ)!",
                         name: document.getElementById("cName").value,
                         phone: document.getElementById("cPhone").value,
-                        car: document.getElementById("cCar").value
+                        car: cCar.value
                     })
                 });
             } catch (_) {}
