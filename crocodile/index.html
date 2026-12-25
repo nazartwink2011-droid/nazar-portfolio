@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CROCODILE — Автомийка самообслуговування 24/7 у Вінниці (вул. Батозька)</title>
+    <meta name="description" content="Цілодобова автомийка самообслуговування Crocodile у Вінниці (вул. Батозька). Оплата карткою та NFC, тепла вода, преміум активна піна, щітка для дисків, віск, осмос та пилосос.">
+    <meta property="og:title" content="CROCODILE 🐊 — Автомийка самообслуговування 24/7 (Вінниця)">
+    <meta property="og:description" content="Преміум активна піна, тепла вода, оплата NFC/карткою, щітка для дисків та вигідні умови для автопарків.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: #060d09; color: #f1f5f9; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+        /* Шапка */
+        .header { background: rgba(6, 13, 9, 0.94); border-bottom: 1px solid #162a1e; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 12px; }
+        .logo { font-size: 23px; font-weight: 900; color: #fff; text-decoration: none; letter-spacing: 0.6px; white-space: nowrap; }
+        .logo span { color: #22c55e; }
+        .nav { display: flex; gap: 26px; }
+        .nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; }
+        .nav a:hover { color: #4ade80; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .header-phone { color: #05130a; background: #22c55e; padding: 8px 14px; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 14px; white-space: nowrap; }
+        .burger { display: none; background: #0f1f15; color: #fff; border: 1px solid #1f3d2b; border-radius: 8px; width: 38px; height: 38px; font-size: 19px; cursor: pointer; align-items: center; justify-content: center; }
+
+        /* Перший екран */
+        .hero { padding: 74px 0 64px; background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.18), transparent 56%); border-bottom: 1px solid #162a1e; }
+        .badge { display: inline-block; background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+        h1 { font-size: 44px; line-height: 1.15; max-width: 780px; margin-bottom: 16px; }
+        .hero-sub { color: #94a3b8; font-size: 18px; max-width: 660px; margin-bottom: 30px; }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 42px; }
+        .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer; font-family: inherit; border: none; text-align: center; transition: transform 0.15s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-green { background: #22c55e; color: #05130a; }
+        .btn-dark { background: #0e1c14; color: #f1f5f9; border: 1px solid #1f3d2b; font-weight: 700; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 820px; }
+        .stat { background: #0c1811; border: 1px solid #1a3324; padding: 14px 16px; border-radius: 12px; }
+        .stat strong { display: block; font-size: 19px; color: #4ade80; margin-bottom: 2px; }
+        .stat span { font-size: 13px; color: #94a3b8; }
+
+        /* Секції */
+        .section { padding: 68px 0; }
+        .section-alt { background: #09130d; border-top: 1px solid #162a1e; border-bottom: 1px solid #162a1e; }
+        .sec-title { font-size: 32px; margin-bottom: 8px; }
+        .sec-sub { color: #94a3b8; margin-bottom: 34px; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .card { background: #0c1811; border: 1px solid #1a3324; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s; }
+        .card:hover { border-color: #22c55e; }
+        .step-num { display: inline-block; font-size: 12px; font-weight: 800; color: #4ade80; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
+        .card h3 { font-size: 19px; margin-bottom: 10px; }
+        .card p { color: #94a3b8; font-size: 15px; }
+
+        /* Блок для автопарків і підтримки */
+        .b2b-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+        .b2b-box { background: linear-gradient(145deg, #0e1f15, #0a150f); border: 1px solid #234731; border-radius: 16px; padding: 30px; }
+        .b2b-box h3 { font-size: 23px; margin-bottom: 10px; }
+        .b2b-box p { color: #94a3b8; margin-bottom: 20px; font-size: 15px; }
+
+        /* Контакти */
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+        .contacts-box { background: #0c1811; border: 1px solid #1a3324; border-radius: 14px; padding: 28px; }
+        .c-item { margin-bottom: 18px; }
+        .c-label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 3px; }
+        .phone-link { color: #4ade80; font-size: 24px; font-weight: 800; text-decoration: none; }
+        .c-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+        .map-wrap { border-radius: 14px; overflow: hidden; border: 1px solid #1a3324; min-height: 400px; }
+        .map-wrap iframe { width: 100% !important; height: 100% !important; min-height: 400px; border: 0; display: block; }
+
+        /* Демо-плашка */
+        .demo-banner { background: #0e1d14; border-top: 1px solid #1f3d2b; padding: 18px 0; text-align: center; font-size: 14px; color: #cbd5e1; }
+        .demo-banner a { color: #4ade80; font-weight: 700; text-decoration: none; }
+
+        /* Модалка */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(3, 8, 5, 0.85); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: #0c1811; border: 1px solid #234731; border-radius: 16px; padding: 26px; width: 100%; max-width: 430px; position: relative; }
+        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; }
+        .modal-box input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #234731; background: #060d09; color: #fff; font-size: 15px; font-family: inherit; }
+        .modal-box input:focus { outline: none; border-color: #22c55e; }
+        .ok-msg { display: none; margin-top: 12px; padding: 10px; border-radius: 8px; background: rgba(34, 197, 94, 0.16); color: #4ade80; text-align: center; font-size: 14px; }
+
+        @media (max-width: 920px) {
+            .nav { display: none; }
+            .burger { display: inline-flex; }
+            .nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #09130d; border-bottom: 1px solid #1a3324; padding: 18px 20px; gap: 16px; }
+            .grid-3, .b2b-grid, .contacts-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .hero { padding: 42px 0 38px; }
+            h1 { font-size: 28px; }
+            .hero-btns { flex-direction: column; }
+            .btn { width: 100%; }
+            .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .map-wrap, .map-wrap iframe { height: 300px; min-height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">CROCO<span>DILE</span></a>
+            <nav class="nav" id="navMenu">
+                <a href="#programs">Програми мийки</a>
+                <a href="#b2b">Автопаркам та Картки</a>
+                <a href="#contacts">Локація 24/7</a>
+            </nav>
+            <div class="header-right">
+                <a href="tel:+380673489929" class="header-phone">067 348-99-29</a>
+                <button type="button" class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge">🟢 Працюємо 24/7 • Вінниця, вул. Батозька • 430+ відгуків на Google Картах</span>
+            <h1>Автомийка самообслуговування CROCODILE: преміум піна, тепла вода та оплата NFC</h1>
+            <p class="hero-sub">
+                Потужний тиск, густа активна піна, окрема щітка для чистки дисків, гарячий віск та осмос без розводів. Платіть як зручно: карткою, смартфоном (Apple Pay / Google Pay) або готівкою.
+            </p>
+            <div class="hero-btns">
+                <a href="https://www.google.com/maps/search/?api=1&query=Автомийка+самообслуговування+Crocodile+Батозька+Вінниця" target="_blank" class="btn btn-green">🗺️ Прокласти маршрут до мийки</a>
+                <button type="button" class="btn btn-dark" data-modal-topic="Корпоративна мийка автопарку / Картка клієнта">💳 Картки для автопарків та клієнтів</button>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <strong>24 / 7</strong>
+                    <span>без вихідних та перерв</span>
+                </div>
+                <div class="stat">
+                    <strong>PayPass / NFC</strong>
+                    <span>оплата карткою, телефоном, готівкою</span>
+                </div>
+                <div class="stat">
+                    <strong>Тепла вода</strong>
+                    <span>комфортна мийка у холодний сезон</span>
+                </div>
+                <div class="stat">
+                    <strong>4.4 ★ (438+)</strong>
+                    <span>перевірено сотнями водіїв Вінниці</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" class="section">
+        <div class="container">
+            <h2 class="sec-title">Усе для ідеально чистого авто на кожному посту</h2>
+            <p class="sec-sub">Якісна хімія, яка змиває дорожній наліт без пошкодження лаку та хрому</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <span class="step-num">Хіт у відгуках</span>
+                        <h3>Преміум активна піна</h3>
+                        <p>Густа шапка активної піни швидко розчиняє бруд, сіль та комах, легко змиваючись основним тиском.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="step-num">Зручно взимку й восени</span>
+                        <h3>Тепла вода під високим тиском</h3>
+                        <p>Ефективно відмиває застарілий бруд і реагенти навіть у прохолодну погоду без обмерзання кузова.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="step-num">Детальний догляд</span>
+                        <h3>Окрема щітка для дисків</h3>
+                        <p>Спеціальна щітка легко прибирає чорний гальмівний нагар зі спиць легкосплавних та сталевих дисків.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="step-num">Захист кузова</span>
+                        <h3>Твердий віск (гідрофоб)</h3>
+                        <p>Створює захисну водовідштовхувальну плівку — краплі скочуються з кузова і авто довше залишається чистим.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="step-num">Фініш без протирання</span>
+                        <h3>Зворотний осмос</h3>
+                        <p>Фінальне ополіскування демінералізованою водою: висихає без білих крапель і розводів на склі та темному кузові.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="step-num">Догляд за салоном</span>
+                        <h3>Потужний пилосос та обдув</h3>
+                        <p>Зручна зона сухого прибирання салону, килимків і багажника після миття кузова.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="b2b" class="section section-alt">
+        <div class="container">
+            <h2 class="sec-title">Для бізнесу та постійних клієнтів</h2>
+            <p class="sec-sub">Вигідні умови для комерційного транспорту та прямий зв'язок із адміністрацією мийки</p>
+
+            <div class="b2b-grid">
+                <div class="b2b-box">
+                    <h3>🏢 Обслуговування автопарків і таксі</h3>
+                    <p>Маєте службу таксі, доставку або корпоративні авто у Вінниці? Отримайте картки мийки для водіїв, прозорий контроль витрат та вигідні бонуси на баланс.</p>
+                    <button type="button" class="btn btn-green" data-modal-topic="Співпраця для автопарку / бізнесу">Отримати умови для бізнесу</button>
+                </div>
+
+                <div class="b2b-box">
+                    <h3>⚡ Швидка підтримка з посту мийки</h3>
+                    <p>Виникло запитання щодо оплати, картки клієнта чи роботи обладнання на посту? Напишіть нам за 10 секунд — адміністратор оперативно допоможе!</p>
+                    <button type="button" class="btn btn-dark" data-modal-topic="Питання / звернення з посту мийки">Написати адміністратору онлайн</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="sec-title">Як нас знайти</h2>
+            <p class="sec-sub">Працюємо цілодобово на вулиці Батозькій — заїжджайте у будь-який зручний час</p>
+
+            <div class="contacts-grid">
+                <div class="contacts-box">
+                    <div class="c-item">
+                        <span class="c-label">Локація у Вінниці</span>
+                        <strong>вул. Батозька (р-н Замостя / ВПЗ)</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Графік роботи</span>
+                        <strong>Цілодобово (24/7), без вихідних</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Оплата на постах</span>
+                        <strong>Банківська картка, NFC (Apple/Google Pay), готівка</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Контактний телефон</span>
+                        <a href="tel:+380673489929" class="phone-link">(067) 348-99-29</a>
+                    </div>
+
+                    <div class="c-btns">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Автомийка+самообслуговування+Crocodile+Батозька+Вінниця" target="_blank" class="btn btn-green">🗺️ Прокласти маршрут у Google Maps</a>
+                        <a href="tel:+380673489929" class="btn btn-dark">📞 Зателефонувати</a>
+                        <a href="viber://chat?number=%2B380673489929" class="btn btn-dark">💬 Написати у Viber</a>
+                    </div>
+                </div>
+
+                <div class="map-wrap">
+                    <iframe
+                        src="https://maps.google.com/maps?q=%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%B8%D0%B9%D0%BA%D0%B0+Crocodile+%D0%91%D0%B0%D1%82%D0%BE%D0%B7%D1%8C%D0%BA%D0%B0+%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F&z=15&output=embed"
+                        loading="lazy"
+                        title="Карта Автомийка Crocodile Вінниця">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="demo-banner">
+        <div class="container">
+            Демо-прототип розроблено спеціально для <strong>Автомийки «Crocodile» (м. Вінниця)</strong> • Розробник: <a href="https://t.me/NazarGervasiy" target="_blank">Назар (@NazarGervasiy)</a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="closeBtn">✕</button>
+            <h3 style="font-size:21px; margin-bottom:6px;">Звернення до CROCODILE</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:16px;">Залиште контакти — менеджер зв'яжеться з вами найближчим часом</p>
+            <form id="leadForm">
+                <input type="text" id="cName" placeholder="Ваше ім'я або компанія" required>
+                <input type="tel" id="cPhone" placeholder="+380 ..." required>
+                <input type="text" id="cTopic" placeholder="Тема звернення (автопарк / картка / питання)">
+                <button type="submit" class="btn btn-green" style="width:100%;">Відправити в Telegram</button>
+                <div class="ok-msg" id="okMsg">✅ Дякуємо! У робочій версії це повідомлення за 1 секунду надходить власнику мийки в Telegram.</div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const burgerBtn = document.getElementById("burgerBtn");
+        const navMenu = document.getElementById("navMenu");
+        burgerBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("open");
+            burgerBtn.textContent = navMenu.classList.contains("open") ? "✕" : "☰";
+        });
+        navMenu.querySelectorAll("a").forEach((l) => l.addEventListener("click", () => {
+            navMenu.classList.remove("open");
+            burgerBtn.textContent = "☰";
+        }));
+
+        const modal = document.getElementById("modal");
+        const topicInput = document.getElementById("cTopic");
+        document.querySelectorAll("[data-modal-topic]").forEach((b) => {
+            b.addEventListener("click", () => {
+                topicInput.value = b.dataset.modalTopic;
+                modal.classList.add("open");
+                document.getElementById("okMsg").style.display = "none";
+            });
+        });
+        document.getElementById("closeBtn").addEventListener("click", () => modal.classList.remove("open"));
+        modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+        document.getElementById("leadForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                await fetch("/api/lead", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        source: "🔥 ХТОСЬ ПРОТЕСТУВАВ ПРОТОТИП МИЙКИ CROCODILE (ВІННИЦЯ)!",
+                        name: document.getElementById("cName").value,
+                        phone: document.getElementById("cPhone").value,
+                        car: topicInput.value
+                    })
+                });
+            } catch (_) {}
+            document.getElementById("okMsg").style.display = "block";
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
