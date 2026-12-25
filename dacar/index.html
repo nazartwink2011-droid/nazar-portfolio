@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автоцентр «ДА, CAR!» Вінниця — Діагностика ходової, АКПП, 3D Розвал, ТО</title>
+    <meta name="description" content="Автокомплекс ДА, CAR! у Вінниці (вул. Академіка Янгеля, 4Н). Діагностика та ремонт ходової частини, ремонт АКПП/МКПП, 3D розвал-сходження, автоелектрик, ТО, шиномонтаж та автомийка.">
+    <meta property="og:title" content="Автоцентр «ДА, CAR!» — Комплексне СТО у м. Вінниця">
+    <meta property="og:description" content="Вул. Академіка Янгеля, 4Н. Діагностика ходової, КПП, автоелектрик, ТО, шиномонтаж та автомийка. Запис: (067) 991-27-27.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: #0b0e14; color: #f1f5f9; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+        /* Шапка */
+        .header { background: rgba(11, 14, 20, 0.94); border-bottom: 1px solid #1e2533; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 12px; }
+        .logo { font-size: 23px; font-weight: 900; color: #fff; text-decoration: none; letter-spacing: 0.5px; white-space: nowrap; }
+        .logo span { color: #ff5a1f; }
+        .nav { display: flex; gap: 26px; }
+        .nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; }
+        .nav a:hover { color: #ff7847; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .header-phone { color: #fff; background: #ff5a1f; padding: 8px 14px; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 14px; white-space: nowrap; }
+        .burger { display: none; background: #161c28; color: #fff; border: 1px solid #2a344a; border-radius: 8px; width: 38px; height: 38px; font-size: 19px; cursor: pointer; align-items: center; justify-content: center; }
+
+        /* Перший екран */
+        .hero { padding: 74px 0 64px; background: radial-gradient(circle at top right, rgba(255, 90, 31, 0.17), transparent 56%); border-bottom: 1px solid #1e2533; }
+        .badge { display: inline-block; background: rgba(255, 90, 31, 0.14); color: #ff946b; border: 1px solid rgba(255, 90, 31, 0.35); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+        h1 { font-size: 44px; line-height: 1.15; max-width: 780px; margin-bottom: 16px; }
+        .hero-sub { color: #94a3b8; font-size: 18px; max-width: 660px; margin-bottom: 30px; }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 42px; }
+        .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer; font-family: inherit; border: none; text-align: center; transition: transform 0.15s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-orange { background: #ff5a1f; color: #fff; }
+        .btn-dark { background: #141924; color: #f1f5f9; border: 1px solid #2a344a; font-weight: 700; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 720px; }
+        .stat { background: #121722; border: 1px solid #222b3d; padding: 14px 16px; border-radius: 12px; }
+        .stat strong { display: block; font-size: 19px; color: #ff7847; margin-bottom: 2px; }
+        .stat span { font-size: 13px; color: #94a3b8; }
+
+        /* Секції */
+        .section { padding: 68px 0; }
+        .section-alt { background: #0e121a; border-top: 1px solid #1e2533; border-bottom: 1px solid #1e2533; }
+        .sec-title { font-size: 32px; margin-bottom: 8px; }
+        .sec-sub { color: #94a3b8; margin-bottom: 34px; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .card { background: #121722; border: 1px solid #222b3d; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s; }
+        .card:hover { border-color: #ff5a1f; }
+        .card-tag { display: inline-block; font-size: 12px; font-weight: 800; color: #ff7847; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .card h3 { font-size: 19px; margin-bottom: 10px; }
+        .card p { color: #94a3b8; font-size: 15px; margin-bottom: 16px; }
+        .card-action { color: #ff7847; font-weight: 700; font-size: 15px; cursor: pointer; background: none; border: none; text-align: left; padding: 0; font-family: inherit; }
+
+        /* Контакти */
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+        .contacts-box { background: #121722; border: 1px solid #222b3d; border-radius: 14px; padding: 28px; }
+        .c-item { margin-bottom: 18px; }
+        .c-label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 4px; }
+        .phones-list { display: flex; flex-direction: column; gap: 5px; }
+        .phone-link { color: #ff7847; font-size: 22px; font-weight: 800; text-decoration: none; }
+        .c-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+        .map-wrap { border-radius: 14px; overflow: hidden; border: 1px solid #222b3d; min-height: 420px; }
+        .map-wrap iframe { width: 100% !important; height: 100% !important; min-height: 420px; border: 0; display: block; }
+
+        /* Демо-плашка */
+        .demo-banner { background: #151b28; border-top: 1px solid #2a344a; padding: 18px 0; text-align: center; font-size: 14px; color: #cbd5e1; }
+        .demo-banner a { color: #ff7847; font-weight: 700; text-decoration: none; }
+
+        /* Модалка */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(5, 7, 11, 0.85); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: #121722; border: 1px solid #2a344a; border-radius: 16px; padding: 26px; width: 100%; max-width: 430px; position: relative; }
+        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; }
+        .modal-box input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #2a344a; background: #0b0e14; color: #fff; font-size: 15px; font-family: inherit; }
+        .modal-box input:focus { outline: none; border-color: #ff5a1f; }
+        .ok-msg { display: none; margin-top: 12px; padding: 10px; border-radius: 8px; background: rgba(34, 197, 94, 0.16); color: #4ade80; text-align: center; font-size: 14px; }
+
+        @media (max-width: 920px) {
+            .nav { display: none; }
+            .burger { display: inline-flex; }
+            .nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #0e121a; border-bottom: 1px solid #222b3d; padding: 18px 20px; gap: 16px; }
+            .grid-3, .contacts-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .hero { padding: 42px 0 38px; }
+            h1 { font-size: 28px; }
+            .hero-btns { flex-direction: column; }
+            .btn { width: 100%; }
+            .stats { grid-template-columns: 1fr; gap: 10px; }
+            .map-wrap, .map-wrap iframe { height: 300px; min-height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">ДА, <span>CAR!</span></a>
+            <nav class="nav" id="navMenu">
+                <a href="#services">Послуги комплексу</a>
+                <a href="#why">Переваги</a>
+                <a href="#contacts">Контакти (Янгеля, 4Н)</a>
+            </nav>
+            <div class="header-right">
+                <a href="tel:+380679912727" class="header-phone">067 991-27-27</a>
+                <button type="button" class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge">📍 м. Вінниця • вул. Академіка Янгеля, 4Н • Пн–Сб</span>
+            <h1>Повноцінний автокомплекс у Вінниці: від діагностики ходової до АКПП, шиномонтажу та мийки</h1>
+            <p class="hero-sub">
+                Професійний ремонт і технічне обслуговування іномарок та електромобілів на одній території. Зручна безготівкова оплата карткою / NFC та швидкий онлайн-запис.
+            </p>
+            <div class="hero-btns">
+                <button type="button" class="btn btn-orange" data-open-modal="Діагностика ходової / запис на СТО">Записатися на діагностику</button>
+                <a href="tel:+380679912727" class="btn btn-dark">📞 Подзвонити: 067 991-27-27</a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <strong>300+ відгуків</strong>
+                    <span>відомий автокомплекс Вінниці</span>
+                </div>
+                <div class="stat">
+                    <strong>PayPass / NFC</strong>
+                    <span>оплата карткою, смартфоном, готівкою</span>
+                </div>
+                <div class="stat">
+                    <strong>Повний цикл</strong>
+                    <span>СТО + 3D Розвал + Шиномонтаж + Мийка</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="sec-title">Послуги автоцентру «ДА, CAR!»</h2>
+            <p class="sec-sub">Комплексне вирішення технічних питань вашого авто в одному місці</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <span class="card-tag">Пріоритетний напрямок</span>
+                        <h3>Діагностика та ремонт ходової</h3>
+                        <p>Детальна перевірка підвіски, виявлення стуків і люфтів, заміна амортизаторів, важелів, сайлентблоків та гальмівної системи.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Діагностика ходової частини">Записатися на огляд ходової →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-tag">Трансмісія</span>
+                        <h3>Діагностика та ремонт АКПП / МКПП</h3>
+                        <p>Обслуговування автоматичних і механічних коробок передач, трансмісії, заміна зчеплення та трансмісійних рідин.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Діагностика / обслуговування КПП">Консультація майстра →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-tag">Точність керування</span>
+                        <h3>3D Розвал-сходження</h3>
+                        <p>Комп'ютерне регулювання кутів коліс після ремонту підвіски або сезонної заміни шин для рівномірного зносу гуми.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="3D Розвал-сходження">Забронювати стенд →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Автоелектрик та Діагностика</h3>
+                        <p>Комп'ютерна діагностика електронних систем, усунення помилок, ремонт електроустаткування та обслуговування електромобілів.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Комп'ютерна діагностика / Автоелектрик">Записатися до електрика →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Планове ТО та заміна мастил</h3>
+                        <p>Регламентне обслуговування, заміна моторної оливи, фільтрів і технічних рідин із підбором якісних розхідників.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Планове ТО та заміна мастила">Розрахувати ТО →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Шиномонтаж та Автомийка</h3>
+                        <p>Сезонна перевзувка, балансування коліс і догляд за чистотою авто безпосередньо на території автоцентру.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Шиномонтаж / Автомийка">Записатися на час →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why" class="section section-alt">
+        <div class="container">
+            <h2 class="sec-title">Переваги обслуговування у «ДА, CAR!»</h2>
+            <p class="sec-sub">Масштаб повноцінного автоцентру та зручність для кожного клієнта</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Весь сервіс на одній території</h3>
+                    <p style="margin-bottom:0;">Ремонт ходової, розвал-сходження, електрика, шиномонтаж і мийка на вул. Академіка Янгеля, 4Н — економія вашого часу.</p>
+                </div>
+                <div class="card">
+                    <h3>Єдиний номер на всіх операторів</h3>
+                    <p style="margin-bottom:0;">Легко додзвонитися з Київстар, Lifecell або Vodafone (991-27-27) або залишити онлайн-заявку на сайті за 10 секунд.</p>
+                </div>
+                <div class="card">
+                    <h3>Зручна оплата та прозорість</h3>
+                    <p style="margin-bottom:0;">Узгоджуємо перелік робіт після діагностики. Приймаємо оплату карткою, NFC (Apple Pay / Google Pay) та готівкою.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="sec-title">Контакти та маршрут до автоцентру</h2>
+            <p class="sec-sub">Зателефонуйте або залиште заявку онлайн — запишемо на зручний час</p>
+
+            <div class="contacts-grid">
+                <div class="contacts-box">
+                    <div class="c-item">
+                        <span class="c-label">Адреса у Вінниці</span>
+                        <strong>вул. Академіка Янгеля (колишня Фрунзе), 4Н</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Графік роботи</span>
+                        <strong>Пн–Пт: 09:00–18:00 • Сб: 09:00–17:00</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Телефони автоцентру</span>
+                        <div class="phones-list">
+                            <a href="tel:+380679912727" class="phone-link">(067) 991-27-27</a>
+                            <a href="tel:+380939912727" class="phone-link">(093) 991-27-27</a>
+                            <a href="tel:+380669912727" class="phone-link">(066) 991-27-27</a>
+                        </div>
+                    </div>
+
+                    <div class="c-btns">
+                        <button type="button" class="btn btn-orange" data-open-modal="Запис в автоцентр ДА, CAR!">📝 Записатися онлайн</button>
+                        <a href="viber://chat?number=%2B380679912727" class="btn btn-dark">💬 Написати у Viber</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Вінниця+вулиця+Академіка+Янгеля+4Н+Да+Кар" target="_blank" class="btn btn-dark">🗺️ Прокласти маршрут у Google Maps</a>
+                    </div>
+                </div>
+
+                <div class="map-wrap">
+                    <iframe
+                        src="https://maps.google.com/maps?q=%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F,+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D1%96%D0%BA%D0%B0+%D0%AF%D0%BD%D0%B3%D0%B5%D0%BB%D1%8F,+4%D0%9D&z=16&output=embed"
+                        loading="lazy"
+                        title="Карта Автоцентр ДА, CAR! Вінниця">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="demo-banner">
+        <div class="container">
+            Демо-прототип розроблено спеціально для <strong>Автоцентру «ДА, CAR!» (м. Вінниця)</strong> • Можливе підключення на ваш домен <code>dacar.vn.ua</code> • Розробник: <a href="https://t.me/NazarGervasiy" target="_blank">Назар (@NazarGervasiy)</a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="closeBtn">✕</button>
+            <h3 style="font-size:21px; margin-bottom:6px;">Запис в автоцентр «ДА, CAR!»</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:16px;">Залиште номер — адміністратор передзвонить для підтвердження часу</p>
+            <form id="leadForm">
+                <input type="text" id="cName" placeholder="Ваше ім'я" required>
+                <input type="tel" id="cPhone" placeholder="+380 ..." required>
+                <input type="text" id="cCar" placeholder="Марка авто та послуга (напр. ходова, розвал, КПП)">
+                <button type="submit" class="btn btn-orange" style="width:100%;">Відправити заявку</button>
+                <div class="ok-msg" id="okMsg">✅ Дякуємо! У робочій версії ця заявка за 1 секунду надходить адміністратору автоцентру в Telegram.</div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const burgerBtn = document.getElementById("burgerBtn");
+        const navMenu = document.getElementById("navMenu");
+        burgerBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("open");
+            burgerBtn.textContent = navMenu.classList.contains("open") ? "✕" : "☰";
+        });
+        navMenu.querySelectorAll("a").forEach((l) => l.addEventListener("click", () => {
+            navMenu.classList.remove("open");
+            burgerBtn.textContent = "☰";
+        }));
+
+        const modal = document.getElementById("modal");
+        const cCar = document.getElementById("cCar");
+        document.querySelectorAll("[data-open-modal]").forEach((b) => {
+            b.addEventListener("click", () => {
+                if (b.dataset.openModal) cCar.value = b.dataset.openModal;
+                modal.classList.add("open");
+                document.getElementById("okMsg").style.display = "none";
+            });
+        });
+        document.getElementById("closeBtn").addEventListener("click", () => modal.classList.remove("open"));
+        modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+        document.getElementById("leadForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                await fetch("/api/lead", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        source: "🔥 ХТОСЬ ПРОТЕСТУВАВ ПРОТОТИП АВТОЦЕНТРУ ДА, CAR! (ВІННИЦЯ)!",
+                        name: document.getElementById("cName").value,
+                        phone: document.getElementById("cPhone").value,
+                        car: cCar.value
+                    })
+                });
+            } catch (_) {}
+            document.getElementById("okMsg").style.display = "block";
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
