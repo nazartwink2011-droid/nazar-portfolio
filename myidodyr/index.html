@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автомийка «Мийдодір» Вінниця (Вишенька) — Комплексна мийка, Хімчистка, Детейлінг</title>
+    <meta name="description" content="Автомийка та детейлінг Мийдодір у Вінниці (Вишенька, вул. Миколи Ващука / Квятека, 1В). Комплексна мийка авто, прибирання та хімчистка салону, детейлінг, мийка двигуна, оплата NFC.">
+    <meta property="og:title" content="Автомийка «Мийдодір» — Мийка та Детейлінг на Вишеньці (Вінниця)">
+    <meta property="og:description" content="Приїжджайте на точний час без черг: комплексна мийка, прибирання салону, хімчистка та детейлінг. Щодня 08:00–20:00.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: #071018; color: #f1f5f9; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+        /* Шапка */
+        .header { background: rgba(7, 16, 24, 0.94); border-bottom: 1px solid #152838; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 12px; }
+        .logo { font-size: 23px; font-weight: 900; color: #fff; text-decoration: none; letter-spacing: 0.4px; white-space: nowrap; }
+        .logo span { color: #06b6d4; }
+        .nav { display: flex; gap: 26px; }
+        .nav a { color: #cbd5e1; text-decoration: none; font-size: 15px; }
+        .nav a:hover { color: #22d3ee; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .header-phone { color: #041318; background: #06b6d4; padding: 8px 14px; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 14px; white-space: nowrap; }
+        .burger { display: none; background: #0e1e2b; color: #fff; border: 1px solid #1e3a4f; border-radius: 8px; width: 38px; height: 38px; font-size: 19px; cursor: pointer; align-items: center; justify-content: center; }
+
+        /* Перший екран */
+        .hero { padding: 74px 0 64px; background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.18), transparent 56%); border-bottom: 1px solid #152838; }
+        .badge { display: inline-block; background: rgba(6, 182, 212, 0.14); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+        h1 { font-size: 44px; line-height: 1.15; max-width: 770px; margin-bottom: 16px; }
+        .hero-sub { color: #94a3b8; font-size: 18px; max-width: 650px; margin-bottom: 30px; }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 42px; }
+        .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer; font-family: inherit; border: none; text-align: center; transition: transform 0.15s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-cyan { background: #06b6d4; color: #041318; }
+        .btn-dark { background: #0d1c28; color: #f1f5f9; border: 1px solid #1e3a4f; font-weight: 700; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 700px; }
+        .stat { background: #0c1924; border: 1px solid #193144; padding: 14px 16px; border-radius: 12px; }
+        .stat strong { display: block; font-size: 19px; color: #22d3ee; margin-bottom: 2px; }
+        .stat span { font-size: 13px; color: #94a3b8; }
+
+        /* Секції */
+        .section { padding: 68px 0; }
+        .section-alt { background: #0a151f; border-top: 1px solid #152838; border-bottom: 1px solid #152838; }
+        .sec-title { font-size: 32px; margin-bottom: 8px; }
+        .sec-sub { color: #94a3b8; margin-bottom: 30px; }
+
+        /* Інтерактивні пакети */
+        .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+        .tab-btn { padding: 11px 20px; border-radius: 10px; border: 1px solid #1e3a4f; background: #0c1924; color: #cbd5e1; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; }
+        .tab-btn.active { background: #06b6d4; color: #041318; border-color: #06b6d4; }
+        .pkg-box { background: #0c1924; border: 1px solid #1e3a4f; border-radius: 16px; padding: 30px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
+        .pkg-list { list-style: none; color: #cbd5e1; margin-top: 12px; }
+        .pkg-list li { margin-bottom: 8px; font-size: 15px; }
+        .pkg-cta { background: #071018; border: 1px solid #193144; border-radius: 14px; padding: 24px; text-align: center; }
+        .pkg-badge { color: #22d3ee; font-size: 20px; font-weight: 800; margin: 8px 0 16px; display: block; }
+
+        /* Картки */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .card { background: #0c1924; border: 1px solid #193144; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s; }
+        .card:hover { border-color: #06b6d4; }
+        .card-tag { display: inline-block; font-size: 12px; font-weight: 800; color: #22d3ee; text-transform: uppercase; margin-bottom: 8px; }
+        .card h3 { font-size: 19px; margin-bottom: 10px; }
+        .card p { color: #94a3b8; font-size: 15px; margin-bottom: 16px; }
+        .card-action { color: #22d3ee; font-weight: 700; font-size: 15px; cursor: pointer; background: none; border: none; text-align: left; padding: 0; font-family: inherit; }
+
+        /* Контакти */
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+        .contacts-box { background: #0c1924; border: 1px solid #193144; border-radius: 14px; padding: 28px; }
+        .c-item { margin-bottom: 18px; }
+        .c-label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 4px; }
+        .phones-list { display: flex; flex-direction: column; gap: 6px; }
+        .phone-link { color: #22d3ee; font-size: 23px; font-weight: 800; text-decoration: none; }
+        .c-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+        .map-wrap { border-radius: 14px; overflow: hidden; border: 1px solid #193144; min-height: 410px; }
+        .map-wrap iframe { width: 100% !important; height: 100% !important; min-height: 410px; border: 0; display: block; }
+
+        /* Демо-плашка */
+        .demo-banner { background: #0d1d2a; border-top: 1px solid #1e3a4f; padding: 18px 0; text-align: center; font-size: 14px; color: #cbd5e1; }
+        .demo-banner a { color: #22d3ee; font-weight: 700; text-decoration: none; }
+
+        /* Модалка */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(4, 10, 15, 0.85); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: #0c1924; border: 1px solid #1e3a4f; border-radius: 16px; padding: 26px; width: 100%; max-width: 430px; position: relative; }
+        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; }
+        .modal-box input { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #1e3a4f; background: #071018; color: #fff; font-size: 15px; font-family: inherit; }
+        .modal-box input:focus { outline: none; border-color: #06b6d4; }
+        .ok-msg { display: none; margin-top: 12px; padding: 10px; border-radius: 8px; background: rgba(34, 197, 94, 0.16); color: #4ade80; text-align: center; font-size: 14px; }
+
+        @media (max-width: 920px) {
+            .nav { display: none; }
+            .burger { display: inline-flex; }
+            .nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #0a151f; border-bottom: 1px solid #193144; padding: 18px 20px; gap: 16px; }
+            .pkg-box, .grid-3, .contacts-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .hero { padding: 42px 0 38px; }
+            h1 { font-size: 28px; }
+            .hero-btns { flex-direction: column; }
+            .btn { width: 100%; }
+            .stats { grid-template-columns: 1fr; gap: 10px; }
+            .map-wrap, .map-wrap iframe { height: 300px; min-height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">МИЙ<span>ДОДІР</span></a>
+            <nav class="nav" id="navMenu">
+                <a href="#packages">Комплекси</a>
+                <a href="#services">Усі послуги</a>
+                <a href="#contacts">Контакти (Вишенька)</a>
+            </nav>
+            <div class="header-right">
+                <a href="tel:+380672709659" class="header-phone">067 270-96-59</a>
+                <button type="button" class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge">💧 Вінниця, Вишенька • вул. Миколи Ващука (Квятека), 1В • Щодня 08:00–20:00</span>
+            <h1>Дбайлива автомийка, прибирання салону та детейлінг без очікування в черзі</h1>
+            <p class="hero-sub">
+                Комплексне миття кузова, ретельне чищення салону, професійна хімчистка та детейлінг-догляд. Оплата карткою, смартфоном (NFC) або готівкою.
+            </p>
+            <div class="hero-btns">
+                <button type="button" class="btn btn-cyan" data-open-modal="Комплексна мийка авто">Записатися на точний час</button>
+                <a href="tel:+380672709659" class="btn btn-dark">📞 Подзвонити: 067 270-96-59</a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <strong>08:00–20:00</strong>
+                    <span>працюємо щодня без вихідних</span>
+                </div>
+                <div class="stat">
+                    <strong>PayPass / NFC</strong>
+                    <span>зручна оплата карткою та телефоном</span>
+                </div>
+                <div class="stat">
+                    <strong>Детейлінг</strong>
+                    <span>глибока чистота кузова і салону</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages" class="section section-alt">
+        <div class="container">
+            <h2 class="sec-title">Оберіть формат догляду за авто</h2>
+            <p class="sec-sub">Забронюйте бокс онлайн на зручну годину, щоб не втрачати час у живій черзі</p>
+
+            <div class="tabs">
+                <button type="button" class="tab-btn active" data-pkg="wash">🚿 Комплекс: Кузов + Салон</button>
+                <button type="button" class="tab-btn" data-pkg="detail">✨ Хімчистка та Детейлінг</button>
+                <button type="button" class="tab-btn" data-pkg="extra">🧼 Мийка двигуна / Килими</button>
+            </div>
+
+            <div class="pkg-box">
+                <div>
+                    <h3 id="pkgTitle" style="font-size:23px;">Комплексна мийка кузова + Прибирання салону</h3>
+                    <ul class="pkg-list" id="pkgList">
+                        <li>✓ Безконтактне та ручне делікатне миття кузова, порогів і арок</li>
+                        <li>✓ Чищення дисків, чорніння гуми та протирання скла без розводів</li>
+                        <li>✓ Ретельний пилосос салону й багажника, вологе прибирання пластику</li>
+                    </ul>
+                </div>
+                <div class="pkg-cta">
+                    <span style="color:#94a3b8; font-size:13px;">Попереднє бронювання боксу:</span>
+                    <span class="pkg-badge" id="pkgSub">Швидкий запис без черги</span>
+                    <button type="button" class="btn btn-cyan" id="bookPkgBtn" style="width:100%;">Забронювати зручний час</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="sec-title">Усі послуги «Мийдодір»</h2>
+            <p class="sec-sub">Від щоденної експрес-мийки до повного оновлення інтер'єру та екстер'єру авто</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <span class="card-tag">Щоденний догляд</span>
+                        <h3>Комплексна мийка авто</h3>
+                        <p>Якісна автохімія, увага до важкодоступних місць, дверних прорізів, килимків та дисків.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Комплексна мийка авто">Записатися →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-tag">Ідеальний інтер'єр</span>
+                        <h3>Прибирання та хімчистка салону</h3>
+                        <p>Глибоке очищення тканинних і шкіряних сидінь, стелі, ковроліну, видалення плям та неприємних запахів.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Хімчистка салону">Уточнити вартість →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="card-tag">Блиск та захист</span>
+                        <h3>Детейлінг та твердий віск</h3>
+                        <p>Детейлінг-догляд за кузовом і салоном, нанесення захисного воску та гідрофобних покриттів.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Детейлінг-догляд">Записатися на детейлінг →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Делікатна мийка двигуна</h3>
+                        <p>Безпечне очищення підкапотного простору спеціальними діелектричними складами та дбайливе сушіння.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Мийка двигуна">Забронювати час →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Прання та чистка килимів</h3>
+                        <p>Професійне глибоке прання домашніх килимів під тиском зі спеціалізованою гіпоалергенною хімією.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Прання килимів">Залишити заявку →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Зручна безготівкова оплата</h3>
+                        <p>Приймаємо оплату банківськими картками, смартфоном через NFC (Apple Pay / Google Pay) та готівкою.</p>
+                    </div>
+                    <button type="button" class="card-action" data-open-modal="Запис на мийку">Записатися онлайн →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="section section-alt">
+        <div class="container">
+            <h2 class="sec-title">Контакти та схема проїзду</h2>
+            <p class="sec-sub">Зателефонуйте або залиште заявку онлайн — запишемо вас на зручну годину</p>
+
+            <div class="contacts-grid">
+                <div class="contacts-box">
+                    <div class="c-item">
+                        <span class="c-label">Адреса у Вінниці (Вишенька)</span>
+                        <strong>вул. Миколи Ващука (Квятека), 1В</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Графік роботи</span>
+                        <strong>Щодня: 08:00–20:00 (без вихідних)</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Телефони для запису</span>
+                        <div class="phones-list">
+                            <a href="tel:+380672709659" class="phone-link">(067) 270-96-59</a>
+                            <a href="tel:+380635036050" class="phone-link">(063) 503-60-50</a>
+                        </div>
+                    </div>
+
+                    <div class="c-btns">
+                        <button type="button" class="btn btn-cyan" data-open-modal="Запис на автомийку Мийдодір">📝 Записатися онлайн</button>
+                        <a href="viber://chat?number=%2B380672709659" class="btn btn-dark">💬 Написати у Viber</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Вінниця+вулиця+Миколи+Ващука+1В+Мийдодір" target="_blank" class="btn btn-dark">🗺️ Прокласти маршрут у Google Maps</a>
+                    </div>
+                </div>
+
+                <div class="map-wrap">
+                    <iframe
+                        src="https://maps.google.com/maps?q=%D0%92%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F,+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B8+%D0%92%D0%B0%D1%89%D1%83%D0%BA%D0%B0,+1%D0%92&z=16&output=embed"
+                        loading="lazy"
+                        title="Карта Автомийка Мийдодір Вінниця">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="demo-banner">
+        <div class="container">
+            Демо-прототип розроблено спеціально для <strong>Автомийки «Мийдодір» (м. Вінниця)</strong> • Розробник: <a href="https://t.me/NazarGervasiy" target="_blank">Назар (@NazarGervasiy)</a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="closeBtn">✕</button>
+            <h3 style="font-size:21px; margin-bottom:6px;">Запис у «Мийдодір»</h3>
+            <p style="color:#94a3b8; font-size:14px; margin-bottom:16px;">Залиште номер — адміністратор підтвердить вільний час</p>
+            <form id="leadForm">
+                <input type="text" id="cName" placeholder="Ваше ім'я" required>
+                <input type="tel" id="cPhone" placeholder="+380 ..." required>
+                <input type="text" id="cCar" placeholder="Авто, бажаний час та послуга">
+                <button type="submit" class="btn btn-cyan" style="width:100%;">Підтвердити запис</button>
+                <div class="ok-msg" id="okMsg">✅ Дякуємо! У робочій версії ця заявка за 1 секунду надходить адміністратору мийки в Telegram.</div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const burgerBtn = document.getElementById("burgerBtn");
+        const navMenu = document.getElementById("navMenu");
+        burgerBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("open");
+            burgerBtn.textContent = navMenu.classList.contains("open") ? "✕" : "☰";
+        });
+        navMenu.querySelectorAll("a").forEach((l) => l.addEventListener("click", () => {
+            navMenu.classList.remove("open");
+            burgerBtn.textContent = "☰";
+        }));
+
+        const pkgs = {
+            wash: {
+                title: "Комплексна мийка кузова + Прибирання салону",
+                sub: "Запис на точну годину без черги",
+                items: [
+                    "✓ Безконтактне та ручне делікатне миття кузова, порогів і арок",
+                    "✓ Чищення дисків, чорніння гуми та протирання скла без розводів",
+                    "✓ Ретельний пилосос салону й багажника, вологе прибирання пластику"
+                ]
+            },
+            detail: {
+                title: "Детейлінг-догляд та Глибока хімчистка салону",
+                sub: "Повне оновлення вигляду авто",
+                items: [
+                    "✓ Детальна хімчистка сидінь, стелі, дверних карт та підлоги",
+                    "✓ Консервація пластику та догляд за шкірою преміум-складами",
+                    "✓ Нанесення твердого захисного воску з потужним гідрофобом"
+                ]
+            },
+            extra: {
+                title: "Делікатна мийка двигуна та Прання килимів",
+                sub: "Спеціалізоване чищення та сушіння",
+                items: [
+                    "✓ Безпечне очищення підкапотного простору діелектричною хімією",
+                    "✓ Професійне прання побутових килимів під високим тиском",
+                    "✓ Зручна оплата карткою, NFC або готівкою"
+                ]
+            }
+        };
+
+        let activeTitle = pkgs.wash.title;
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                const p = pkgs[btn.dataset.pkg];
+                activeTitle = p.title;
+                document.getElementById("pkgTitle").textContent = p.title;
+                document.getElementById("pkgSub").textContent = p.sub;
+                document.getElementById("pkgList").innerHTML = p.items.map((i) => `<li>${i}</li>`).join("");
+            });
+        });
+
+        const modal = document.getElementById("modal");
+        const cCar = document.getElementById("cCar");
+        document.querySelectorAll("[data-open-modal]").forEach((b) => {
+            b.addEventListener("click", () => {
+                if (b.dataset.openModal) cCar.value = b.dataset.openModal;
+                modal.classList.add("open");
+                document.getElementById("okMsg").style.display = "none";
+            });
+        });
+        document.getElementById("bookPkgBtn").addEventListener("click", () => {
+            cCar.value = activeTitle;
+            modal.classList.add("open");
+            document.getElementById("okMsg").style.display = "none";
+        });
+        document.getElementById("closeBtn").addEventListener("click", () => modal.classList.remove("open"));
+        modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+        document.getElementById("leadForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                await fetch("/api/lead", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        source: "🔥 ХТОСЬ ПРОТЕСТУВАВ ПРОТОТИП МИЙДОДІР (ВІННИЦЯ)!",
+                        name: document.getElementById("cName").value,
+                        phone: document.getElementById("cPhone").value,
+                        car: cCar.value
+                    })
+                });
+            } catch (_) {}
+            document.getElementById("okMsg").style.display = "block";
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
