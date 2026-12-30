@@ -3,515 +3,740 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кафе «ДОМІНО» Кодима — Точна карта залу, Меню з фото та Доставка</title>
-    <meta name="description" content="Кафе Доміно (м. Кодима, вул. Юзефа Любомирського, 74). Оберіть столик на точній схемі залу та кабінки, замовляйте страви до приходу або доставку.">
+    <title>DOMINO — Кафе, Карта посадок 3D та Онлайн-меню (м. Кодима)</title>
+    <meta name="description" content="Кафе Доміно у м. Кодима (вул. Юзефа Любомирського, 74). Оберіть столик на інтерактивній карті залу, подивіться своє місце посадки та зробіть передзамовлення страв або доставку.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #080706;
-            --surface: #12100d;
-            --surface-2: #1a1612;
-            --border: #2c251d;
-            --gold: #d4af37;
-            --gold-bright: #f3cf5f;
-            --gold-soft: rgba(212, 175, 55, 0.14);
-            --text: #f8f5f0;
-            --muted: #a39a8e;
+            --bg: #000000;
+            --panel: #0c0c0e;
+            --panel-2: #131317;
+            --line: #222226;
+            --ink: #ecece6;
+            --muted: #8e8e98;
+            --signal: #f59e0b;
+            --signal-glow: rgba(245, 158, 11, 0.24);
             --free: #34d399;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
         body {
-            background: var(--bg); color: var(--text);
-            font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-            line-height: 1.55; overflow-x: hidden; padding-bottom: 84px;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Onest", system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 100px;
         }
-        .serif { font-family: "Cormorant Garamond", Georgia, serif; }
-        .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+        ::selection { background: var(--signal); color: #000; }
 
-        /* Шапка */
+        .display { font-family: "Unbounded", sans-serif; letter-spacing: -0.03em; line-height: 1.08; }
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        /* === 1. PRELOADER У СТИЛІ TEMIKCODE === */
+        #pre {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: clip-path 0.85s cubic-bezier(.76, 0, .24, 1);
+            clip-path: inset(0 0 0 0);
+        }
+        #pre.done { clip-path: inset(0 0 100% 0); pointer-events: none; }
+        .pre-word {
+            font-family: "Unbounded", sans-serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 800; letter-spacing: -0.03em;
+            display: flex; gap: 3px; overflow: hidden; margin-bottom: 20px;
+        }
+        .pre-word span {
+            display: inline-block;
+            transform: translateY(110%);
+            animation: riseUp 0.55s cubic-bezier(.22, 1, .36, 1) forwards;
+        }
+        .pre-word span.accent { color: var(--signal); }
+        .pre-track { width: min(280px, 72vw); height: 1px; background: #222226; position: relative; overflow: hidden; }
+        .pre-bar { height: 100%; width: 0%; background: var(--signal); transition: width 0.08s linear; }
+        .pre-pct {
+            margin-top: 12px; font-family: "Unbounded", sans-serif;
+            font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+        }
+        @keyframes riseUp { to { transform: translateY(0); } }
+
+        /* Фонові світлові маркери на Canvas */
+        #bgCanvas {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none; opacity: 0.55;
+        }
+
+        /* === 2. STICKY HEADER + GOOEY PILL NAV === */
         .header {
-            background: rgba(8, 7, 6, 0.92); border-bottom: 1px solid var(--border);
-            position: sticky; top: 0; z-index: 120; backdrop-filter: blur(16px);
+            position: sticky; top: 0; z-index: 140;
+            height: 68px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
         }
-        .header-inner { display: flex; justify-content: space-between; align-items: center; height: 72px; gap: 12px; }
-        .logo { text-decoration: none; color: var(--text); display: flex; flex-direction: column; line-height: 1; }
-        .logo-main { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 700; letter-spacing: 3px; }
-        .logo-main span { color: var(--gold); }
-        .logo-sub { font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
-        .nav { display: flex; gap: 28px; }
-        .nav a { color: #d6d0c6; text-decoration: none; font-size: 14px; font-weight: 600; }
-        .nav a:hover { color: var(--gold-bright); }
-        .header-right { display: flex; align-items: center; gap: 10px; }
-        .cart-top-btn {
-            background: var(--gold-soft); color: var(--gold-bright);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            padding: 9px 16px; border-radius: 999px;
-            font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit;
+        .header-row {
+            height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px;
         }
-        .burger { display: none; background: var(--surface-2); color: #fff; border: 1px solid var(--border); border-radius: 8px; width: 40px; height: 40px; font-size: 19px; cursor: pointer; align-items: center; justify-content: center; }
+        .brand {
+            text-decoration: none; color: var(--ink);
+            font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 18px;
+            display: inline-flex; align-items: center; gap: 8px; letter-spacing: -0.02em;
+        }
+        .brand-bar { width: 4px; height: 20px; background: var(--signal); border-radius: 2px; box-shadow: 0 0 12px var(--signal); }
 
-        /* Hero */
-        .hero {
-            padding: 64px 0 54px;
-            background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.16), transparent 50%);
-            border-bottom: 1px solid var(--border);
-        }
-        .eyebrow {
-            display: inline-block; background: var(--gold-soft); color: var(--gold-bright);
-            border: 1px solid rgba(212, 175, 55, 0.32); padding: 6px 15px; border-radius: 999px;
-            font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 16px;
-        }
-        .hero h1 { font-family: "Cormorant Garamond", serif; font-size: 54px; line-height: 1.07; max-width: 820px; margin-bottom: 16px; }
-        .hero h1 em { color: var(--gold); font-style: italic; }
-        .hero-sub { color: var(--muted); font-size: 17px; max-width: 640px; margin-bottom: 28px; }
-        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
-        .btn {
-            display: inline-block; padding: 14px 26px; border-radius: 999px;
-            font-size: 15px; font-weight: 700; text-decoration: none;
-            cursor: pointer; font-family: inherit; border: none; text-align: center; transition: all 0.2s;
-        }
-        .btn-gold { background: linear-gradient(135deg, var(--gold-bright), #b68d1c); color: #090806; box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22); }
-        .btn-gold:hover { transform: translateY(-2px); }
-        .btn-outline { background: rgba(255,255,255,0.03); color: var(--text); border: 1px solid #3a3229; }
-        .btn-outline:hover { border-color: var(--gold); color: var(--gold-bright); }
-
-        .section { padding: 68px 0; }
-        .section-alt { background: #0c0a08; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-        .sec-kicker { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 6px; }
-        .sec-title { font-family: "Cormorant Garamond", serif; font-size: 42px; line-height: 1.12; margin-bottom: 8px; }
-        .sec-sub { color: var(--muted); margin-bottom: 22px; max-width: 720px; }
-
-        /* =====================================================================
-           ТОЧНА 2D АРХІТЕКТУРНА КАРТА ПОСАДОК ЗА КРЕСЛЕННЯМ (1140 x 620 px)
-           ===================================================================== */
-        .map-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
-        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-        .f-pill {
-            padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-            background: var(--surface); color: #d6d0c6; font-size: 13px; font-weight: 700;
-            cursor: pointer; font-family: inherit;
-        }
-        .f-pill.active { background: var(--gold); color: #090806; border-color: var(--gold); }
-        .legend-row { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-        .leg { display: inline-flex; align-items: center; gap: 6px; }
-        .sw { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
-        .sw-free { background: #19251e; border: 1.5px solid var(--free); }
-        .sw-sel { background: var(--gold-bright); box-shadow: 0 0 10px rgba(212,175,55,0.6); }
-
-        .swipe-note { display: none; font-size: 12px; color: var(--gold-bright); margin-bottom: 10px; font-weight: 600; }
-
-        .plan-viewport {
-            overflow-x: auto; -webkit-overflow-scrolling: touch;
-            padding-bottom: 10px;
-        }
-
-        .cad-stage {
+        .gooey-nav {
             position: relative;
-            width: 1140px;
-            height: 620px;
-            margin: 0 auto;
+            background: rgba(34, 34, 42, 0.68);
+            backdrop-filter: blur(20px) saturate(1.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            padding: 5px;
+            display: flex; align-items: center; gap: 2px;
+            box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.85);
+        }
+        .gooey-pill {
+            position: absolute; top: 5px; bottom: 5px; left: 5px; width: 92px;
+            background: var(--signal); border-radius: 999px;
+            transition: transform 0.36s cubic-bezier(.22, 1, .36, 1), width 0.36s cubic-bezier(.22, 1, .36, 1);
+            z-index: 0; box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+        }
+        .gooey-nav a {
+            position: relative; z-index: 1;
+            color: rgba(244, 244, 245, 0.72);
+            text-decoration: none; font-size: 13px; font-weight: 600;
+            padding: 7px 16px; border-radius: 999px; white-space: nowrap;
+            transition: color 0.25s;
+        }
+        .gooey-nav a.active { color: #000; font-weight: 700; }
+
+        .pill-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 11px 22px; border-radius: 999px;
+            font-size: 14px; font-weight: 700; font-family: inherit;
+            text-decoration: none; cursor: pointer; border: 1px solid transparent;
+            transition: all 0.22s ease; white-space: nowrap;
+        }
+        .pill-white { background: var(--ink); color: #000; }
+        .pill-white:hover { background: var(--signal); color: #000; transform: translateY(-2px); box-shadow: 0 8px 24px var(--signal-glow); }
+        .pill-signal { background: var(--signal); color: #000; box-shadow: 0 6px 22px var(--signal-glow); }
+        .pill-signal:hover { background: #fbbf24; transform: translateY(-2px); }
+        .pill-ghost { background: transparent; color: var(--ink); border-color: #2f2f36; }
+        .pill-ghost:hover { border-color: var(--ink); background: rgba(255,255,255,0.04); }
+
+        /* === 3. EDITORIAL HERO === */
+        .hero { padding: 72px 0 64px; border-bottom: 1px solid var(--line); }
+        .kicker {
+            display: inline-flex; align-items: center; gap: 8px;
+            border: 1px solid var(--line); background: var(--panel);
+            padding: 6px 14px; border-radius: 999px;
+            font-size: 12px; color: var(--muted); margin-bottom: 24px;
+        }
+        .kicker-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--free); box-shadow: 0 0 10px var(--free); }
+        .hero h1 {
+            font-family: "Unbounded", sans-serif;
+            font-size: clamp(2.15rem, 6.2vw, 4.9rem);
+            font-weight: 700; letter-spacing: -0.035em; line-height: 1.05;
+            margin-bottom: 28px;
+        }
+        .hero h1 span.hl { color: var(--signal); }
+        .hero-split {
+            display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px;
+            align-items: end; padding-top: 24px; border-top: 1px solid var(--line);
+        }
+        .hero-desc { color: var(--muted); font-size: 17px; max-width: 560px; }
+        .hero-ctas { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+
+        /* 3 прев'ю-картки у стилі вітрини temikCode */
+        .showcase-strip {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px;
+        }
+        .sc-card {
+            background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+            overflow: hidden; text-decoration: none; color: var(--ink);
+            transition: border-color 0.25s, transform 0.25s;
+        }
+        .sc-card:hover { border-color: var(--signal); transform: translateY(-4px); }
+        .sc-img { aspect-ratio: 16/10; overflow: hidden; position: relative; background: #16161a; }
+        .sc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s; }
+        .sc-card:hover .sc-img img { transform: scale(1.05); }
+        .sc-meta { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+        .sc-meta span { color: var(--muted); font-size: 12px; }
+
+        /* Секції */
+        .sec { padding: 78px 0; border-bottom: 1px solid var(--line); }
+        .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; }
+        .sec-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--signal); font-weight: 700; display: block; margin-bottom: 10px; }
+        .sec-title { font-family: "Unbounded", sans-serif; font-size: clamp(1.7rem, 3.8vw, 2.9rem); letter-spacing: -0.03em; line-height: 1.1; }
+        .sec-sub { color: var(--muted); max-width: 540px; font-size: 15px; }
+
+        /* Активний банер передзамовлення на стіл */
+        .active-preorder-bar {
+            display: none;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 16px; padding: 14px 20px; margin-bottom: 24px;
+            align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        }
+        .active-preorder-bar.show { display: flex; }
+
+        /* === 4. ТОЧНА КАРТА ПОСАДОК ЗАЛУ (MAC-FRAME У СТИЛІ TEMIKCODE) === */
+        .frame-box {
+            background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+        }
+        .frame-top {
+            height: 46px; padding: 0 18px; border-bottom: 1px solid var(--line);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            background: #08080a;
+        }
+        .dots { display: flex; gap: 7px; }
+        .dots i { width: 10px; height: 10px; border-radius: 50%; background: #27272d; display: block; }
+        .dots i:first-child { background: #ef4444; }
+        .dots i:nth-child(2) { background: #f59e0b; }
+        .dots i:nth-child(3) { background: #22c55e; }
+        .frame-url { font-size: 12px; color: var(--muted); font-family: monospace; }
+
+        .map-filters-bar {
+            padding: 14px 20px; border-bottom: 1px solid var(--line);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+        }
+        .f-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .f-chip {
+            padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line);
+            background: #050506; color: var(--muted); font-size: 12px; font-weight: 600;
+            cursor: pointer; font-family: inherit; transition: all 0.2s;
+        }
+        .f-chip.active { background: var(--ink); color: #000; border-color: var(--ink); font-weight: 700; }
+
+        .swipe-tip { display: none; padding: 10px 20px 0; font-size: 12px; color: var(--signal); font-weight: 600; }
+
+        .plan-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 18px; }
+        .cad-stage {
+            position: relative; width: 1120px; height: 610px; margin: 0 auto;
             background:
+                radial-gradient(circle at 50% 50%, rgba(245,158,11,0.03), transparent 70%),
                 linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
-                #0b0907;
-            background-size: 28px 28px;
-            border-radius: 18px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-            user-select: none;
+                #060608;
+            background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+            border-radius: 16px;
         }
+        .cad-walls { position: absolute; inset: 0; width: 1120px; height: 610px; pointer-events: none; }
 
-        .cad-walls-svg {
-            position: absolute; inset: 0;
-            width: 1140px; height: 620px;
-            pointer-events: none;
-        }
-
-        /* Зони будівлі за кресленням */
-        .zone-bar {
-            position: absolute; left: 26px; top: 24px; width: 374px; height: 70px;
-            background: linear-gradient(180deg, #231b14, #15100c);
-            border: 2px solid #6b553b; border-radius: 8px;
+        .z-bar {
+            position: absolute; left: 26px; top: 24px; width: 368px; height: 68px;
+            background: #121216; border: 1.5px solid #383842; border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
-            font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 700;
-            letter-spacing: 5px; color: var(--gold-bright); text-transform: uppercase;
+            font-family: "Unbounded", sans-serif; font-size: 18px; font-weight: 700;
+            letter-spacing: 0.2em; color: var(--signal);
         }
-        .zone-staff {
-            position: absolute; left: 726px; top: 24px; width: 388px; height: 180px;
-            background: repeating-linear-gradient(-45deg, #12100d, #12100d 10px, #181511 10px, #181511 20px);
-            border: 2px solid #3c3227; border-radius: 8px;
+        .z-staff {
+            position: absolute; left: 716px; top: 24px; width: 380px; height: 176px;
+            background: repeating-linear-gradient(-45deg, #0b0b0e, #0b0b0e 10px, #111116 10px, #111116 20px);
+            border: 1.5px solid #282830; border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
-            color: #786d5f; font-size: 15px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+            font-family: "Unbounded", sans-serif; font-size: 13px; color: #555560; letter-spacing: 0.16em; text-transform: uppercase;
         }
-        .zone-kabinka-label {
-            position: absolute; left: 820px; top: 366px; width: 200px;
-            text-align: center; pointer-events: none;
-            font-family: "Cormorant Garamond", serif; font-size: 32px; font-style: italic; font-weight: 700;
-            color: rgba(243, 207, 95, 0.85); letter-spacing: 2px;
-            transform: rotate(-7deg);
+        .z-kab-title {
+            position: absolute; left: 810px; top: 364px; width: 200px; text-align: center;
+            font-family: "Unbounded", sans-serif; font-size: 20px; font-weight: 700;
+            color: rgba(245, 158, 11, 0.78); transform: rotate(-6deg); pointer-events: none;
         }
-        .door-corridor {
-            position: absolute;
-            display: flex; align-items: center; justify-content: center; text-align: center;
-            font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
-            line-height: 1.2; pointer-events: none;
+        .z-door {
+            position: absolute; display: flex; align-items: center; justify-content: center; text-align: center;
+            font-size: 11px; font-weight: 700; text-transform: uppercase; line-height: 1.2; pointer-events: none;
         }
-        .door-main {
-            left: 24px; top: 512px; width: 72px; height: 96px;
-            color: var(--gold-bright);
-            border-left: 3px solid #856a45; border-right: 3px solid #856a45;
-            background: linear-gradient(0deg, rgba(212,175,55,0.14), transparent);
+        .z-door-main {
+            left: 24px; top: 504px; width: 70px; height: 94px; color: var(--ink);
+            border-left: 2.5px solid #52525e; border-right: 2.5px solid #52525e;
+            background: linear-gradient(0deg, rgba(255,255,255,0.08), transparent);
         }
-        .door-terrace {
-            left: 406px; top: 518px; width: 78px; height: 90px;
-            color: #6ee7b7;
-            border-left: 3px solid #2f6f55; border-right: 3px solid #2f6f55;
-            background: linear-gradient(0deg, rgba(52,211,153,0.14), transparent);
+        .z-door-terrace {
+            left: 402px; top: 510px; width: 78px; height: 88px; color: var(--free);
+            border-left: 2.5px solid #285e48; border-right: 2.5px solid #285e48;
+            background: linear-gradient(0deg, rgba(52,211,153,0.12), transparent);
         }
 
-        /* Абсолютно позиціоновані столики точно по координатах листка */
+        /* Інтерактивні столи на плані */
         .cad-table {
             position: absolute;
             background: rgba(255, 255, 255, 0.02);
-            border: 1.5px solid #2a241c;
-            border-radius: 14px;
-            cursor: pointer;
-            color: var(--text); font-family: inherit;
+            border: 1px solid #26262e;
+            border-radius: 14px; cursor: pointer; color: var(--ink); font-family: inherit;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: transform 0.18s, border-color 0.18s, background 0.18s, box-shadow 0.18s;
-            padding: 6px;
+            transition: all 0.2s cubic-bezier(.22,1,.36,1);
         }
         .cad-table:hover {
-            border-color: var(--gold);
-            background: rgba(212, 175, 55, 0.09);
-            transform: scale(1.03);
+            border-color: var(--signal);
+            background: rgba(245, 158, 11, 0.08);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
             z-index: 10;
         }
-        .cad-table.dimmed { opacity: 0.22; }
+        .cad-table.dimmed { opacity: 0.2; }
 
         .furn { display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .furn-mid { display: flex; align-items: center; gap: 4px; }
-        .c-row { display: flex; gap: 7px; justify-content: center; }
-        .c-col { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
-
-        /* Крісла навколо столу */
+        .c-row { display: flex; gap: 7px; }
+        .c-col { display: flex; flex-direction: column; gap: 6px; }
         .seat {
-            width: 16px; height: 9px;
-            background: #1c2821; border: 1.5px solid var(--free);
+            width: 16px; height: 9px; background: #16231c; border: 1.5px solid var(--free);
             border-radius: 4px 4px 2px 2px; transition: all 0.2s;
         }
         .seat.bot { border-radius: 2px 2px 4px 4px; }
         .seat.lft { width: 9px; height: 16px; border-radius: 4px 2px 2px 4px; }
         .seat.rgt { width: 9px; height: 16px; border-radius: 2px 4px 4px 2px; }
 
-        /* Стільниці різних пропорцій точно за малюнком */
         .top-surf {
-            background: linear-gradient(145deg, #272119, #17130f);
-            border: 2px solid var(--free);
-            border-radius: 8px;
+            background: #141418; border: 2px solid var(--free); border-radius: 8px;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: all 0.2s;
-            box-shadow: 0 6px 14px rgba(0,0,0,0.5);
-            line-height: 1.1;
+            line-height: 1.15; transition: all 0.2s;
         }
-        .top-surf strong { font-size: 12px; font-weight: 800; color: #ecfdf5; }
-        .top-surf small { font-size: 10px; color: #a7f3d0; font-weight: 700; }
+        .top-surf strong { font-family: "Unbounded", sans-serif; font-size: 11px; color: #fff; }
+        .top-surf small { font-size: 10px; color: #86efac; font-weight: 600; }
+        .top-surf.s4 { width: 76px; height: 44px; }
+        .top-surf.s45 { width: 56px; height: 42px; }
+        .top-surf.s67 { width: 56px; height: 100px; border-radius: 10px; }
 
-        .top-surf.s4 { width: 78px; height: 46px; }       /* Столи 4 ос. під Баром */
-        .top-surf.s45 { width: 56px; height: 42px; }      /* Столи 4-5 ос. (Вхід і Кабінка) */
-        .top-surf.s67 { width: 56px; height: 102px; border-radius: 10px; } /* Великі вертикальні 6-7 ос.! */
-
-        /* ОБРАНИЙ СТОЛИК */
         .cad-table.selected {
-            background: rgba(212, 175, 55, 0.16);
-            border-color: var(--gold-bright);
-            box-shadow: 0 0 26px rgba(212, 175, 55, 0.3);
-            z-index: 12;
+            background: rgba(245, 158, 11, 0.15); border-color: var(--signal);
+            box-shadow: 0 0 28px rgba(245, 158, 11, 0.28); z-index: 11;
         }
-        .cad-table.selected .top-surf {
-            background: linear-gradient(145deg, #4d3b12, #2b2109);
-            border-color: var(--gold-bright);
-            box-shadow: 0 0 18px rgba(243, 207, 95, 0.5);
-        }
-        .cad-table.selected .top-surf strong,
-        .cad-table.selected .top-surf small { color: #fffbeb; }
-        .cad-table.selected .seat { background: var(--gold); border-color: var(--gold-bright); }
+        .cad-table.selected .top-surf { background: #291d06; border-color: var(--signal); box-shadow: 0 0 16px var(--signal-glow); }
+        .cad-table.selected .top-surf small { color: #fde68a; }
+        .cad-table.selected .seat { background: var(--signal); border-color: #fde68a; }
 
-        /* Нижня плашка обраного столу */
-        .selected-table-bar {
-            margin-top: 18px;
-            background: var(--surface); border: 1px solid rgba(212, 175, 55, 0.42);
-            border-radius: 18px; padding: 18px 24px;
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 16px;
+        /* === 5. МОДАЛКА «ОГЛЯД ВАШОГО МІСЦЯ + ПРОПОЗИЦІЯ ПЕРЕДЗАМОВЛЕННЯ» === */
+        .overlay {
+            display: none; position: fixed; inset: 0; z-index: 350;
+            background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(10px);
+            align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
         }
-        .stb-info strong { font-size: 18px; color: var(--gold-bright); display: block; }
-        .stb-info span { font-size: 14px; color: var(--muted); }
-        .stb-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .overlay.open { display: flex; }
 
-        /* МЕНЮ З ФОТО І КОШИКОМ */
-        .menu-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
-        .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-        .cat-btn {
-            padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
-            background: var(--surface); color: #d6d0c6; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit;
+        .seat-preview-card {
+            background: var(--panel); border: 1px solid #2e2e36;
+            border-radius: 24px; width: 100%; max-width: 600px; overflow: hidden;
+            position: relative; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95);
+            animation: popIn 0.26s cubic-bezier(.22, 1, .36, 1);
         }
-        .cat-btn.active { background: var(--gold); color: #090806; border-color: var(--gold); }
-        .search-input {
-            background: var(--surface); border: 1px solid var(--border); color: var(--text);
-            padding: 10px 16px; border-radius: 999px; font-size: 14px; min-width: 250px; font-family: inherit;
-        }
-        .search-input:focus { outline: none; border-color: var(--gold); }
+        @keyframes popIn { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
 
-        .dishes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-        .dish-card {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+        .sp-visual {
+            position: relative; height: 250px; overflow: hidden; background: #09090c;
+            border-bottom: 1px solid var(--line);
+        }
+        .sp-photo {
+            width: 100%; height: 100%; object-fit: cover; opacity: 0.42;
+            filter: saturate(1.1) contrast(1.05);
+        }
+        .sp-gradient {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(12,12,14,0.96) 100%);
+        }
+        .sp-close {
+            position: absolute; top: 14px; right: 14px; z-index: 5;
+            width: 36px; height: 36px; border-radius: 50%;
+            background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.16);
+            color: #fff; font-size: 18px; cursor: pointer;
+        }
+        .sp-zone-pill {
+            position: absolute; top: 16px; left: 16px; z-index: 4;
+            background: rgba(0,0,0,0.72); backdrop-filter: blur(8px);
+            border: 1px solid rgba(245,158,11,0.45); color: #fde68a;
+            padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+        }
+
+        /* Інтерактивний 3D-макет обраного столу з тарілками і кріслами де сидітимуть гості */
+        .sp-3d-stage {
+            position: absolute; inset: 0; z-index: 3;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            perspective: 620px; padding-top: 16px;
+        }
+        .table-3d-scene {
+            transform: rotateX(32deg);
+            transform-style: preserve-3d;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+        }
+        .t3d-chairs-row { display: flex; gap: 18px; justify-content: center; }
+        .t3d-mid { display: flex; align-items: center; gap: 12px; }
+        .t3d-chair-pill {
+            background: var(--signal); color: #000;
+            padding: 4px 11px; border-radius: 999px;
+            font-size: 11px; font-weight: 800;
+            box-shadow: 0 6px 14px rgba(245,158,11,0.4);
+            white-space: nowrap;
+        }
+        .t3d-board {
+            background: linear-gradient(145deg, #2a2115, #17120c);
+            border: 2px solid var(--signal);
+            border-radius: 18px;
+            padding: 16px 26px;
+            min-width: 190px;
+            display: flex; align-items: center; justify-content: space-around; gap: 14px;
+            box-shadow: 0 18px 34px rgba(0,0,0,0.85), 0 0 28px rgba(245,158,11,0.22);
+        }
+        .t3d-plate {
+            width: 24px; height: 24px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.08);
+        }
+        .t3d-candle {
+            width: 14px; height: 14px; border-radius: 50%;
+            background: #fffbeb; box-shadow: 0 0 18px 6px rgba(245, 158, 11, 0.95);
+        }
+
+        .sp-body { padding: 22px 26px 26px; }
+        .sp-title { font-family: "Unbounded", sans-serif; font-size: 22px; margin-bottom: 6px; }
+        .sp-desc { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+        .sp-perks { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .sp-perk {
+            border: 1px solid var(--line); background: #070709;
+            padding: 5px 12px; border-radius: 999px; font-size: 12px; color: #d4d4d8;
+        }
+
+        /* Блок пропозиції передзамовлення */
+        .preorder-offer-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.04));
+            border: 1px solid rgba(245, 158, 11, 0.38);
+            border-radius: 16px; padding: 16px 18px; margin-bottom: 18px;
+        }
+        .preorder-offer-box strong { display: block; font-size: 15px; color: #fde68a; margin-bottom: 4px; }
+        .preorder-offer-box p { font-size: 13px; color: #d4d4d8; }
+
+        .sp-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+
+        /* === 6. МЕНЮ З УСІМА ФОТО ТА КОШИКОМ === */
+        .menu-bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+        .m-cats { display: flex; gap: 8px; flex-wrap: wrap; }
+        .m-cat {
+            padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line);
+            background: var(--panel); color: var(--muted); font-size: 13px; font-weight: 700;
+            cursor: pointer; font-family: inherit; transition: all 0.2s;
+        }
+        .m-cat.active { background: var(--ink); color: #000; border-color: var(--ink); }
+        .m-search {
+            background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+            padding: 10px 18px; border-radius: 999px; font-size: 14px; min-width: 250px; font-family: inherit;
+        }
+        .m-search:focus { outline: none; border-color: var(--signal); }
+
+        .dishes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .d-card {
+            background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
             overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-            transition: transform 0.2s, border-color 0.2s;
+            transition: border-color 0.22s, transform 0.22s;
         }
-        .dish-card:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.45); }
-        .dish-img-wrap { position: relative; height: 185px; overflow: hidden; background: #1a1612; }
-        .dish-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .dish-badge {
+        .d-card:hover { border-color: #3f3f48; transform: translateY(-3px); }
+        .d-img { aspect-ratio: 16/11; overflow: hidden; position: relative; background: #16161a; }
+        .d-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .d-card:hover .d-img img { transform: scale(1.05); }
+        .d-tag {
             position: absolute; top: 10px; left: 10px;
-            background: rgba(8, 7, 6, 0.84); backdrop-filter: blur(6px);
-            color: var(--gold-bright); border: 1px solid rgba(212,175,55,0.35);
-            padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+            background: rgba(0,0,0,0.78); backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.12); color: var(--ink);
+            padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
         }
-        .dish-body { padding: 16px 18px 8px; }
-        .dish-body h3 { font-family: "Cormorant Garamond", serif; font-size: 23px; line-height: 1.18; margin-bottom: 6px; }
-        .dish-body p { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
-        .dish-footer { padding: 12px 18px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #1e1915; }
-        .dish-price { font-size: 19px; font-weight: 800; color: var(--gold-bright); }
-        .add-btn {
-            background: var(--gold-soft); color: var(--gold-bright); border: 1px solid rgba(212,175,55,0.4);
-            padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit;
+        .d-body { padding: 16px 16px 8px; }
+        .d-body h3 { font-family: "Unbounded", sans-serif; font-size: 15px; line-height: 1.3; margin-bottom: 6px; letter-spacing: -0.02em; }
+        .d-body p { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+        .d-foot {
+            padding: 12px 16px 16px; border-top: 1px solid var(--line);
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
         }
-        .add-btn:hover { background: var(--gold); color: #090806; }
-        .qty-box { display: inline-flex; align-items: center; gap: 10px; background: #1d1813; border: 1px solid var(--gold); border-radius: 999px; padding: 4px 10px; }
-        .qty-btn { background: none; border: none; color: var(--gold-bright); font-size: 17px; font-weight: 800; cursor: pointer; width: 20px; }
-        .qty-num { font-size: 13px; font-weight: 800; min-width: 14px; text-align: center; }
+        .d-price { font-family: "Unbounded", sans-serif; font-size: 16px; font-weight: 700; }
+        .d-add {
+            background: var(--ink); color: #000; border: none;
+            padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 700;
+            cursor: pointer; font-family: inherit; transition: background 0.18s;
+        }
+        .d-add:hover { background: var(--signal); }
+        .qty-ctrl {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #1a1a20; border: 1px solid var(--signal); border-radius: 999px; padding: 4px 10px;
+        }
+        .qty-ctrl button { background: none; border: none; color: var(--signal); font-size: 16px; font-weight: 800; cursor: pointer; }
+        .qty-ctrl span { font-size: 13px; font-weight: 700; min-width: 14px; text-align: center; }
 
-        .floating-cart {
-            display: none; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-            width: calc(100% - 32px); max-width: 680px;
-            background: linear-gradient(135deg, #1b1610, #120e0a); border: 1.5px solid var(--gold);
-            border-radius: 999px; padding: 12px 16px 12px 24px; z-index: 150;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8); justify-content: space-between; align-items: center; gap: 14px;
+        /* FAQ & Контакти у стилі temikCode */
+        .split-2 { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; }
+        details.faq-row { border-bottom: 1px solid var(--line); padding: 18px 0; }
+        details.faq-row summary {
+            list-style: none; cursor: pointer; font-weight: 600; font-size: 16px;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
         }
-        .floating-cart.show { display: flex; }
+        details.faq-row summary::-webkit-details-marker { display: none; }
+        details.faq-row summary i { font-style: normal; font-size: 22px; color: var(--muted); transition: transform 0.2s; }
+        details.faq-row[open] summary i { transform: rotate(45deg); color: var(--signal); }
+        details.faq-row p { color: var(--muted); font-size: 14px; margin-top: 10px; }
 
-        /* Модалка */
-        .modal-overlay {
-            display: none; position: fixed; inset: 0; background: rgba(4, 3, 2, 0.86);
-            backdrop-filter: blur(6px); z-index: 300; align-items: center; justify-content: center; padding: 16px;
+        .big-phone {
+            font-family: "Unbounded", sans-serif;
+            font-size: clamp(1.6rem, 4.5vw, 3.3rem);
+            color: var(--ink); text-decoration: none; display: inline-block;
+            margin: 10px 0 22px; transition: color 0.2s;
         }
-        .modal-overlay.open { display: flex; }
-        .checkout-modal {
-            background: var(--surface); border: 1px solid #3c3225; border-radius: 22px;
-            padding: 28px; width: 100%; max-width: 540px; position: relative; max-height: 92vh; overflow-y: auto;
+        .big-phone:hover { color: var(--signal); }
+
+        .map-frame { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); height: 320px; }
+        .map-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+        /* Плаваючий кошик */
+        .float-cart {
+            display: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 32px); max-width: 640px; z-index: 160;
+            background: rgba(18, 18, 22, 0.94); backdrop-filter: blur(18px);
+            border: 1px solid var(--signal); border-radius: 999px;
+            padding: 10px 12px 10px 22px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            justify-content: space-between; align-items: center; gap: 12px;
         }
-        .close-x { position: absolute; top: 16px; right: 18px; background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; }
-        .mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 18px; }
-        .mode-btn { padding: 10px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: #d6d0c6; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
-        .mode-btn.active { background: var(--gold); color: #090806; border-color: var(--gold); font-weight: 800; }
-        .cart-items-list { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; }
-        .c-line { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1c1814; font-size: 14px; }
+        .float-cart.show { display: flex; }
+
+        /* Модалка Фінального Оформлення */
+        .checkout-card {
+            background: var(--panel); border: 1px solid #2e2e36; border-radius: 24px;
+            padding: 26px; width: 100%; max-width: 520px; position: relative; max-height: 92vh; overflow-y: auto;
+        }
+        .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+        .m-mode {
+            padding: 10px 6px; border-radius: 12px; border: 1px solid var(--line);
+            background: #050507; color: var(--muted); font-size: 12px; font-weight: 700;
+            cursor: pointer; font-family: inherit;
+        }
+        .m-mode.active { background: var(--ink); color: #000; border-color: var(--ink); }
+        .cart-box { background: #060608; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; }
+        .c-line { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #18181d; }
         .c-line:last-child { border-bottom: none; }
-        .c-total { display: flex; justify-content: space-between; padding-top: 10px; margin-top: 6px; border-top: 1px dashed #382f24; font-size: 17px; font-weight: 800; color: var(--gold-bright); }
-        .checkout-modal input, .checkout-modal select {
-            width: 100%; padding: 12px 14px; margin-bottom: 11px; border-radius: 10px;
-            border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; font-family: inherit;
+        .c-sum { display: flex; justify-content: space-between; padding-top: 10px; margin-top: 6px; border-top: 1px dashed #2c2c34; font-family: "Unbounded", sans-serif; font-size: 15px; color: var(--signal); }
+        .checkout-card input, .checkout-card select {
+            width: 100%; padding: 12px 14px; margin-bottom: 10px; border-radius: 12px;
+            border: 1px solid var(--line); background: #050507; color: var(--ink); font-size: 14px; font-family: inherit;
         }
+        .checkout-card input:focus { outline: none; border-color: var(--signal); }
         .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .chosen-table-pill {
-            background: var(--gold-soft); border: 1px solid rgba(212,175,55,0.4); color: var(--gold-bright);
-            padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 12px;
-            display: flex; justify-content: space-between; align-items: center;
+        .ok-banner {
+            display: none; margin-top: 12px; padding: 14px; border-radius: 12px;
+            background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #6ee7b7; text-align: center; font-size: 13px; font-weight: 600;
         }
-        .ok-box { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.4); color: #6ee7b7; text-align: center; font-size: 14px; font-weight: 600; }
 
-        .contacts-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; }
-        .contacts-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 30px; }
-        .c-item { margin-bottom: 18px; }
-        .c-label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-        .phone-link { color: var(--gold-bright); font-size: 25px; font-weight: 800; text-decoration: none; }
-        .map-wrap { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); min-height: 360px; }
-        .map-wrap iframe { width: 100% !important; height: 100% !important; min-height: 360px; border: 0; display: block; }
-        .footer { border-top: 1px solid var(--border); padding: 26px 0; text-align: center; color: #70695f; font-size: 13px; }
+        .footer { padding: 28px 0; display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; flex-wrap: wrap; gap: 10px; }
+        .footer a { color: var(--ink); text-decoration: none; }
 
-        @media (max-width: 1180px) {
-            .swipe-note { display: block; }
+        @media (max-width: 1140px) {
+            .swipe-tip { display: block; }
             .dishes-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 900px) {
-            .nav { display: none; }
-            .burger { display: inline-flex; }
-            .nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #0f0d0b; border-bottom: 1px solid var(--border); padding: 18px 20px; gap: 16px; }
-            .contacts-grid { grid-template-columns: 1fr; }
+        @media (max-width: 860px) {
+            /* Мобільна нижня капсула-меню як у temikCode */
+            .gooey-nav {
+                position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+                z-index: 145; background: rgba(20, 20, 26, 0.92);
+            }
+            body.has-cart .gooey-nav { bottom: 82px; }
+            body { padding-bottom: 145px; }
+            .hero-split, .split-2, .showcase-strip { grid-template-columns: 1fr; }
+            .hero-ctas { justify-content: flex-start; }
         }
         @media (max-width: 600px) {
-            .hero h1 { font-size: 36px; }
-            .hero-btns, .stb-actions { flex-direction: column; width: 100%; }
-            .btn { width: 100%; }
-            .dishes-grid { grid-template-columns: 1fr; }
-            .search-input { width: 100%; }
-            .mode-switch { grid-template-columns: 1fr; }
+            .dishes-grid, .sp-actions, .mode-tabs { grid-template-columns: 1fr; }
+            .m-search { width: 100%; }
+            .gooey-nav a { padding: 7px 11px; font-size: 12px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- 1. PRELOADER -->
+    <div id="pre">
+        <div class="pre-word">
+            <span style="animation-delay:0ms">D</span>
+            <span style="animation-delay:55ms">O</span>
+            <span style="animation-delay:110ms">M</span>
+            <span style="animation-delay:165ms">I</span>
+            <span class="accent" style="animation-delay:220ms">N</span>
+            <span class="accent" style="animation-delay:275ms">O</span>
+        </div>
+        <div class="pre-track"><div class="pre-bar" id="preBar"></div></div>
+        <div class="pre-pct" id="prePct">0%</div>
+    </div>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- 2. HEADER + GOOEY NAV -->
     <header class="header">
-        <div class="container header-inner">
-            <a href="#" class="logo">
-                <span class="logo-main">DOMI<span>NO</span></span>
-                <span class="logo-sub">Кафе • Мангал • Суші • Кодима</span>
-            </a>
-            <nav class="nav" id="navMenu">
-                <a href="#seating">Карта залу (15 столів)</a>
-                <a href="#menu">Меню з фото</a>
+        <div class="wrap header-row">
+            <a href="#top" class="brand"><i class="brand-bar"></i>DOMINO</a>
+
+            <nav class="gooey-nav" id="gooeyNav">
+                <div class="gooey-pill" id="gooeyPill"></div>
+                <a href="#top" class="active">Головна</a>
+                <a href="#seating">Карта залу</a>
+                <a href="#menu">Меню</a>
                 <a href="#contacts">Контакти</a>
             </nav>
-            <div class="header-right">
-                <button type="button" class="cart-top-btn" id="openCartTopBtn">
-                    🛒 <span id="topCartCount">Бронь / Кошик</span>
-                </button>
-                <button type="button" class="burger" id="burgerBtn" aria-label="Меню">☰</button>
-            </div>
+
+            <button type="button" class="pill-btn pill-white" id="topOrderBtn" style="padding:9px 18px; font-size:13px;">
+                🛒 <span id="topCartLabel">Кошик / Бронь</span>
+            </button>
         </div>
     </header>
 
-    <section class="hero">
-        <div class="container">
-            <span class="eyebrow">✨ м. Кодима, вул. Юзефа Любомирського, 74 • Щодня 09:00 – 21:45</span>
-            <h1>Бронюйте столик на <em>точній карті залу</em> та замовляйте страви онлайн</h1>
-            <p class="hero-sub">
-                Оберіть місце біля бару, великі столи на 6–7 гостей або столик у затишній «Кабінці». Додавайте улюблені страви у кошик для передзамовлення на свій час або доставки додому.
-            </p>
-            <div class="hero-btns">
-                <a href="#seating" class="btn btn-gold">🪑 Обрати столик на плані залу</a>
-                <a href="#menu" class="btn btn-outline">🍣 Меню з фото та цінами</a>
+    <!-- 3. EDITORIAL HERO -->
+    <section id="top" class="hero">
+        <div class="wrap">
+            <div class="kicker"><i class="kicker-dot"></i> м. Кодима, вул. Юзефа Любомирського, 74 • 09:00–21:45</div>
+            <h1>Кафе <span class="hl">Доміно</span> — смак,<br>мангал та бронь місця</h1>
+
+            <div class="hero-split">
+                <p class="hero-desc">
+                    Натисніть на будь-який столик на точній схемі нашого залу — одразу побачите розташування своїх місць і зможете замовити гарячі страви прямо до хвилини вашого приходу.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#seating" class="pill-btn pill-signal">🪑 Обрати столик на карті</a>
+                    <a href="#menu" class="pill-btn pill-ghost">Дивитись меню</a>
+                </div>
+            </div>
+
+            <div class="showcase-strip">
+                <a href="#seating" class="sc-card">
+                    <div class="sc-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Інтерактивна карта посадок"></div>
+                    <div class="sc-meta"><strong>Інтерактивна карта залу</strong><span>15 столів • 3D огляд →</span></div>
+                </a>
+                <a href="#menu" class="sc-card">
+                    <div class="sc-img"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80" alt="Мангал та стейки"></div>
+                    <div class="sc-meta"><strong>Мангал & Стейки</strong><span>Шашлик, Нью-Йорк, Люля →</span></div>
+                </a>
+                <a href="#menu" class="sc-card">
+                    <div class="sc-img"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=80" alt="Суші-шаурма та роли"></div>
+                    <div class="sc-meta"><strong>Суші-шаурма, Роли & Піца</strong><span>Передзамовлення / Доставка →</span></div>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- ТОЧНИЙ 2D ПЛАН ПОСАДОК ЗА КРЕСЛЕННЯМ -->
-    <section id="seating" class="section section-alt">
-        <div class="container">
-            <span class="sec-kicker">Точний план залу</span>
-            <h2 class="sec-title">Карта посадок кафе «Доміно»</h2>
-            <p class="sec-sub">Схема повністю відповідає розташуванню столів у залі. Клікніть на будь-який столик:</p>
-
-            <div class="map-toolbar">
-                <div class="filter-pills" id="capFilter">
-                    <button type="button" class="f-pill active" data-filter="all">Увесь план (15 столів)</button>
-                    <button type="button" class="f-pill" data-filter="bar">Біля Бару (4 ос.)</button>
-                    <button type="button" class="f-pill" data-filter="6">Великі столи (6–7 ос.)</button>
-                    <button type="button" class="f-pill" data-filter="kabinka">Зала «Кабінка» (4–5 ос.)</button>
+    <!-- 4. ІНТЕРАКТИВНА КАРТА ЗАЛУ У MAC-FRAME -->
+    <section id="seating" class="sec">
+        <div class="wrap">
+            <div class="sec-head">
+                <div>
+                    <span class="sec-tag">01 / Онлайн-хостес</span>
+                    <h2 class="sec-title">Карта посадок «Доміно»</h2>
                 </div>
-                <div class="legend-row">
-                    <span class="leg"><i class="sw sw-free"></i>Вільний стіл та місця посадки</span>
-                    <span class="leg"><i class="sw sw-sel"></i>Ваш обраний столик</span>
-                </div>
+                <p class="sec-sub">Натисніть на будь-який столик — відкриється огляд вашого місця посадки з можливістю одразу зробити передзамовлення на кухню.</p>
             </div>
 
-            <div class="swipe-note">↔ Проведіть пальцем по плану залу вліво-вправо, щоб побачити всі зони та «Кабінку»</div>
-
-            <div class="plan-viewport">
-                <div class="cad-stage" id="cadStage">
-                    <!-- Архітектурні стіни точно за лініями на кресленні -->
-                    <svg class="cad-walls-svg" viewBox="0 0 1140 620" fill="none">
-                        <!-- Зовнішній периметр із прорізами під Вхід (24..96) та Вхід на терасу (406..484) -->
-                        <path d="M 24 608 L 12 608 L 12 12 L 1128 12 L 1128 608 L 484 608" stroke="#4d4032" stroke-width="4"/>
-                        <line x1="96" y1="608" x2="406" y2="608" stroke="#4d4032" stroke-width="4"/>
-
-                        <!-- Перегородка праворуч від Бару -->
-                        <line x1="412" y1="12" x2="412" y2="112" stroke="#6b553b" stroke-width="3"/>
-
-                        <!-- Внутрішня стіна Кабінки: зверху від Службового вниз до проходу (y:204..345) -->
-                        <line x1="724" y1="204" x2="724" y2="345" stroke="#6b553b" stroke-width="4"/>
-
-                        <!-- Нижня Г-подібна стіна Кабінки (від проходу y:452 вниз до y:592 і вправо, точно як на малюнку!) -->
-                        <path d="M 724 452 L 724 592 L 1108 592" stroke="#6b553b" stroke-width="4"/>
-                    </svg>
-
-                    <!-- Архітектурні об'єкти -->
-                    <div class="zone-bar">БАР</div>
-                    <div class="zone-staff">Службове</div>
-                    <div class="zone-kabinka-label">Кабінка</div>
-                    <div class="door-corridor door-main">🚪<br>Вхід</div>
-                    <div class="door-corridor door-terrace">🌿 Вхід<br>на терасу</div>
-
-                    <!-- Сюди рендеряться всі 15 столів точно за координатами X, Y -->
-                    <div id="tablesMount"></div>
+            <div class="frame-box">
+                <div class="frame-top">
+                    <div class="dots"><i></i><i></i><i></i></div>
+                    <span class="frame-url">domino-kodyma / floor-plan • 15 столів</span>
+                    <span style="font-size:12px; color:var(--free);">● Зал відкритий</span>
                 </div>
-            </div>
 
-            <div class="selected-table-bar">
-                <div class="stb-info">
-                    <strong id="chosenTableTitle">Обрано: Стіл №1 (Під баром • 4 ос.)</strong>
-                    <span>Забронюйте столик одразу або додайте страви з меню нижче для передзамовлення на свій час</span>
+                <div class="map-filters-bar">
+                    <div class="f-group" id="mapFilters">
+                        <button type="button" class="f-chip active" data-f="all">Увесь зал (15)</button>
+                        <button type="button" class="f-chip" data-f="bar">Під баром (4 ос.)</button>
+                        <button type="button" class="f-chip" data-f="main45">Біля входу / тераси (4–5 ос.)</button>
+                        <button type="button" class="f-chip" data-f="6">Великі столи (6–7 ос.)</button>
+                        <button type="button" class="f-chip" data-f="kabinka">Зала «Кабінка» (4–5 ос.)</button>
+                    </div>
+                    <span style="font-size:12px; color:var(--muted);">👆 Натисніть на столик для 3D-огляду місця</span>
                 </div>
-                <div class="stb-actions">
-                    <a href="#menu" class="btn btn-outline">+ Обрати страви до столу</a>
-                    <button type="button" class="btn btn-gold" id="bookTableNowBtn">Забронювати цей столик</button>
+
+                <div class="swipe-tip">↔ Проведіть пальцем вліво-вправо по схемі залу, щоб побачити основний зал та «Кабінку»</div>
+
+                <div class="plan-scroll">
+                    <div class="cad-stage">
+                        <svg class="cad-walls" viewBox="0 0 1120 610" fill="none">
+                            <path d="M 24 598 L 12 598 L 12 12 L 1108 12 L 1108 598 L 480 598" stroke="#34343d" stroke-width="3"/>
+                            <line x1="94" y1="598" x2="402" y2="598" stroke="#34343d" stroke-width="3"/>
+                            <line x1="406" y1="12" x2="406" y2="108" stroke="#454552" stroke-width="3"/>
+                            <line x1="714" y1="200" x2="714" y2="342" stroke="#454552" stroke-width="3.5"/>
+                            <path d="M 714 448 L 714 584 L 1092 584" stroke="#454552" stroke-width="3.5"/>
+                        </svg>
+
+                        <div class="z-bar">БАР</div>
+                        <div class="z-staff">Службове</div>
+                        <div class="z-kab-title">Кабінка</div>
+                        <div class="z-door z-door-main">🚪<br>Вхід</div>
+                        <div class="z-door z-door-terrace">🌿 Вхід<br>на терасу</div>
+
+                        <div id="tablesLayer"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ПОВНЕ МЕНЮ З ФОТО ТА КОШИКОМ -->
-    <section id="menu" class="section">
-        <div class="container">
-            <span class="sec-kicker">Меню та Доставка</span>
-            <h2 class="sec-title">Страви кафе «Доміно»</h2>
-            <p class="sec-sub">Обирайте страви для попереднього накриття вашого столика, доставки по Кодимі або самовивозу</p>
-
-            <div class="menu-controls">
-                <div class="cat-tabs" id="catTabs">
-                    <button type="button" class="cat-btn active" data-cat="all">Всі хіти</button>
-                    <button type="button" class="cat-btn" data-cat="grill">🔥 Мангал & Стейки</button>
-                    <button type="button" class="cat-btn" data-cat="sushi">🍣 Суші & Суші-шаурма</button>
-                    <button type="button" class="cat-btn" data-cat="sets">🍱 Великі Сети</button>
-                    <button type="button" class="cat-btn" data-cat="pizza">🍕 Піца & Пінерлі</button>
+    <!-- 5. ПОВНЕ МЕНЮ З ФОТО І ПЕРЕДЗАМОВЛЕННЯМ -->
+    <section id="menu" class="sec">
+        <div class="wrap">
+            <div class="sec-head">
+                <div>
+                    <span class="sec-tag">02 / Гастрономія & Poster POS</span>
+                    <h2 class="sec-title">Меню з фото та цінами</h2>
                 </div>
-                <input type="search" id="menuSearch" class="search-input" placeholder="🔍 Пошук страви...">
+                <p class="sec-sub">Додавайте страви для попереднього сервірування вашого столика на точний час або замовляйте доставку додому.</p>
+            </div>
+
+            <!-- Банер прив'язаного столика для передзамовлення -->
+            <div class="active-preorder-bar" id="preorderBanner">
+                <div>
+                    <strong style="color:#fde68a; font-size:15px;" id="preorderBannerTitle">🪑 Ви формуєте передзамовлення на Стіл №1</strong>
+                    <span style="display:block; font-size:13px; color:var(--muted);">Оберіть страви нижче — ми приготуємо й подамо їх гарячими до вашого приходу!</span>
+                </div>
+                <button type="button" class="pill-btn pill-signal" id="finishPreorderBtn" style="padding:9px 18px; font-size:13px;">Перейти до підтвердження →</button>
+            </div>
+
+            <div class="menu-bar">
+                <div class="m-cats" id="menuCats">
+                    <button type="button" class="m-cat active" data-c="all">Усі страви</button>
+                    <button type="button" class="m-cat" data-c="grill">🔥 Мангал & Стейки</button>
+                    <button type="button" class="m-cat" data-c="sushi">🍣 Суші & Суші-шаурма</button>
+                    <button type="button" class="m-cat" data-c="sets">🍱 Великі Сети</button>
+                    <button type="button" class="m-cat" data-c="pizza">🍕 Піца & Пінерлі</button>
+                </div>
+                <input type="search" id="dishSearch" class="m-search" placeholder="🔍 Пошук у меню...">
             </div>
 
             <div class="dishes-grid" id="dishesGrid"></div>
         </div>
     </section>
 
-    <!-- КОНТАКТИ -->
-    <section id="contacts" class="section section-alt">
-        <div class="container">
-            <div class="contacts-grid">
-                <div class="contacts-box">
-                    <span class="sec-kicker">Контакти</span>
-                    <h2 class="serif" style="font-size:38px; margin-bottom:18px;">Кафе «Доміно»</h2>
-                    <div class="c-item">
-                        <span class="c-label">Адреса</span>
-                        <strong>м. Кодима, вул. Юзефа Любомирського, 74</strong>
-                    </div>
-                    <div class="c-item">
-                        <span class="c-label">Графік роботи</span>
-                        <strong>Щодня: 09:00 – 21:45</strong>
-                    </div>
-                    <div class="c-item">
-                        <span class="c-label">Телефон</span>
-                        <a href="tel:+380680744225" class="phone-link">(068) 074-42-25</a>
-                    </div>
-                    <div style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
-                        <button type="button" class="btn btn-gold" id="openOrderBottomBtn">Оформити бронь або доставку</button>
-                        <a href="tel:+380680744225" class="btn btn-outline">📞 Зателефонувати</a>
-                    </div>
-                </div>
+    <!-- 6. FAQ + КОНТАКТИ У СТИЛІ TEMIKCODE -->
+    <section id="contacts" class="sec">
+        <div class="wrap split-2">
+            <div>
+                <span class="sec-tag">03 / Локація та Часті питання</span>
+                <h2 class="sec-title" style="margin-bottom:14px;">Чекаємо в «Доміно»</h2>
+                <p style="color:var(--muted); margin-bottom:8px;">м. Кодима, вул. Юзефа Любомирського, 74 • Щодня 09:00–21:45</p>
+                <a href="tel:+380680744225" class="big-phone">068 074-42-25</a>
 
-                <div class="map-wrap">
+                <div style="margin-bottom:26px;">
+                    <details class="faq-row" open>
+                        <summary>Як працює передзамовлення на столик? <i>+</i></summary>
+                        <p>Ви обираєте столик на карті залу, додаєте страви в кошик і вказуєте час приходу. Замовлення одразу надходить адміністратору (та в систему Poster) — гарячі страви подають без очікування.</p>
+                    </details>
+                    <details class="faq-row">
+                        <summary>Чи можна замовити доставку додому без броні столу? <i>+</i></summary>
+                        <p>Так! Додайте страви у кошик, у вікні оформлення перемкніть вкладку на «🛵 Доставка» або «🥡 Самовивіз» і вкажіть вашу адресу у Кодимі.</p>
+                    </details>
+                    <details class="faq-row">
+                        <summary>Яка зона краща для компанії або свята? <i>+</i></summary>
+                        <p>Для компаній 6–7 гостей ідеально підходять просторі центральні столи №6–№9, а для камерного відпочинку — відокремлена зала «Кабінка» (столи №10–№15).</p>
+                    </details>
+                </div>
+            </div>
+
+            <div>
+                <div class="map-frame">
                     <iframe
                         src="https://maps.google.com/maps?q=%D0%9A%D0%BE%D0%B4%D0%B8%D0%BC%D0%B0,+%D0%B2%D1%83%D0%BB.+%D0%AE%D0%B7%D0%B5%D1%84%D0%B0+%D0%9B%D1%8E%D0%B1%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE,+74&z=16&output=embed"
                         loading="lazy"
@@ -522,366 +747,497 @@
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="container">
-            © 2026 Кафе «Доміно» • м. Кодима, вул. Юзефа Любомирського, 74
-        </div>
+    <footer class="wrap footer">
+        <span>© 2026 Кафе «ДОМІНО» • м. Кодима</span>
+        <a href="#top">Наверх ↑</a>
     </footer>
 
-    <div class="floating-cart" id="floatingCart">
+    <!-- ПЛАВАЮЧИЙ КОШИК -->
+    <div class="float-cart" id="floatCart">
         <div>
-            <strong id="floatCartSummary" style="color:var(--gold-bright); font-size:16px;">0 страв • 0 грн</strong>
-            <span style="display:block; font-size:12px; color:var(--muted);">Передзамовлення на стіл або доставка</span>
+            <strong id="floatCartText" style="color:var(--ink); font-size:15px;">0 страв • 0 грн</strong>
+            <span id="floatCartSub" style="display:block; font-size:12px; color:var(--signal);">Передзамовлення на стіл або доставка</span>
         </div>
-        <button type="button" class="btn btn-gold" id="openCheckoutBtn" style="padding:11px 22px;">Оформити →</button>
+        <button type="button" class="pill-btn pill-signal" id="floatCheckoutBtn" style="padding:10px 20px;">Оформити →</button>
     </div>
 
-    <div class="modal-overlay" id="checkoutModal">
-        <div class="checkout-modal">
-            <button type="button" class="close-x" id="closeModalX">✕</button>
-            <span class="sec-kicker">Оформлення</span>
-            <h3 class="serif" style="font-size:32px; line-height:1.1;">Бронювання та Замовлення</h3>
+    <!-- МОДАЛКА 1: 3D-ОГЛЯД ОБРАНОГО СТОЛИКА + ПРОПОЗИЦІЯ ПЕРЕДЗАМОВЛЕННЯ -->
+    <div class="overlay" id="seatPreviewModal">
+        <div class="seat-preview-card">
+            <div class="sp-visual">
+                <img id="spPhoto" class="sp-photo" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Зона посадки">
+                <div class="sp-gradient"></div>
+                <span class="sp-zone-pill" id="spZonePill">Основний зал</span>
+                <button type="button" class="sp-close" id="spCloseBtn">✕</button>
 
-            <div class="mode-switch">
-                <button type="button" class="mode-btn active" data-mode="table">🪑 За столик у кафе</button>
-                <button type="button" class="mode-btn" data-mode="delivery">🛵 Доставка</button>
-                <button type="button" class="mode-btn" data-mode="pickup">🥡 Самовивіз</button>
+                <!-- Живий 3D-вигляд вашого столу та місць де ви сидітимете -->
+                <div class="sp-3d-stage" id="sp3dStage"></div>
             </div>
 
-            <div id="modalCartBlock" class="cart-items-list" style="display:none;">
-                <div id="modalCartLines"></div>
-                <div class="c-total">
-                    <span>Сума замовлення:</span>
-                    <span id="modalTotalSum">0 грн</span>
+            <div class="sp-body">
+                <h3 class="sp-title" id="spTitle">Стіл №1 • Під баром</h3>
+                <p class="sp-desc" id="spDesc">Комфортний столик на 4 посадочні місця поруч із барною стійкою.</p>
+                <div class="sp-perks" id="spPerks"></div>
+
+                <div class="preorder-offer-box">
+                    <strong>🍽️ Бажаєте зробити передзамовлення страв на цей столик?</strong>
+                    <p>Оберіть шашлик, піцу або роли зараз — і ми накриємо ваш стіл гарячими стравами точно до хвилини вашого приходу без очікування!</p>
+                </div>
+
+                <div class="sp-actions">
+                    <button type="button" class="pill-btn pill-signal" id="spGoPreorderBtn">🍣 Так, обрати страви на стіл</button>
+                    <button type="button" class="pill-btn pill-ghost" id="spBookOnlyBtn">🪑 Тільки бронь столу</button>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <form id="orderForm">
-                <div id="tableFields">
-                    <div class="chosen-table-pill">
-                        <span id="modalChosenTable">🪑 Стіл №1 (Під баром • 4 ос.)</span>
-                        <a href="#seating" id="changeTableLink" style="color:#fff; font-size:12px;">Змінити стіл</a>
+    <!-- МОДАЛКА 2: ФІНАЛЬНЕ ОФОРМЛЕННЯ (ЗА СТОЛИК / ДОСТАВКА / САМОВИВІЗ) -->
+    <div class="overlay" id="checkoutModal">
+        <div class="checkout-card">
+            <button type="button" class="sp-close" id="closeCheckoutBtn" style="top:16px; right:16px;">✕</button>
+            <span class="sec-tag" style="margin-bottom:4px;">Підтвердження</span>
+            <h3 class="display" style="font-size:22px;">Ваше замовлення</h3>
+
+            <div class="mode-tabs">
+                <button type="button" class="m-mode active" data-m="table">🪑 За столик</button>
+                <button type="button" class="m-mode" data-m="delivery">🛵 Доставка</button>
+                <button type="button" class="m-mode" data-m="pickup">🥡 Самовивіз</button>
+            </div>
+
+            <div class="cart-box" id="checkoutCartBox" style="display:none;">
+                <div id="checkoutLines"></div>
+                <div class="c-sum"><span>Разом:</span><span id="checkoutTotal">0 грн</span></div>
+            </div>
+
+            <form id="finalOrderForm">
+                <div id="fieldsTable">
+                    <div style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.4); border-radius:12px; padding:10px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+                        <strong id="finalTableLabel" style="color:#fde68a;">🪑 Стіл №1 (Під баром • 4 ос.)</strong>
+                        <a href="#seating" id="rePickTable" style="color:var(--ink); font-size:12px;">Змінити</a>
                     </div>
                     <div class="row-2">
-                        <input type="date" id="fDate">
-                        <input type="time" id="fTime" value="18:30">
+                        <input type="date" id="oDate">
+                        <input type="time" id="oTime" value="18:30">
                     </div>
-                    <select id="fGuests">
+                    <select id="oGuests">
                         <option value="2–4 гості">👥 2–4 гості</option>
                         <option value="4–5 гостей">👥 4–5 гостей</option>
                         <option value="6–7 гостей">👥 6–7 гостей</option>
-                        <option value="Компанія (8+ гостей)">🎉 Компанія (8+ гостей)</option>
+                        <option value="Компанія 8+ гостей">🎉 Компанія 8+ гостей</option>
                     </select>
                 </div>
 
-                <div id="deliveryFields" style="display:none;">
-                    <input type="text" id="fAddress" placeholder="Адреса доставки у м. Кодима (вулиця, будинок)">
-                    <input type="time" id="fDelTime" value="19:00">
+                <div id="fieldsDelivery" style="display:none;">
+                    <input type="text" id="oAddress" placeholder="Адреса доставки у м. Кодима (вулиця, будинок)">
+                    <input type="time" id="oDelTime" value="19:00">
                 </div>
 
-                <input type="text" id="fName" placeholder="Ваше ім'я" required>
-                <input type="tel" id="fPhone" placeholder="Номер телефону (+380...)" required>
-                <input type="text" id="fComment" placeholder="Коментар / побажання">
+                <input type="text" id="oName" placeholder="Ваше ім'я" required>
+                <input type="tel" id="oPhone" placeholder="Телефон (+380...)" required>
+                <input type="text" id="oComment" placeholder="Побажання до замовлення (необов'язково)">
 
-                <button type="submit" class="btn btn-gold" id="submitOrderBtn" style="width:100%; margin-top:4px;">Підтвердити замовлення</button>
-                <div class="ok-box" id="orderSuccessBox">
-                    ✅ Дякуємо! Замовлення миттєво відправлено адміністратору кафе «Доміно»!
+                <button type="submit" class="pill-btn pill-signal" id="finalSubmitBtn" style="width:100%; margin-top:4px;">Підтвердити та відправити</button>
+                <div class="ok-banner" id="finalOkBanner">
+                    ✅ Готово! Замовлення миттєво передано адміністратору кафе «Доміно»!
                 </div>
             </form>
         </div>
     </div>
 
     <script>
-        const burgerBtn = document.getElementById("burgerBtn");
-        const navMenu = document.getElementById("navMenu");
-        burgerBtn.addEventListener("click", () => {
-            navMenu.classList.toggle("open");
-            burgerBtn.textContent = navMenu.classList.contains("open") ? "✕" : "☰";
+        /* === 1. PRELOADER === */
+        (function () {
+            const pre = document.getElementById("pre");
+            const bar = document.getElementById("preBar");
+            const pct = document.getElementById("prePct");
+            let p = 0;
+            const iv = setInterval(() => {
+                p = Math.min(100, p + Math.floor(Math.random() * 18) + 9);
+                bar.style.width = p + "%";
+                pct.textContent = p + "%";
+                if (p >= 100) {
+                    clearInterval(iv);
+                    setTimeout(() => pre.classList.add("done"), 180);
+                }
+            }, 45);
+            setTimeout(() => pre.classList.add("done"), 1500);
+        })();
+
+        /* === 2. AMBIENT FLOATING GLOW CANVAS === */
+        (function () {
+            const c = document.getElementById("bgCanvas");
+            const ctx = c.getContext("2d");
+            let w, h;
+            function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+            resize(); window.addEventListener("resize", resize);
+            const orbs = Array.from({ length: 5 }, (_, i) => ({
+                x: Math.random() * w, y: Math.random() * h,
+                r: 120 + i * 35, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35
+            }));
+            function tick() {
+                ctx.clearRect(0, 0, w, h);
+                orbs.forEach((o) => {
+                    o.x += o.vx; o.y += o.vy;
+                    if (o.x < 0 || o.x > w) o.vx *= -1;
+                    if (o.y < 0 || o.y > h) o.vy *= -1;
+                    const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+                    g.addColorStop(0, "rgba(245, 158, 11, 0.08)");
+                    g.addColorStop(1, "rgba(245, 158, 11, 0)");
+                    ctx.fillStyle = g;
+                    ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+                });
+                requestAnimationFrame(tick);
+            }
+            tick();
+        })();
+
+        /* === 3. GOOEY SLIDING PILL NAV === */
+        const navEl = document.getElementById("gooeyNav");
+        const pillEl = document.getElementById("gooeyPill");
+        const navLinks = navEl.querySelectorAll("a");
+
+        function movePill(el) {
+            pillEl.style.width = el.offsetWidth + "px";
+            pillEl.style.transform = `translateX(${el.offsetLeft - 5}px)`;
+        }
+        window.addEventListener("load", () => movePill(navEl.querySelector("a.active")));
+        window.addEventListener("resize", () => movePill(navEl.querySelector("a.active")));
+        navLinks.forEach((link) => {
+            link.addEventListener("mouseenter", () => movePill(link));
+            link.addEventListener("click", () => {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                link.classList.add("active");
+                movePill(link);
+            });
         });
-        navMenu.querySelectorAll("a").forEach((l) => l.addEventListener("click", () => {
-            navMenu.classList.remove("open");
-            burgerBtn.textContent = "☰";
-        }));
-        document.getElementById("fDate").valueAsDate = new Date();
+        navEl.addEventListener("mouseleave", () => movePill(navEl.querySelector("a.active")));
 
-        /* =====================================================================
-           ТОЧНІ КООРДИНАТИ ВСІХ 15 СТОЛІВ (X, Y, W, H) 1-в-1 ІЗ ЛИСТКА НАЗАРА
-           ===================================================================== */
+        document.getElementById("oDate").valueAsDate = new Date();
+
+        /* === 4. ТОЧНА КАРТА 15 СТОЛІВ + ДЕТАЛЬНИЙ ОПИС МІСЦЯ ПОСАДКИ === */
+        const ZONE_INFO = {
+            bar: {
+                photo: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80",
+                desc: "Зручне місце прямо біля барної стійки в основному залі. Швидка подача коктейлів, кави та гарячих страв, жива атмосфера закладу.",
+                perks: ["🍸 Поруч із баром", "👥 4 зручні місця", "⚡ Найшвидша подача"]
+            },
+            main45: {
+                photo: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80",
+                desc: "Простора світла лінія основного залу поруч із виходом на літню терасу. Комфортно розміщується компанія з 4–5 гостей.",
+                perks: ["🌿 Поруч із терасою", "👥 4–5 посадочних місць", "✨ Просторий прохід"]
+            },
+            "6": {
+                photo: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+                desc: "Великий центральний стіл для компанії друзів, сімейної вечері або святкування Дня народження (вільно сідає 6–7 гостей).",
+                perks: ["🥂 Для компанії 6–7 осіб", "🎂 Ідеально для свята", "🔥 Багато місця під сети"]
+            },
+            kabinka: {
+                photo: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80",
+                desc: "Відокремлена затишна зала «Кабінка» за перегородкою, подалі від бару та вхідних дверей. Тиха приватна атмосфера для 4–5 гостей.",
+                perks: ["🛋️ Відокремлена зала «Кабінка»", "🤫 Затишно та приватно", "👥 4–5 гостей"]
+            }
+        };
+
         const TABLES = [
-            // 1) Під Баром зліва зверху: 2 столи по 4 ос.
-            { id: "t1", num: "Стіл №1", zone: "Під баром", cap: "4 ос.", group: "bar", shape: "s4", x: 38, y: 116, w: 156, h: 102 },
-            { id: "t2", num: "Стіл №2", zone: "Під баром", cap: "4 ос.", group: "bar", shape: "s4", x: 218, y: 116, w: 156, h: 102 },
+            { id: "t1", num: "Стіл №1", zone: "Під баром", cap: "4 ос.", seatsCount: 4, group: "bar", shape: "s4", x: 36, y: 112, w: 152, h: 100 },
+            { id: "t2", num: "Стіл №2", zone: "Під баром", cap: "4 ос.", seatsCount: 4, group: "bar", shape: "s4", x: 214, y: 112, w: 152, h: 100 },
 
-            // 2) Знизу зліва між «Вхід» та «Вхід на терасу»: 3 столи в ряд по 4-5 ос.
-            { id: "t3", num: "Стіл №3", zone: "Біля входу", cap: "4–5 ос.", group: "main45", shape: "s45", x: 106, y: 478, w: 92, h: 108 },
-            { id: "t4", num: "Стіл №4", zone: "Біля входу", cap: "4–5 ос.", group: "main45", shape: "s45", x: 206, y: 478, w: 92, h: 108 },
-            { id: "t5", num: "Стіл №5", zone: "Біля входу на терасу", cap: "4–5 ос.", group: "main45", shape: "s45", x: 306, y: 478, w: 92, h: 108 },
+            { id: "t3", num: "Стіл №3", zone: "Біля входу", cap: "4–5 ос.", seatsCount: 5, group: "main45", shape: "s45", x: 104, y: 472, w: 90, h: 106 },
+            { id: "t4", num: "Стіл №4", zone: "Основний зал", cap: "4–5 ос.", seatsCount: 5, group: "main45", shape: "s45", x: 202, y: 472, w: 90, h: 106 },
+            { id: "t5", num: "Стіл №5", zone: "Біля входу на терасу", cap: "4–5 ос.", seatsCount: 5, group: "main45", shape: "s45", x: 300, y: 472, w: 90, h: 106 },
 
-            // 3) Зверху по центру (між Баром і Службовим): 2 вертикальні столи по 6-7 ос.
-            { id: "t6", num: "Стіл №6", zone: "Центр (верх)", cap: "6–7 ос.", group: "6", shape: "s67", x: 454, y: 28, w: 114, h: 172 },
-            { id: "t7", num: "Стіл №7", zone: "Центр (верх)", cap: "6–7 ос.", group: "6", shape: "s67", x: 586, y: 28, w: 114, h: 172 },
+            { id: "t6", num: "Стіл №6", zone: "Центр залу (верх)", cap: "6–7 ос.", seatsCount: 7, group: "6", shape: "s67", x: 446, y: 26, w: 112, h: 168 },
+            { id: "t7", num: "Стіл №7", zone: "Центр залу (верх)", cap: "6–7 ос.", seatsCount: 7, group: "6", shape: "s67", x: 576, y: 26, w: 112, h: 168 },
 
-            // 4) Знизу по центру (між Входом на терасу і стіною Кабінки): 2 вертикальні столи по 6-7 ос.
-            { id: "t8", num: "Стіл №8", zone: "Центр (біля тераси)", cap: "6–7 ос.", group: "6", shape: "s67", x: 494, y: 422, w: 104, h: 172 },
-            { id: "t9", num: "Стіл №9", zone: "Центр (біля кабінки)", cap: "6–7 ос.", group: "6", shape: "s67", x: 608, y: 422, w: 104, h: 172 },
+            { id: "t8", num: "Стіл №8", zone: "Центр (біля тераси)", cap: "6–7 ос.", seatsCount: 7, group: "6", shape: "s67", x: 490, y: 416, w: 102, h: 168 },
+            { id: "t9", num: "Стіл №9", zone: "Центр (біля Кабінки)", cap: "6–7 ос.", seatsCount: 7, group: "6", shape: "s67", x: 602, y: 416, w: 102, h: 168 },
 
-            // 5) КАБІНКА — верхній ряд (під Службовим): 3 столи по 4-5 ос.
-            { id: "t10", num: "Стіл №10", zone: "Кабінка (верх)", cap: "4–5 ос.", group: "kabinka", shape: "s45", x: 748, y: 226, w: 110, h: 110 },
-            { id: "t11", num: "Стіл №11", zone: "Кабінка (верх)", cap: "4–5 ос.", group: "kabinka", shape: "s45", x: 872, y: 226, w: 110, h: 110 },
-            { id: "t12", num: "Стіл №12", zone: "Кабінка (верх)", cap: "4–5 ос.", group: "kabinka", shape: "s45", x: 996, y: 226, w: 110, h: 110 },
+            { id: "t10", num: "Стіл №10", zone: "Зала «Кабінка» (верхній ряд)", cap: "4–5 ос.", seatsCount: 5, group: "kabinka", shape: "s45", x: 738, y: 222, w: 108, h: 108 },
+            { id: "t11", num: "Стіл №11", zone: "Зала «Кабінка» (верхній ряд)", cap: "4–5 ос.", seatsCount: 5, group: "kabinka", shape: "s45", x: 860, y: 222, w: 108, h: 108 },
+            { id: "t12", num: "Стіл №12", zone: "Зала «Кабінка» (верхній ряд)", cap: "4–5 ос.", seatsCount: 5, group: "kabinka", shape: "s45", x: 982, y: 222, w: 108, h: 108 },
 
-            // 6) КАБІНКА — нижній ряд: 3 столи по 4-5 ос.
-            { id: "t13", num: "Стіл №13", zone: "Кабінка (низ)", cap: "4–5 ос.", group: "kabinka", shape: "s45", x: 748, y: 462, w: 110, h: 110 },
-            { id: "t14", num: "Стіл №14", zone: "Кабінка (низ)", cap: "4–5 ос.", group: "kabinka", shape: "s45", x: 872, y: 462, w: 110, h: 110 },
-            { id: "t15", num: "Стіл №15", zone: "Кабінка (низ)", cap: "4–5 ос.", group: "kabinka", shape: "s45", x: 996, y: 462, w: 110, h: 110 }
+            { id: "t13", num: "Стіл №13", zone: "Зала «Кабінка» (нижній ряд)", cap: "4–5 ос.", seatsCount: 5, group: "kabinka", shape: "s45", x: 738, y: 454, w: 108, h: 108 },
+            { id: "t14", num: "Стіл №14", zone: "Зала «Кабінка» (нижній ряд)", cap: "4–5 ос.", seatsCount: 5, group: "kabinka", shape: "s45", x: 860, y: 454, w: 108, h: 108 },
+            { id: "t15", num: "Стіл №15", zone: "Зала «Кабінка» (нижній ряд)", cap: "4–5 ос.", seatsCount: 5, group: "kabinka", shape: "s45", x: 982, y: 454, w: 108, h: 108 }
         ];
 
-        function drawTableWithSeats(t) {
+        function tablePlanSVG(t) {
             if (t.shape === "s4") {
-                return `
-                    <div class="furn">
-                        <div class="c-row"><span class="seat"></span><span class="seat"></span></div>
-                        <div class="top-surf s4"><strong>${t.num}</strong><small>${t.cap}</small></div>
-                        <div class="c-row"><span class="seat bot"></span><span class="seat bot"></span></div>
-                    </div>`;
+                return `<div class="furn">
+                    <div class="c-row"><span class="seat"></span><span class="seat"></span></div>
+                    <div class="top-surf s4"><strong>${t.num}</strong><small>${t.cap}</small></div>
+                    <div class="c-row"><span class="seat bot"></span><span class="seat bot"></span></div>
+                </div>`;
             }
             if (t.shape === "s45") {
+                return `<div class="furn">
+                    <div class="c-row"><span class="seat"></span><span class="seat"></span></div>
+                    <div class="furn-mid"><div class="top-surf s45"><strong>${t.num.replace("Стіл ", "")}</strong><small>${t.cap}</small></div><span class="seat rgt"></span></div>
+                    <div class="c-row"><span class="seat bot"></span><span class="seat bot"></span></div>
+                </div>`;
+            }
+            return `<div class="furn">
+                <span class="seat"></span>
+                <div class="furn-mid">
+                    <div class="c-col"><span class="seat lft"></span><span class="seat lft"></span><span class="seat lft"></span></div>
+                    <div class="top-surf s67"><strong>${t.num.replace("Стіл ", "")}</strong><small>${t.cap}</small></div>
+                    <div class="c-col"><span class="seat rgt"></span><span class="seat rgt"></span><span class="seat rgt"></span></div>
+                </div>
+            </div>`;
+        }
+
+        // 3D-сцена обраного столу з підписаними місцями посадки гостей
+        function build3DSeatPreview(t) {
+            if (t.seatsCount === 4) {
                 return `
-                    <div class="furn">
-                        <div class="c-row"><span class="seat"></span><span class="seat"></span></div>
-                        <div class="furn-mid">
-                            <div class="top-surf s45"><strong>${t.num.replace("Стіл ", "")}</strong><small>${t.cap}</small></div>
-                            <span class="seat rgt"></span>
-                        </div>
-                        <div class="c-row"><span class="seat bot"></span><span class="seat bot"></span></div>
+                    <div class="table-3d-scene">
+                        <div class="t3d-chairs-row"><span class="t3d-chair-pill">Місце 1</span><span class="t3d-chair-pill">Місце 2</span></div>
+                        <div class="t3d-board"><span class="t3d-plate"></span><span class="t3d-candle"></span><span class="t3d-plate"></span></div>
+                        <div class="t3d-chairs-row"><span class="t3d-chair-pill">Місце 3</span><span class="t3d-chair-pill">Місце 4</span></div>
                     </div>`;
             }
-            // Вертикальні столи на 6-7 ос. (3 крісла зліва, 3 крісла справа, 1 зверху)
+            if (t.seatsCount === 5) {
+                return `
+                    <div class="table-3d-scene">
+                        <div class="t3d-chairs-row"><span class="t3d-chair-pill">Місце 1</span><span class="t3d-chair-pill">Місце 2</span></div>
+                        <div class="t3d-mid">
+                            <div class="t3d-board"><span class="t3d-plate"></span><span class="t3d-candle"></span><span class="t3d-plate"></span></div>
+                            <span class="t3d-chair-pill">Місце 5</span>
+                        </div>
+                        <div class="t3d-chairs-row"><span class="t3d-chair-pill">Місце 3</span><span class="t3d-chair-pill">Місце 4</span></div>
+                    </div>`;
+            }
             return `
-                <div class="furn">
-                    <span class="seat"></span>
-                    <div class="furn-mid">
-                        <div class="c-col"><span class="seat lft"></span><span class="seat lft"></span><span class="seat lft"></span></div>
-                        <div class="top-surf s67"><strong>${t.num.replace("Стіл ", "")}</strong><small>${t.cap}</small></div>
-                        <div class="c-col"><span class="seat rgt"></span><span class="seat rgt"></span><span class="seat rgt"></span></div>
+                <div class="table-3d-scene">
+                    <div class="t3d-chairs-row"><span class="t3d-chair-pill">Місце 1</span><span class="t3d-chair-pill">Місце 2</span><span class="t3d-chair-pill">Місце 3</span></div>
+                    <div class="t3d-mid">
+                        <div class="t3d-board" style="min-width:230px;"><span class="t3d-plate"></span><span class="t3d-candle"></span><span class="t3d-plate"></span></div>
+                        <span class="t3d-chair-pill">Місце 7</span>
                     </div>
+                    <div class="t3d-chairs-row"><span class="t3d-chair-pill">Місце 4</span><span class="t3d-chair-pill">Місце 5</span><span class="t3d-chair-pill">Місце 6</span></div>
                 </div>`;
         }
 
         let selectedTable = TABLES[0];
-        let activeFilter = "all";
+        let mapFilter = "all";
+        const spModal = document.getElementById("seatPreviewModal");
 
-        function renderCAD() {
-            const mount = document.getElementById("tablesMount");
-            mount.innerHTML = "";
+        function openSeatPreview(t) {
+            selectedTable = t;
+            renderPlan();
 
+            const z = ZONE_INFO[t.group];
+            document.getElementById("spPhoto").src = z.photo;
+            document.getElementById("spZonePill").textContent = `${t.zone} • ${t.cap}`;
+            document.getElementById("spTitle").textContent = `${t.num} — де ви сидітимете`;
+            document.getElementById("spDesc").textContent = z.desc;
+            document.getElementById("spPerks").innerHTML = z.perks.map((p) => `<span class="sp-perk">${p}</span>`).join("");
+            document.getElementById("sp3dStage").innerHTML = build3DSeatPreview(t);
+            document.getElementById("finalTableLabel").textContent = `🪑 ${t.num} (${t.zone} • ${t.cap})`;
+
+            spModal.classList.add("open");
+        }
+
+        function renderPlan() {
+            const layer = document.getElementById("tablesLayer");
+            layer.innerHTML = "";
             TABLES.forEach((t) => {
                 const isSel = selectedTable.id === t.id;
-                const match =
-                    activeFilter === "all" ||
-                    activeFilter === t.group;
-
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = `cad-table ${isSel ? "selected" : ""} ${!match ? "dimmed" : ""}`;
-                btn.style.left = t.x + "px";
-                btn.style.top = t.y + "px";
-                btn.style.width = t.w + "px";
-                btn.style.height = t.h + "px";
-                btn.innerHTML = drawTableWithSeats(t);
-
-                btn.addEventListener("click", () => {
-                    selectedTable = t;
-                    const label = `${t.num} (${t.zone} • ${t.cap})`;
-                    document.getElementById("chosenTableTitle").textContent = "Обрано: " + label;
-                    document.getElementById("modalChosenTable").textContent = "🪑 " + label;
-                    renderCAD();
-                });
-
-                mount.appendChild(btn);
+                const match = mapFilter === "all" || mapFilter === t.group;
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = `cad-table ${isSel ? "selected" : ""} ${!match ? "dimmed" : ""}`;
+                b.style.left = t.x + "px";
+                b.style.top = t.y + "px";
+                b.style.width = t.w + "px";
+                b.style.height = t.h + "px";
+                b.innerHTML = tablePlanSVG(t);
+                b.addEventListener("click", () => openSeatPreview(t));
+                layer.appendChild(b);
             });
         }
-        renderCAD();
+        renderPlan();
 
-        document.querySelectorAll("#capFilter .f-pill").forEach((b) => {
-            b.addEventListener("click", () => {
-                document.querySelectorAll("#capFilter .f-pill").forEach((x) => x.classList.remove("active"));
-                b.classList.add("active");
-                activeFilter = b.dataset.filter;
-                renderCAD();
+        document.querySelectorAll("#mapFilters .f-chip").forEach((c) => {
+            c.addEventListener("click", () => {
+                document.querySelectorAll("#mapFilters .f-chip").forEach((x) => x.classList.remove("active"));
+                c.classList.add("active");
+                mapFilter = c.dataset.f;
+                renderPlan();
             });
         });
 
-        /* =====================================================================
-           МЕНЮ З РЕАЛЬНИМИ СТРАВАМИ ТА ЦІНАМИ ДОМІНО + КОШИК + POSTER POS
-           ===================================================================== */
+        document.getElementById("spCloseBtn").addEventListener("click", () => spModal.classList.remove("open"));
+        spModal.addEventListener("click", (e) => { if (e.target === spModal) spModal.classList.remove("open"); });
+
+        // Кнопка 1 у прев'ю столу: «Так, обрати страви для передзамовлення на цей стіл!»
+        document.getElementById("spGoPreorderBtn").addEventListener("click", () => {
+            spModal.classList.remove("open");
+            const banner = document.getElementById("preorderBanner");
+            document.getElementById("preorderBannerTitle").textContent =
+                `🪑 Передзамовлення для: ${selectedTable.num} (${selectedTable.zone} • ${selectedTable.cap})`;
+            banner.classList.add("show");
+            document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Кнопка 2 у прев'ю столу: «Тільки бронь столу без страв»
+        document.getElementById("spBookOnlyBtn").addEventListener("click", () => {
+            spModal.classList.remove("open");
+            openCheckout("table");
+        });
+
+        /* === 5. МЕНЮ З ФОТО, КОШИКОМ І POSTER POS === */
         let DISHES = [
-            { id: "d1", cat: "grill", badge: "Хіт мангалу", title: "Шашлик свинячий з мангалу", desc: "Соковитий ошийок на вугіллі, подається з маринованою цибулею, лавашом та соусом.", price: 380, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" },
-            { id: "d2", cat: "grill", badge: "270 г", title: "Шашлик курячий", desc: "Ніжне куряче філе на відкритому вогні із запашними спеціями, соусом та лавашом.", price: 300, img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80" },
-            { id: "d3", cat: "grill", badge: "Преміум", title: "Стейк «Нью-Йорк» з овочами", desc: "Добірна яловичина (250 г) ідеального прожарювання з овочами гриль.", price: 680, img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=80" },
-            { id: "d4", cat: "grill", badge: "На вугіллі", title: "Люля-кебаб фірмовий", desc: "Ароматний рублений люля-кебаб із зеленню, цибулею та соусом.", price: 260, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80" },
-            { id: "d5", cat: "grill", badge: "Морський гриль", title: "Шашлик із лосося", desc: "Ніжне філе лосося на грилі з золотистою скоринкою та лимоном.", price: 700, img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80" },
-            { id: "d6", cat: "sets", badge: "На компанію", title: "Великий Гриль-Сет «Доміно»", desc: "Свинячий та курячий шашлик, люля-кебаб, крильця BBQ, картопля по-селянськи та соуси.", price: 1300, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" },
+            { id: "d1", cat: "grill", badge: "Мангал", title: "Шашлик свинячий з мангалу", desc: "Соковитий ошийок на вугіллі з маринованою цибулею, лавашом та соусом.", price: 380, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" },
+            { id: "d2", cat: "grill", badge: "270 г", title: "Шашлик курячий", desc: "Ніжне куряче філе на відкритому вогні з лавашом та фірмовим соусом.", price: 300, img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80" },
+            { id: "d3", cat: "grill", badge: "Стейк", title: "Стейк «Нью-Йорк» з овочами", desc: "Добірна яловичина (250 г) ідеального прожарювання з овочами гриль.", price: 680, img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=80" },
+            { id: "d4", cat: "grill", badge: "Вугілля", title: "Люля-кебаб фірмовий", desc: "Ароматний рублений люля-кебаб із зеленню, цибулею та соусом.", price: 260, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80" },
+            { id: "d5", cat: "grill", badge: "Риба гриль", title: "Шашлик із лосося", desc: "Філе лосося на грилі з золотистою скоринкою та свіжим лимоном.", price: 700, img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80" },
+            { id: "d6", cat: "sets", badge: "На компанію", title: "Великий Гриль-Сет «Доміно»", desc: "Свинячий і курячий шашлик, люля-кебаб, крильця BBQ, картопля по-селянськи, соуси.", price: 1300, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" },
             { id: "d7", cat: "sushi", badge: "Бестселер", title: "Суші-шаурма з лососем та ікрою", desc: "Фірмовий хіт Доміно: багато лосося, вершковий сир, ікра та хрустка подача.", price: 260, img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80" },
-            { id: "d8", cat: "sushi", badge: "Гаряча", title: "Гаряча суші-шаурма «Чікен»", desc: "Соковита курка, тягучий сир, свіжі овочі та фірмові соуси у хрусткій скоринці.", price: 250, img: "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=600&q=80" },
+            { id: "d8", cat: "sushi", badge: "Гаряча", title: "Гаряча суші-шаурма «Чікен»", desc: "Соковита курка, сир, овочі та японські соуси у хрусткій скоринці.", price: 250, img: "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=600&q=80" },
             { id: "d9", cat: "sushi", badge: "Темпура", title: "Рол Філадельфія Темпура", desc: "Теплий хрусткий рол із ніжним лососем, крем-сиром та соусом унагі.", price: 270, img: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&q=80" },
-            { id: "d10", cat: "sushi", badge: "Хіт", title: "Рол Чеддер із креветкою", desc: "Ніжний рол під сиром чеддер із тигровою креветкою та авторським соусом.", price: 240, img: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&q=80" },
-            { id: "d11", cat: "sets", badge: "Преміум Сет", title: "Сет «Дубайський»", desc: "Рол Мозаїка, подвійна Філадельфія та фірмовий рол із сусальним золотом.", price: 1050, img: "https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=600&q=80" },
-            { id: "d12", cat: "sets", badge: "4 роли", title: "Сет «Сирний»", desc: "Запечений чеддер-рол, Груша з дорблю, Чеддер з креветкою та рол Мадагаскар.", price: 1030, img: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&q=80" },
+            { id: "d10", cat: "sushi", badge: "Хіт", title: "Рол Чеддер із креветкою", desc: "Ніжний рол під сиром чеддер із тигровою креветкою та соусом.", price: 240, img: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&q=80" },
+            { id: "d11", cat: "sets", badge: "Топ Сет", title: "Сет «Дубайський»", desc: "Рол Мозаїка, подвійна Філадельфія та преміум-рол із сусальним золотом.", price: 1050, img: "https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=600&q=80" },
+            { id: "d12", cat: "sets", badge: "4 роли", title: "Сет «Сирний»", desc: "Запечений чеддер-рол, Груша з дорблю, Чеддер з креветкою та Мадагаскар.", price: 1030, img: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&q=80" },
             { id: "d13", cat: "pizza", badge: "З печі", title: "Піца «Чотири м'яса» (30 см)", desc: "Щедра м'ясна начинка, тягуча моцарела та томатний соус на крафтовому тісті.", price: 260, img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" },
-            { id: "d14", cat: "pizza", badge: "Ситно", title: "Піца «Бургер» (30 см)", desc: "Соковита яловичина, мариновані огірочки, чеддер, моцарела та фірмовий соус.", price: 250, img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" },
-            { id: "d15", cat: "pizza", badge: "Фірмове", title: "Пінерлі з куркою та грибами", desc: "Рум'яний човник із печі з курячим філе, печерицями та вершковим сиром.", price: 170, img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" },
-            { id: "d16", cat: "pizza", badge: "Середземноморська", title: "Пінерлі Грецька", desc: "Хрустке тісто, сир фета, моцарела, соковиті томати, маслини та орегано.", price: 150, img: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80" }
+            { id: "d14", cat: "pizza", badge: "Ситно", title: "Піца «Бургер» (30 см)", desc: "Соковита яловичина, мариновані огірочки, чеддер, моцарела та бургер-соус.", price: 250, img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" },
+            { id: "d15", cat: "pizza", badge: "Випічка", title: "Пінерлі з куркою та грибами", desc: "Фірмовий човник із печі з курячим філе, печерицями та вершковим сиром.", price: 170, img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" },
+            { id: "d16", cat: "pizza", badge: "Грецька", title: "Пінерлі Грецька", desc: "Хрустке тісто, сир фета, моцарела, соковиті томати, маслини та орегано.", price: 150, img: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80" }
         ];
 
-        fetch("/api/poster").then((r) => r.json()).then((data) => {
-            if (data && data.livePoster && Array.isArray(data.items) && data.items.length > 0) {
-                DISHES = data.items.map((x) => ({
-                    ...x,
-                    badge: x.cat,
+        fetch("/api/poster").then((r) => r.json()).then((d) => {
+            if (d && d.livePoster && Array.isArray(d.items) && d.items.length > 0) {
+                DISHES = d.items.map((x) => ({
+                    ...x, badge: x.cat,
                     img: x.img || "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
                 }));
-                renderDishes();
+                renderMenu();
             }
         }).catch(() => {});
 
         const cart = {};
-        let currentCat = "all";
-        let searchQuery = "";
+        let curCat = "all";
+        let query = "";
 
-        function getCartItems() {
+        function cartItems() {
             return Object.entries(cart)
                 .filter(([, q]) => q > 0)
                 .map(([id, qty]) => {
-                    const dish = DISHES.find((d) => d.id === id);
-                    return dish ? { ...dish, qty } : null;
+                    const item = DISHES.find((x) => x.id === id);
+                    return item ? { ...item, qty } : null;
                 })
                 .filter(Boolean);
         }
 
-        function updateCartUI() {
-            const items = getCartItems();
-            const count = items.reduce((s, i) => s + i.qty, 0);
-            const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+        function syncCartUI() {
+            const list = cartItems();
+            const count = list.reduce((s, i) => s + i.qty, 0);
+            const sum = list.reduce((s, i) => s + i.price * i.qty, 0);
 
-            document.getElementById("topCartCount").textContent = count > 0 ? `${count} шт. • ${total} грн` : "Бронь / Кошик";
-            const floatEl = document.getElementById("floatingCart");
+            document.getElementById("topCartLabel").textContent = count > 0 ? `${count} шт. • ${sum} грн` : "Кошик / Бронь";
+            const fc = document.getElementById("floatCart");
             if (count > 0) {
-                floatEl.classList.add("show");
-                document.getElementById("floatCartSummary").textContent = `${count} страв • ${total} грн`;
+                fc.classList.add("show");
+                document.body.classList.add("has-cart");
+                document.getElementById("floatCartText").textContent = `${count} страв • ${sum} грн`;
+                document.getElementById("floatCartSub").textContent = `До ${selectedTable.num} (${selectedTable.zone}) або на доставку`;
             } else {
-                floatEl.classList.remove("show");
+                fc.classList.remove("show");
+                document.body.classList.remove("has-cart");
             }
 
-            const modalBlock = document.getElementById("modalCartBlock");
+            const box = document.getElementById("checkoutCartBox");
             if (count > 0) {
-                modalBlock.style.display = "block";
-                document.getElementById("modalCartLines").innerHTML = items.map((i) => `
-                    <div class="c-line">
-                        <span>${i.title} <strong>× ${i.qty}</strong></span>
-                        <span>${i.price * i.qty} грн</span>
-                    </div>
+                box.style.display = "block";
+                document.getElementById("checkoutLines").innerHTML = list.map((i) => `
+                    <div class="c-line"><span>${i.title} <b>× ${i.qty}</b></span><span>${i.price * i.qty} грн</span></div>
                 `).join("");
-                document.getElementById("modalTotalSum").textContent = `${total} грн`;
+                document.getElementById("checkoutTotal").textContent = `${sum} грн`;
             } else {
-                modalBlock.style.display = "none";
+                box.style.display = "none";
             }
         }
 
-        function changeQty(id, delta) {
-            cart[id] = Math.max(0, (cart[id] || 0) + delta);
-            if (cart[id] === 0) delete cart[id];
-            renderDishes();
-            updateCartUI();
+        function addQty(id, d) {
+            cart[id] = Math.max(0, (cart[id] || 0) + d);
+            if (!cart[id]) delete cart[id];
+            renderMenu();
+            syncCartUI();
         }
 
-        function renderDishes() {
+        function renderMenu() {
             const grid = document.getElementById("dishesGrid");
-            const filtered = DISHES.filter((d) => {
-                const matchCat = currentCat === "all" || d.cat === currentCat;
-                const matchQ = !searchQuery || d.title.toLowerCase().includes(searchQuery) || d.desc.toLowerCase().includes(searchQuery);
-                return matchCat && matchQ;
+            const items = DISHES.filter((d) => {
+                const okC = curCat === "all" || d.cat === curCat;
+                const okQ = !query || d.title.toLowerCase().includes(query) || d.desc.toLowerCase().includes(query);
+                return okC && okQ;
             });
 
-            grid.innerHTML = filtered.map((d) => {
+            grid.innerHTML = items.map((d) => {
                 const q = cart[d.id] || 0;
-                const controlHTML = q === 0
-                    ? `<button type="button" class="add-btn" data-add="${d.id}">+ У кошик</button>`
-                    : `<div class="qty-box">
-                           <button type="button" class="qty-btn" data-dec="${d.id}">−</button>
-                           <span class="qty-num">${q}</span>
-                           <button type="button" class="qty-btn" data-inc="${d.id}">+</button>
-                       </div>`;
-
+                const btn = q === 0
+                    ? `<button type="button" class="d-add" data-add="${d.id}">+ До замовлення</button>`
+                    : `<div class="qty-ctrl"><button type="button" data-dec="${d.id}">−</button><span>${q}</span><button type="button" data-inc="${d.id}">+</button></div>`;
                 return `
-                    <div class="dish-card">
+                    <div class="d-card">
                         <div>
-                            <div class="dish-img-wrap">
-                                <img src="${d.img}" alt="${d.title}" loading="lazy">
-                                <span class="dish-badge">${d.badge}</span>
-                            </div>
-                            <div class="dish-body">
-                                <h3>${d.title}</h3>
-                                <p>${d.desc}</p>
-                            </div>
+                            <div class="d-img"><img src="${d.img}" alt="${d.title}" loading="lazy"><span class="d-tag">${d.badge}</span></div>
+                            <div class="d-body"><h3>${d.title}</h3><p>${d.desc}</p></div>
                         </div>
-                        <div class="dish-footer">
-                            <span class="dish-price">${d.price} грн</span>
-                            ${controlHTML}
-                        </div>
+                        <div class="d-foot"><span class="d-price">${d.price} ₴</span>${btn}</div>
                     </div>`;
             }).join("");
 
-            grid.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => changeQty(b.dataset.add, 1)));
-            grid.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => changeQty(b.dataset.inc, 1)));
-            grid.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => changeQty(b.dataset.dec, -1)));
+            grid.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addQty(b.dataset.add, 1)));
+            grid.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => addQty(b.dataset.inc, 1)));
+            grid.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => addQty(b.dataset.dec, -1)));
         }
-        renderDishes();
+        renderMenu();
 
-        document.querySelectorAll("#catTabs .cat-btn").forEach((b) => {
+        document.querySelectorAll("#menuCats .m-cat").forEach((b) => {
             b.addEventListener("click", () => {
-                document.querySelectorAll("#catTabs .cat-btn").forEach((x) => x.classList.remove("active"));
+                document.querySelectorAll("#menuCats .m-cat").forEach((x) => x.classList.remove("active"));
                 b.classList.add("active");
-                currentCat = b.dataset.cat;
-                renderDishes();
+                curCat = b.dataset.c;
+                renderMenu();
             });
         });
-
-        document.getElementById("menuSearch").addEventListener("input", (e) => {
-            searchQuery = e.target.value.trim().toLowerCase();
-            renderDishes();
+        document.getElementById("dishSearch").addEventListener("input", (e) => {
+            query = e.target.value.trim().toLowerCase();
+            renderMenu();
         });
 
-        let orderMode = "table";
-        const modal = document.getElementById("checkoutModal");
-
-        function openModal(modeOverride) {
-            if (modeOverride) setMode(modeOverride);
-            document.getElementById("orderSuccessBox").style.display = "none";
-            modal.classList.add("open");
-        }
+        /* === 6. CHECKOUT MODAL === */
+        let mode = "table";
+        const coModal = document.getElementById("checkoutModal");
 
         function setMode(m) {
-            orderMode = m;
-            document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === m));
-            document.getElementById("tableFields").style.display = m === "table" ? "block" : "none";
-            document.getElementById("deliveryFields").style.display = m !== "table" ? "block" : "none";
-            document.getElementById("fAddress").style.display = m === "delivery" ? "block" : "none";
+            mode = m;
+            document.querySelectorAll(".m-mode").forEach((b) => b.classList.toggle("active", b.dataset.m === m));
+            document.getElementById("fieldsTable").style.display = m === "table" ? "block" : "none";
+            document.getElementById("fieldsDelivery").style.display = m !== "table" ? "block" : "none";
+            document.getElementById("oAddress").style.display = m === "delivery" ? "block" : "none";
+        }
+        function openCheckout(m) {
+            if (m) setMode(m);
+            document.getElementById("finalOkBanner").style.display = "none";
+            coModal.classList.add("open");
         }
 
-        document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
-        document.getElementById("bookTableNowBtn").addEventListener("click", () => openModal("table"));
-        document.getElementById("openCartTopBtn").addEventListener("click", () => openModal());
-        document.getElementById("openCheckoutBtn").addEventListener("click", () => openModal());
-        document.getElementById("openOrderBottomBtn").addEventListener("click", () => openModal());
-        document.getElementById("closeModalX").addEventListener("click", () => modal.classList.remove("open"));
-        document.getElementById("changeTableLink").addEventListener("click", () => modal.classList.remove("open"));
-        modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+        document.querySelectorAll(".m-mode").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
+        document.getElementById("topOrderBtn").addEventListener("click", () => openCheckout());
+        document.getElementById("floatCheckoutBtn").addEventListener("click", () => openCheckout());
+        document.getElementById("finishPreorderBtn").addEventListener("click", () => openCheckout("table"));
+        document.getElementById("closeCheckoutBtn").addEventListener("click", () => coModal.classList.remove("open"));
+        document.getElementById("rePickTable").addEventListener("click", () => coModal.classList.remove("open"));
+        coModal.addEventListener("click", (e) => { if (e.target === coModal) coModal.classList.remove("open"); });
 
-        document.getElementById("orderForm").addEventListener("submit", async (e) => {
+        document.getElementById("finalOrderForm").addEventListener("submit", async (e) => {
             e.preventDefault();
-            const btn = document.getElementById("submitOrderBtn");
-            const items = getCartItems();
+            const btn = document.getElementById("finalSubmitBtn");
+            const items = cartItems();
             const total = items.reduce((s, i) => s + i.price * i.qty, 0);
 
             btn.disabled = true;
@@ -892,35 +1248,35 @@
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        mode: orderMode,
-                        name: document.getElementById("fName").value,
-                        phone: document.getElementById("fPhone").value,
+                        mode,
+                        name: document.getElementById("oName").value,
+                        phone: document.getElementById("oPhone").value,
                         tableInfo: `${selectedTable.num} (${selectedTable.zone} • ${selectedTable.cap})`,
-                        date: document.getElementById("fDate").value,
-                        time: orderMode === "table" ? document.getElementById("fTime").value : document.getElementById("fDelTime").value,
-                        guests: document.getElementById("fGuests").value,
-                        address: document.getElementById("fAddress").value,
-                        comment: document.getElementById("fComment").value,
+                        date: document.getElementById("oDate").value,
+                        time: mode === "table" ? document.getElementById("oTime").value : document.getElementById("oDelTime").value,
+                        guests: document.getElementById("oGuests").value,
+                        address: document.getElementById("oAddress").value,
+                        comment: document.getElementById("oComment").value,
                         items,
                         total
                     })
                 });
                 const data = await res.json();
                 if (data.ok) {
-                    document.getElementById("orderSuccessBox").style.display = "block";
+                    document.getElementById("finalOkBanner").style.display = "block";
                     Object.keys(cart).forEach((k) => delete cart[k]);
-                    renderDishes();
-                    updateCartUI();
+                    renderMenu();
+                    syncCartUI();
                     e.target.reset();
-                    document.getElementById("fDate").valueAsDate = new Date();
+                    document.getElementById("oDate").valueAsDate = new Date();
                 } else {
                     alert("Помилка: " + (data.error || "Спробуйте ще раз"));
                 }
             } catch (_) {
-                alert("Перевірте відправку на живому сайті Vercel.");
+                alert("Перевірте відправку на живому посиланні Vercel.");
             } finally {
                 btn.disabled = false;
-                btn.textContent = "Підтвердити замовлення";
+                btn.textContent = "Підтвердити та відправити";
             }
         });
     </script>
