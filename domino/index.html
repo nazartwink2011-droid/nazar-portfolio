@@ -79,7 +79,7 @@
         .view-pane { display: none; padding: 16px; max-width: 1420px; margin: 0 auto; }
         .view-pane.active { display: block; }
 
-        /* КАРТА ЗАЛУ В POS + КОНСТРУКТОР ПОСАДКИ */
+        /* КАРТА ЗАЛУ В POS + КОНСТРУКТОР */
         .pos-toolbar {
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
             background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px;
@@ -90,53 +90,128 @@
         .cad-stage {
             position: relative; width: 1120px; height: 610px; transform-origin: top left;
             background:
-                linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
                 #07070a;
             background-size: 24px 24px, 24px 24px, 100% 100%;
-            border-radius: 14px; user-select: none;
+            border-radius: 14px; user-select: none; overflow: hidden;
         }
-        .cad-walls { position: absolute; inset: 0; width: 1120px; height: 610px; pointer-events: none; }
-        .z-bar { position: absolute; left: 26px; top: 24px; width: 368px; height: 68px; background: #121216; border: 1.5px solid #383842; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: "Unbounded", sans-serif; font-size: 17px; color: var(--signal); letter-spacing: 0.2em; pointer-events: none; }
-        .z-staff { position: absolute; left: 716px; top: 24px; width: 380px; height: 176px; background: #0d0d11; border: 1.5px solid #282830; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: "Unbounded", sans-serif; font-size: 12px; color: #555560; letter-spacing: 0.16em; text-transform: uppercase; pointer-events: none; }
-        .z-kab-title { position: absolute; left: 810px; top: 374px; width: 200px; text-align: center; font-family: "Unbounded", sans-serif; font-size: 19px; color: rgba(245,158,11,0.7); transform: rotate(-6deg); pointer-events: none; }
-        .z-door { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; pointer-events: none; }
+        .cad-walls { position: absolute; inset: 0; width: 1120px; height: 610px; pointer-events: none; z-index: 2; }
+        .z-bar { position: absolute; left: 26px; top: 24px; width: 368px; height: 68px; background: #121216; border: 1.5px solid #383842; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: "Unbounded", sans-serif; font-size: 17px; color: var(--signal); letter-spacing: 0.2em; pointer-events: none; z-index: 2; }
+        .z-staff { position: absolute; left: 716px; top: 24px; width: 380px; height: 176px; background: #0d0d11; border: 1.5px solid #282830; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: "Unbounded", sans-serif; font-size: 12px; color: #555560; letter-spacing: 0.16em; text-transform: uppercase; pointer-events: none; z-index: 2; }
+        .z-kab-title { position: absolute; left: 810px; top: 374px; width: 200px; text-align: center; font-family: "Unbounded", sans-serif; font-size: 19px; color: rgba(245,158,11,0.7); transform: rotate(-6deg); pointer-events: none; z-index: 1; }
+        .z-door { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; pointer-events: none; z-index: 2; }
         .z-door-main { left: 24px; top: 504px; width: 70px; height: 94px; border-left: 2px solid #52525e; border-right: 2px solid #52525e; }
         .z-door-terrace { left: 402px; top: 510px; width: 78px; height: 88px; color: var(--free); border-left: 2px solid #285e48; border-right: 2px solid #285e48; }
 
+        /* === ХІТБОКСИ СТІН ТА ПЕРЕШКОД У РЕДАКТОРІ === */
+        .wall-hitboxes-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; display: none; }
+        .show-hitboxes .wall-hitboxes-layer { display: block; }
+        .wall-hb {
+            position: absolute;
+            border: 1px dashed rgba(239, 68, 68, 0.28);
+            background: rgba(239, 68, 68, 0.04);
+            border-radius: 6px;
+            transition: background 0.12s, border-color 0.12s;
+        }
+        .wall-hb.hb-hit {
+            border: 2px solid #ef4444;
+            background: rgba(239, 68, 68, 0.24);
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+        }
+
+        /* === ПРИВИД СТАРОГО МІСЦЯ + ЗЕЛЕНИЙ ПРИВИД "КУДИ СТАНЕ ПОСАДКА" === */
+        .drag-origin-ghost {
+            display: none; position: absolute; z-index: 4; pointer-events: none;
+            border: 1.5px dashed rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+        }
+        .drop-target-ghost {
+            display: none; position: absolute; z-index: 18; pointer-events: none;
+            border: 2.5px dashed #34d399;
+            background: rgba(52, 211, 153, 0.18);
+            border-radius: 14px;
+            box-shadow: 0 0 26px rgba(52, 211, 153, 0.32), inset 0 0 14px rgba(52, 211, 153, 0.15);
+            transition: left 0.05s linear, top 0.05s linear, width 0.08s, height 0.08s;
+        }
+        .drop-target-tag {
+            position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%);
+            background: #064e3b; color: #6ee7b7; border: 1px solid #34d399;
+            font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+            white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+        }
+
+        /* Лазерні лінії вирівнювання столів у ряд */
+        .align-guide-x, .align-guide-y {
+            display: none; position: absolute; z-index: 17; pointer-events: none;
+            background: rgba(245, 158, 11, 0.75);
+            box-shadow: 0 0 8px rgba(245, 158, 11, 0.9);
+        }
+        .align-guide-x { height: 1.5px; left: 12px; right: 12px; }
+        .align-guide-y { width: 1.5px; top: 12px; bottom: 12px; }
+
+        /* СТОЛИ ТА ЇХНІ ХІТБОКСИ */
         .cad-table {
             position: absolute; background: rgba(255,255,255,0.025); border: 1.5px solid #2c2c36;
             border-radius: 14px; cursor: pointer; color: var(--ink); font-family: inherit;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10;
         }
-        .cad-table:hover { border-color: var(--signal); z-index: 10; }
+        .cad-table:hover { border-color: var(--signal); z-index: 14; }
         .cad-table.draggable-tbl { touch-action: none; cursor: grab; }
-        .cad-table.draggable-tbl:active { cursor: grabbing; }
+
+        /* Відображення хітбоксів столів у конструкторі */
+        .show-hitboxes .cad-table.draggable-tbl {
+            border: 1.5px dashed rgba(52, 211, 153, 0.45);
+            background: rgba(52, 211, 153, 0.04);
+        }
         .cad-table.edit-sel {
-            outline: 2.5px dashed var(--signal);
-            background: rgba(245,158,11,0.16);
-            box-shadow: 0 0 24px rgba(245,158,11,0.3);
+            border: 2px solid var(--signal) !important;
+            background: rgba(245, 158, 11, 0.14) !important;
+            box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
             z-index: 25;
         }
+        /* Активний стіл під курсором під час перетягування */
+        .cad-table.is-dragging {
+            cursor: grabbing !important;
+            opacity: 0.92;
+            transform: scale(1.03);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+            z-index: 45 !important;
+            transition: none !important;
+        }
+        /* Коли курсор наїхав на чужий хітбокс */
+        .cad-table.is-dragging.drag-blocked {
+            border: 2px solid #ef4444 !important;
+            background: rgba(239, 68, 68, 0.24) !important;
+            opacity: 0.72;
+        }
+        /* Чужий стіл, у чий хітбокс вперлися */
+        .cad-table.hb-conflict {
+            border: 2px solid #ef4444 !important;
+            background: rgba(239, 68, 68, 0.22) !important;
+            box-shadow: 0 0 22px rgba(239, 68, 68, 0.55) !important;
+            z-index: 22;
+        }
 
-        /* Кнопки прямо на столі в режимі конструктора */
         .tbl-quick-del {
-            position: absolute; top: -11px; left: -9px; z-index: 30;
+            position: absolute; top: -11px; left: -9px; z-index: 35;
             width: 24px; height: 24px; border-radius: 50%;
             background: #ef4444; color: #fff; border: 2px solid #000;
             font-size: 12px; font-weight: 800; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.85);
         }
         .tbl-quick-del:hover { transform: scale(1.15); background: #dc2626; }
 
         .tbl-resize-grip {
-            position: absolute; right: -8px; bottom: -8px; z-index: 30;
+            position: absolute; right: -8px; bottom: -8px; z-index: 35;
             width: 22px; height: 22px; border-radius: 6px;
             background: var(--signal); color: #000; border: 2px solid #000;
             font-size: 12px; font-weight: 900; cursor: nwse-resize; touch-action: none;
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.85);
         }
 
         .tbl-badge { position: absolute; top: -9px; right: -4px; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; z-index: 5; pointer-events: none; }
@@ -159,7 +234,6 @@
         .st-occupied .top-surf { background: #280a0a; border-color: var(--occupied); }
         .st-occupied .seat { background: #3f0d0d; border-color: var(--occupied); }
 
-        /* ПАНЕЛЬ ШВИДКОГО ДОДАВАННЯ ТА НАЛАШТУВАННЯ СТОЛІВ */
         .add-templates-bar {
             display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
             background: #111117; border: 1px solid #2b2b36; border-radius: 14px; padding: 10px 14px; margin-bottom: 10px;
@@ -167,7 +241,7 @@
         .tpl-btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
         .editor-panel {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px;
             background: #121218; border: 1px solid rgba(245,158,11,0.5); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px;
         }
         .ed-field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
@@ -180,7 +254,7 @@
             padding: 5px 12px; border-radius: 999px; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.35);
         }
 
-        /* МОДАЛКА ТЕРМІНАЛУ ОФІЦІАНТА */
+        /* МОДАЛКА ТЕРМІНАЛУ СТОЛУ */
         .pos-modal {
             display: none; position: fixed; inset: 0; z-index: 300;
             background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); padding: 14px; overflow-y: auto;
@@ -214,7 +288,6 @@
         .n-chip { background: #16161e; border: 1px solid #2b2b36; color: #d4d4dc; padding: 4px 10px; border-radius: 999px; font-size: 11px; cursor: pointer; }
         .n-chip:hover { border-color: var(--signal); color: var(--signal); }
 
-        /* БІГУНОК КУХНІ (80ММ) */
         .runner-modal-box {
             background: #fff; color: #000; border-radius: 16px; padding: 22px; width: 100%; max-width: 380px;
             font-family: "Courier New", monospace; box-shadow: 0 25px 70px rgba(0,0,0,0.95);
@@ -341,12 +414,12 @@
         <div class="card-grid" id="bookingsGrid"></div>
     </section>
 
-    <!-- ВКЛАДКА 4: ПОВНИЙ КОНСТРУКТОР СТОЛІВ (АДМІН + ВЛАСНИК) -->
+    <!-- ВКЛАДКА 4: ПОВНИЙ КОНСТРУКТОР СТОЛІВ З ХІТБОКСАМИ ТА ПРЕВ'Ю ПОСАДКИ -->
     <section class="view-pane" id="paneEditor">
         <div class="pos-toolbar">
             <div>
-                <strong class="display" style="font-size:15px; color:var(--signal);">📐 Конструктор залу (Додавання, видалення та розстановка столів)</strong>
-                <span style="display:block; font-size:12px; color:var(--muted);">Перетягуйте будь-який стіл мишкою або пальцем • Тягніть за кутик <b>↘</b> щоб змінити розмір • Натисніть <b>✕</b> на столі щоб видалити.</span>
+                <strong class="display" style="font-size:15px; color:var(--signal);">📐 Конструктор залу (Плавний перенос, хітбокси та розміри)</strong>
+                <span style="display:block; font-size:12px; color:var(--muted);">Під час переносу <b>зелена рамка</b> показує точне місце посадки, а хітбокси не дають столам налізати один на одного чи на стіни.</span>
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                 <span class="save-indicator" id="saveStatusBadge">✓ Синхронізовано з сайтом</span>
@@ -356,10 +429,9 @@
             </div>
         </div>
 
-        <!-- Панель миттєвого додавання нових столів -->
         <div class="add-templates-bar">
             <div class="tpl-btns">
-                <strong style="font-size:12px; color:var(--signal); margin-right:4px;">➕ Додати новий стіл:</strong>
+                <strong style="font-size:12px; color:var(--signal); margin-right:4px;">➕ Додати стіл:</strong>
                 <button type="button" class="btn btn-ghost" data-addtpl="2">+ На 2 ос.</button>
                 <button type="button" class="btn btn-ghost" data-addtpl="4">+ На 4 ос.</button>
                 <button type="button" class="btn btn-ghost" data-addtpl="5">+ На 4–5 ос.</button>
@@ -367,16 +439,18 @@
                 <button type="button" class="btn btn-ghost" data-addtpl="9">+ Банкет 8–10 ос.</button>
             </div>
 
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                <label style="font-size:12px; color:var(--muted); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
-                    <input type="checkbox" id="snapGridChk" checked> 🧲 Рівна сітка
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                <label style="font-size:12px; color:var(--ink); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                    <input type="checkbox" id="showHitboxesChk" checked> 📦 Показувати хітбокси
                 </label>
-                <button type="button" class="btn btn-ghost" id="dupTableBtn">⧉ Дублювати стіл</button>
-                <button type="button" class="btn btn-red" id="delTableBtn">🗑 Видалити вибраний</button>
+                <label style="font-size:12px; color:var(--ink); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                    <input type="checkbox" id="snapGridChk" checked> 🧲 Сітка 6px
+                </label>
+                <button type="button" class="btn btn-ghost" id="dupTableBtn">⧉ Дублювати</button>
+                <button type="button" class="btn btn-red" id="delTableBtn">🗑 Видалити</button>
             </div>
         </div>
 
-        <!-- Точне налаштування вибраного столу -->
         <div class="editor-panel" id="editorControls">
             <div class="ed-field">
                 <label>Назва столу</label>
@@ -439,7 +513,7 @@
 
         <div class="plan-wrap" id="edPlanWrap">
             <div class="zoom-holder" id="edZoomHolder" style="width:1120px; height:610px;">
-                <div class="cad-stage" id="editorStage">
+                <div class="cad-stage show-hitboxes" id="editorStage">
                     <svg class="cad-walls" viewBox="0 0 1120 610" fill="none">
                         <path d="M 24 598 L 12 598 L 12 12 L 1108 12 L 1108 598 L 480 598" stroke="#34343d" stroke-width="3"/>
                         <line x1="94" y1="598" x2="402" y2="598" stroke="#34343d" stroke-width="3"/>
@@ -452,6 +526,18 @@
                     <div class="z-kab-title">Кабінка</div>
                     <div class="z-door z-door-main">🚪<br>Вхід</div>
                     <div class="z-door z-door-terrace">🌿 Тераса</div>
+
+                    <!-- Хітбокси стін і дверей -->
+                    <div class="wall-hitboxes-layer" id="wallHitboxesLayer"></div>
+
+                    <!-- Індикатори переносу: звідки взято, лазерні лінії вирівнювання і зелений привид "Куди стане" -->
+                    <div class="drag-origin-ghost" id="dragOriginGhost"></div>
+                    <div class="align-guide-x" id="alignGuideX"></div>
+                    <div class="align-guide-y" id="alignGuideY"></div>
+                    <div class="drop-target-ghost" id="dropTargetGhost">
+                        <span class="drop-target-tag" id="dropTargetTag">📍 Стане сюди</span>
+                    </div>
+
                     <div id="editorTablesLayer"></div>
                 </div>
             </div>
@@ -586,6 +672,22 @@
         const STORAGE_KEY = "domino_erp_state_v5";
         const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("domino_erp_sync") : null;
 
+        // Фізичні хітбокси стін, бару, службового приміщення та дверних проходів
+        const WALL_OBSTACLES = [
+            { id: "w_bar", name: "Бар", x: 26, y: 24, w: 368, h: 68 },
+            { id: "w_bardiv", name: "Перегородка бару", x: 403, y: 12, w: 6, h: 96 },
+            { id: "w_staff", name: "Службове", x: 716, y: 24, w: 380, h: 176 },
+            { id: "w_kab1", name: "Стіна Кабінки", x: 711, y: 200, w: 6, h: 142 },
+            { id: "w_kab2", name: "Стіна Кабінки", x: 711, y: 448, w: 6, h: 138 },
+            { id: "w_kab3", name: "Стіна Кабінки (низ)", x: 711, y: 582, w: 381, h: 6 },
+            { id: "w_door1", name: "Прохід Вхід", x: 24, y: 504, w: 70, h: 94 },
+            { id: "w_door2", name: "Вихід на терасу", x: 402, y: 510, w: 78, h: 88 }
+        ];
+
+        const TABLE_GAP = 4; // Мінімальний зазор між хітбоксами двох столів (px)
+        const WALL_GAP = 2;  // Мінімальний зазор до стін і проходів (px)
+        const STAGE_MIN_X = 16, STAGE_MIN_Y = 16, STAGE_MAX_X = 1104, STAGE_MAX_Y = 594;
+
         const BASE_15_TABLES = [
             { id: "t1", num: "Стіл №1", zone: "Під баром", cap: "4 ос.", seatsCount: 4, orient: "vert", endPos: null, group: "bar", x: 54, y: 112, w: 120, h: 108, surfW: 52, surfH: 72, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
             { id: "t2", num: "Стіл №2", zone: "Під баром", cap: "4 ос.", seatsCount: 4, orient: "vert", endPos: null, group: "bar", x: 218, y: 112, w: 120, h: 108, surfW: 52, surfH: 72, status: "reserved", resTime: "19:00", resName: "Олександр", waiter: "", orderItems: [] },
@@ -653,13 +755,159 @@
         let posZoom = 1;
         let edZoom = 1;
 
+        // Відмальовуємо хітбокси стін один раз
+        (function initWallHitboxes() {
+            const layer = document.getElementById("wallHitboxesLayer");
+            layer.innerHTML = WALL_OBSTACLES.map((w) =>
+                `<div class="wall-hb" data-wid="${w.id}" style="left:${w.x}px;top:${w.y}px;width:${w.w}px;height:${w.h}px;"></div>`
+            ).join("");
+        })();
+
+        document.getElementById("showHitboxesChk").addEventListener("change", (e) => {
+            document.getElementById("editorStage").classList.toggle("show-hitboxes", e.target.checked);
+        });
+
+        /* === СИСТЕМА ХІТБОКСІВ ТА РОЗУМНОГО КОВЗАННЯ БЕЗ ПЕРЕТИНІВ === */
+        function rectsOverlap(ax, ay, aw, ah, bx, by, bw, bh, gap) {
+            return ax < bx + bw + gap && ax + aw + gap > bx && ay < by + bh + gap && ay + ah + gap > by;
+        }
+
+        function clampToStage(x, y, w, h) {
+            return {
+                x: Math.max(STAGE_MIN_X, Math.min(STAGE_MAX_X - w, x)),
+                y: Math.max(STAGE_MIN_Y, Math.min(STAGE_MAX_Y - h, y))
+            };
+        }
+
+        function getCollisions(x, y, w, h, ignoreId) {
+            const hits = [];
+            if (x < STAGE_MIN_X || y < STAGE_MIN_Y || x + w > STAGE_MAX_X || y + h > STAGE_MAX_Y) {
+                hits.push({ type: "bounds", id: "bounds" });
+            }
+            for (const obs of WALL_OBSTACLES) {
+                if (rectsOverlap(x, y, w, h, obs.x, obs.y, obs.w, obs.h, WALL_GAP)) {
+                    hits.push({ type: "wall", id: obs.id, box: obs, gap: WALL_GAP });
+                }
+            }
+            for (const other of (state.tables || [])) {
+                if (other.id === ignoreId) continue;
+                if (rectsOverlap(x, y, w, h, other.x, other.y, other.w, other.h, TABLE_GAP)) {
+                    hits.push({ type: "table", id: other.id, box: other, gap: TABLE_GAP });
+                }
+            }
+            return hits;
+        }
+
+        // Знаходить точну позицію посадки з ковзанням уздовж хітбоксів сусідніх столів і стін
+        function solveValidDropPosition(wantX, wantY, w, h, ignoreId, prevValidX, prevValidY) {
+            const c = clampToStage(wantX, wantY, w, h);
+            const directHits = getCollisions(c.x, c.y, w, h, ignoreId);
+            if (directHits.length === 0) {
+                return { x: c.x, y: c.y, blocked: false, hits: [] };
+            }
+
+            const candidates = [
+                { x: c.x, y: prevValidY },
+                { x: prevValidX, y: c.y }
+            ];
+
+            directHits.forEach((hObj) => {
+                if (!hObj.box) return;
+                const b = hObj.box, g = hObj.gap;
+                candidates.push(
+                    { x: b.x - g - w, y: c.y },
+                    { x: b.x + b.w + g, y: c.y },
+                    { x: c.x, y: b.y - g - h },
+                    { x: c.x, y: b.y + b.h + g },
+                    { x: b.x - g - w, y: prevValidY },
+                    { x: b.x + b.w + g, y: prevValidY },
+                    { x: prevValidX, y: b.y - g - h },
+                    { x: prevValidX, y: b.y + b.h + g }
+                );
+            });
+
+            let best = null;
+            let bestDist = Infinity;
+            for (const cand of candidates) {
+                const cl = clampToStage(Math.round(cand.x), Math.round(cand.y), w, h);
+                if (getCollisions(cl.x, cl.y, w, h, ignoreId).length === 0) {
+                    const dist = Math.hypot(cl.x - c.x, cl.y - c.y);
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        best = cl;
+                    }
+                }
+            }
+
+            if (best) {
+                return { x: best.x, y: best.y, blocked: true, hits: directHits };
+            }
+            return { x: prevValidX, y: prevValidY, blocked: true, hits: directHits };
+        }
+
+        // Пошук найближчого вільного місця без перетину хітбоксів при створенні / дублюванні столу
+        function findNearestFreeSpot(prefX, prefY, w, h, ignoreId) {
+            const start = clampToStage(Math.round(prefX), Math.round(prefY), w, h);
+            if (getCollisions(start.x, start.y, w, h, ignoreId).length === 0) return start;
+
+            for (let radius = 14; radius <= 900; radius += 14) {
+                for (let dx = -radius; dx <= radius; dx += 14) {
+                    for (const dy of [-radius, radius]) {
+                        const p = clampToStage(start.x + dx, start.y + dy, w, h);
+                        if (getCollisions(p.x, p.y, w, h, ignoreId).length === 0) return p;
+                    }
+                }
+                for (let dy = -radius + 14; dy <= radius - 14; dy += 14) {
+                    for (const dx of [-radius, radius]) {
+                        const p = clampToStage(start.x + dx, start.y + dy, w, h);
+                        if (getCollisions(p.x, p.y, w, h, ignoreId).length === 0) return p;
+                    }
+                }
+            }
+            return null;
+        }
+
+        function highlightConflicts(hits) {
+            const tableIds = new Set(hits.filter((h) => h.type === "table").map((h) => h.id));
+            const wallIds = new Set(hits.filter((h) => h.type === "wall").map((h) => h.id));
+
+            document.querySelectorAll("#editorTablesLayer .cad-table").forEach((el) => {
+                el.classList.toggle("hb-conflict", tableIds.has(el.dataset.tid));
+            });
+            document.querySelectorAll("#wallHitboxesLayer .wall-hb").forEach((el) => {
+                el.classList.toggle("hb-hit", wallIds.has(el.dataset.wid));
+            });
+        }
+
+        function updateAlignmentGuides(x, y, w, h, ignoreId) {
+            const gx = document.getElementById("alignGuideX");
+            const gy = document.getElementById("alignGuideY");
+            let matchY = null, matchX = null;
+            const cx = x + w / 2, cy = y + h / 2;
+
+            for (const other of (state.tables || [])) {
+                if (other.id === ignoreId) continue;
+                const ocx = other.x + other.w / 2, ocy = other.y + other.h / 2;
+                if (Math.abs(other.y - y) <= 2) matchY = y;
+                else if (Math.abs(ocy - cy) <= 2) matchY = cy;
+                if (Math.abs(other.x - x) <= 2) matchX = x;
+                else if (Math.abs(ocx - cx) <= 2) matchX = cx;
+            }
+
+            if (matchY !== null) { gx.style.display = "block"; gx.style.top = Math.round(matchY) + "px"; }
+            else gx.style.display = "none";
+
+            if (matchX !== null) { gy.style.display = "block"; gy.style.left = Math.round(matchX) + "px"; }
+            else gy.style.display = "none";
+        }
+
+        /* === СИНХРОНІЗАЦІЯ З СЕРВЕРОМ === */
         function broadcastLocal(st) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
             if (bc) bc.postMessage(st);
         }
 
         async function loadServerState() {
-            // Не перезаписувати карту, поки Адмін або Власник редагує розстановку столів!
             if (activePaneId === "paneEditor" || isDraggingOrEditing) return;
 
             let localSt = null;
@@ -687,7 +935,7 @@
         }
         loadServerState();
         setInterval(loadServerState, 6000);
-        if (bc) bc.onmessage = (e) => { if (e.data && !isDraggingOrEditing) { state = e.data; renderAll(); } };
+        if (bc) bc.onmessage = (e) => { if (e.data && !isDraggingOrEditing && activePaneId !== "paneEditor") { state = e.data; renderAll(); } };
 
         /* АВТОРИЗАЦІЯ */
         function renderQuickRoles() {
@@ -735,7 +983,7 @@
         document.querySelectorAll("#navTabs .n-tab").forEach((t) => t.addEventListener("click", () => switchPane(t.dataset.pane)));
         document.getElementById("jumpToEditorBtn").addEventListener("click", () => switchPane("paneEditor"));
 
-        /* МАСШТАБ ЗАЛУ КАСИ ТА РЕДАКТОРА */
+        /* МАСШТАБ ЗАЛУ ТА РЕДАКТОРА */
         function setPosZoom(z) {
             posZoom = Math.min(1.35, Math.max(0.32, Number(z.toFixed(2))));
             document.getElementById("posStage").style.transform = `scale(${posZoom})`;
@@ -954,7 +1202,7 @@
         document.getElementById("setFreeBtn").addEventListener("click", () => changeStatus("free"));
 
         /* =========================================================================
-           КОНСТРУКТОР СТОЛІВ (ДОДАВАННЯ, ВИДАЛЕННЯ, РОЗСТАНОВКА, ЗМІНА РОЗМІРІВ)
+           КОНСТРУКТОР СТОЛІВ (60 FPS DRAG & DROP + ХІТБОКСИ + ПРЕВ'Ю КУДИ СУНЕТЬСЯ)
            ========================================================================= */
         async function persistLayoutNow() {
             const badge = document.getElementById("saveStatusBadge");
@@ -968,10 +1216,7 @@
                     body: JSON.stringify({ action: "save_layout", tables: state.tables })
                 });
                 const d = await r.json();
-                if (d && d.ok && d.state) {
-                    state = d.state;
-                    broadcastLocal(state);
-                }
+                if (d && d.ok && d.state) { state = d.state; broadcastLocal(state); }
                 badge.textContent = "✅ Збережено на сайті гостей!";
             } catch (_) {
                 badge.textContent = "✅ Збережено локально";
@@ -1009,10 +1254,7 @@
         }
 
         function deleteTableById(id) {
-            if ((state.tables || []).length <= 1) {
-                alert("У залі має залишатися хоча б 1 стіл!");
-                return;
-            }
+            if ((state.tables || []).length <= 1) return alert("У залі має залишатися хоча б 1 стіл!");
             const idx = state.tables.findIndex((x) => x.id === id);
             if (idx === -1) return;
             lastDeletedTable = state.tables[idx];
@@ -1026,6 +1268,8 @@
 
         document.getElementById("undoDeleteBtn").addEventListener("click", () => {
             if (!lastDeletedTable) return;
+            const freePos = findNearestFreeSpot(lastDeletedTable.x, lastDeletedTable.y, lastDeletedTable.w, lastDeletedTable.h, lastDeletedTable.id);
+            if (freePos) { lastDeletedTable.x = freePos.x; lastDeletedTable.y = freePos.y; }
             state.tables.push(lastDeletedTable);
             editSelectedId = lastDeletedTable.id;
             lastDeletedTable = null;
@@ -1040,104 +1284,201 @@
             layer.innerHTML = "";
             document.getElementById("edTotalCount").textContent = (state.tables || []).length;
 
+            const originGhost = document.getElementById("dragOriginGhost");
+            const dropGhost = document.getElementById("dropTargetGhost");
+            const dropTag = document.getElementById("dropTargetTag");
+
             (state.tables || []).forEach((t) => {
                 const isSel = t.id === editSelectedId;
                 const div = document.createElement("div");
+                div.dataset.tid = t.id;
                 div.className = `cad-table draggable-tbl st-${t.status || "free"} ${isSel ? "edit-sel" : ""}`;
-                div.style.left = t.x + "px"; div.style.top = t.y + "px";
-                div.style.width = t.w + "px"; div.style.height = t.h + "px";
+                div.style.left = t.x + "px";
+                div.style.top = t.y + "px";
+                div.style.width = t.w + "px";
+                div.style.height = t.h + "px";
                 div.innerHTML = drawTableInner(t) + (isSel
                     ? `<button type="button" class="tbl-quick-del" title="Видалити цей стіл">✕</button>
                        <div class="tbl-resize-grip" title="Потягніть щоб змінити розмір">↘</div>`
                     : "");
 
-                // Кнопка миттєвого видалення ✕ прямо на столі
+                // Видалення ✕
                 const delBtn = div.querySelector(".tbl-quick-del");
                 if (delBtn) {
                     delBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
-                    delBtn.addEventListener("click", (e) => {
-                        e.stopPropagation();
-                        deleteTableById(t.id);
-                    });
+                    delBtn.addEventListener("click", (e) => { e.stopPropagation(); deleteTableById(t.id); });
                 }
 
-                // Кутик розтягування розміру столу ↘
+                // Плавна зміна розміру ↘ з перевіркою хітбоксів
                 const grip = div.querySelector(".tbl-resize-grip");
                 if (grip) {
                     grip.addEventListener("pointerdown", (e) => {
                         e.stopPropagation();
                         e.preventDefault();
+                        grip.setPointerCapture(e.pointerId);
                         isDraggingOrEditing = true;
+
                         const startX = e.clientX, startY = e.clientY;
                         const startVisW = t.orient === "horiz" ? (t.surfH || 72) : (t.surfW || 52);
                         const startVisH = t.orient === "horiz" ? (t.surfW || 52) : (t.surfH || 72);
 
+                        dropGhost.style.display = "block";
+                        dropGhost.style.left = t.x + "px";
+                        dropGhost.style.top = t.y + "px";
+                        dropGhost.style.width = t.w + "px";
+                        dropGhost.style.height = t.h + "px";
+
                         function onResizeMove(ev) {
                             const nw = Math.max(36, Math.min(165, Math.round(startVisW + (ev.clientX - startX) / edZoom)));
                             const nh = Math.max(40, Math.min(190, Math.round(startVisH + (ev.clientY - startY) / edZoom)));
-                            if (t.orient === "horiz") { t.surfH = nw; t.surfW = nh; }
-                            else { t.surfW = nw; t.surfH = nh; }
-                            t.w = nw + 46;
-                            t.h = nh + 44;
-                            syncEditorFields();
-                            renderEditor();
+                            const candW = nw + 46, candH = nh + 44;
+
+                            const hits = getCollisions(t.x, t.y, candW, candH, t.id);
+                            highlightConflicts(hits);
+
+                            if (hits.length === 0) {
+                                if (t.orient === "horiz") { t.surfH = nw; t.surfW = nh; }
+                                else { t.surfW = nw; t.surfH = nh; }
+                                t.w = candW; t.h = candH;
+                                div.style.width = t.w + "px";
+                                div.style.height = t.h + "px";
+                                const surf = div.querySelector(".top-surf");
+                                if (surf) { surf.style.width = nw + "px"; surf.style.height = nh + "px"; }
+                                dropGhost.style.width = t.w + "px";
+                                dropGhost.style.height = t.h + "px";
+                                dropTag.textContent = `📐 ${nw}×${nh} px`;
+                                syncEditorFields();
+                            } else {
+                                dropTag.textContent = `⛔ Хітбокс поруч!`;
+                            }
                         }
-                        function onResizeUp() {
-                            window.removeEventListener("pointermove", onResizeMove);
-                            window.removeEventListener("pointerup", onResizeUp);
+
+                        function onResizeEnd() {
+                            grip.removeEventListener("pointermove", onResizeMove);
+                            grip.removeEventListener("pointerup", onResizeEnd);
+                            grip.removeEventListener("pointercancel", onResizeEnd);
+                            dropGhost.style.display = "none";
+                            highlightConflicts([]);
                             isDraggingOrEditing = false;
+                            renderEditor();
                             persistLayoutNow();
                         }
-                        window.addEventListener("pointermove", onResizeMove);
-                        window.addEventListener("pointerup", onResizeUp);
+
+                        grip.addEventListener("pointermove", onResizeMove);
+                        grip.addEventListener("pointerup", onResizeEnd);
+                        grip.addEventListener("pointercancel", onResizeEnd);
                     });
                 }
 
-                // Перетягування (розстановка) столу по залу
+                // ПЛАВНИЙ ПЕРЕНОС СТОЛУ (60 FPS, БЕЗ ПЕРЕМІГОВУВАННЯ DOM, З ХІТБОКСАМИ І ПРЕВ'Ю КУДИ СУНЕТЬСЯ)
                 div.addEventListener("pointerdown", (e) => {
+                    if (e.button && e.button !== 0) return;
                     e.preventDefault();
-                    isDraggingOrEditing = true;
-                    const wasSelected = editSelectedId === t.id;
-                    editSelectedId = t.id;
-                    syncEditorFields();
-                    if (!wasSelected) renderEditor();
 
-                    const startX = e.clientX, startY = e.clientY, origX = t.x, origY = t.y;
+                    // Якщо клікнули на інший стіл — виділяємо його візуально без зриву захвату
+                    if (editSelectedId !== t.id) {
+                        editSelectedId = t.id;
+                        document.querySelectorAll("#editorTablesLayer .cad-table").forEach((el) => {
+                            el.classList.toggle("edit-sel", el.dataset.tid === t.id);
+                        });
+                        syncEditorFields();
+                    }
+
+                    div.setPointerCapture(e.pointerId);
+                    isDraggingOrEditing = true;
+
+                    const startClientX = e.clientX;
+                    const startClientY = e.clientY;
+                    const origX = t.x;
+                    const origY = t.y;
+                    let validX = origX;
+                    let validY = origY;
                     let moved = false;
                     const snap = document.getElementById("snapGridChk").checked;
 
-                    function onMove(ev) {
-                        const dx = (ev.clientX - startX) / edZoom;
-                        const dy = (ev.clientY - startY) / edZoom;
+                    // Показуємо старе місце і зелений привид посадки "Куди сунеться"
+                    originGhost.style.left = origX + "px";
+                    originGhost.style.top = origY + "px";
+                    originGhost.style.width = t.w + "px";
+                    originGhost.style.height = t.h + "px";
+                    originGhost.style.display = "block";
+
+                    dropGhost.style.left = validX + "px";
+                    dropGhost.style.top = validY + "px";
+                    dropGhost.style.width = t.w + "px";
+                    dropGhost.style.height = t.h + "px";
+                    dropGhost.style.display = "block";
+                    dropTag.textContent = `📍 Стане сюди (${validX}, ${validY})`;
+
+                    div.classList.add("is-dragging");
+
+                    function onPointerMove(ev) {
+                        const dx = (ev.clientX - startClientX) / edZoom;
+                        const dy = (ev.clientY - startClientY) / edZoom;
                         if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
-                        let nx = origX + dx;
-                        let ny = origY + dy;
+
+                        let rawX = origX + dx;
+                        let rawY = origY + dy;
                         if (snap) {
-                            nx = Math.round(nx / 6) * 6;
-                            ny = Math.round(ny / 6) * 6;
+                            rawX = Math.round(rawX / 6) * 6;
+                            rawY = Math.round(rawY / 6) * 6;
                         } else {
-                            nx = Math.round(nx);
-                            ny = Math.round(ny);
+                            rawX = Math.round(rawX);
+                            rawY = Math.round(rawY);
                         }
-                        t.x = Math.max(14, Math.min(1106 - t.w, nx));
-                        t.y = Math.max(14, Math.min(596 - t.h, ny));
-                        renderEditor();
+
+                        const clampedCursor = clampToStage(rawX, rawY, t.w, t.h);
+
+                        // Обчислюємо точне місце посадки без перетину хітбоксів
+                        const solved = solveValidDropPosition(clampedCursor.x, clampedCursor.y, t.w, t.h, t.id, validX, validY);
+                        validX = solved.x;
+                        validY = solved.y;
+
+                        // Стіл під курсором плавно слідує за рукою, а зелений контур показує фінальну точку посадки
+                        div.style.left = (solved.blocked ? clampedCursor.x : validX) + "px";
+                        div.style.top = (solved.blocked ? clampedCursor.y : validY) + "px";
+                        div.classList.toggle("drag-blocked", solved.blocked);
+
+                        dropGhost.style.left = validX + "px";
+                        dropGhost.style.top = validY + "px";
+                        dropTag.textContent = solved.blocked
+                            ? `⛔ Зайнято • Стане поруч (${validX}, ${validY})`
+                            : `📍 Стане сюди (${validX}, ${validY})`;
+
+                        highlightConflicts(solved.hits);
+                        updateAlignmentGuides(validX, validY, t.w, t.h, t.id);
                     }
-                    function onUp() {
-                        window.removeEventListener("pointermove", onMove);
-                        window.removeEventListener("pointerup", onUp);
+
+                    function onPointerEnd() {
+                        div.removeEventListener("pointermove", onPointerMove);
+                        div.removeEventListener("pointerup", onPointerEnd);
+                        div.removeEventListener("pointercancel", onPointerEnd);
+
+                        div.classList.remove("is-dragging", "drag-blocked");
+                        originGhost.style.display = "none";
+                        dropGhost.style.display = "none";
+                        document.getElementById("alignGuideX").style.display = "none";
+                        document.getElementById("alignGuideY").style.display = "none";
+                        highlightConflicts([]);
+
+                        t.x = validX;
+                        t.y = validY;
                         isDraggingOrEditing = false;
+
+                        renderEditor();
                         if (moved) persistLayoutNow();
                     }
-                    window.addEventListener("pointermove", onMove);
-                    window.addEventListener("pointerup", onUp);
+
+                    div.addEventListener("pointermove", onPointerMove);
+                    div.addEventListener("pointerup", onPointerEnd);
+                    div.addEventListener("pointercancel", onPointerEnd);
                 });
 
                 layer.appendChild(div);
             });
         }
 
-        // Шаблони швидкого додавання нових столів
+        // Шаблони додавання нових столів (автоматично шукають вільний хітбокс!)
         const ADD_PRESETS = {
             "2": { seatsCount: 2, cap: "2 ос.", surfW: 44, surfH: 50, endPos: null },
             "4": { seatsCount: 4, cap: "4 ос.", surfW: 52, surfH: 72, endPos: null },
@@ -1149,8 +1490,11 @@
         document.querySelectorAll("[data-addtpl]").forEach((btn) => {
             btn.addEventListener("click", () => {
                 const p = ADD_PRESETS[btn.dataset.addtpl] || ADD_PRESETS["4"];
+                const w = p.surfW + 46, h = p.surfH + 44;
+                const spot = findNearestFreeSpot(190, 246, w, h, null);
+                if (!spot) return alert("У залі не залишилось вільного місця для столу такого розміру!");
+
                 const nextNum = (state.tables || []).length + 1;
-                const offset = (nextNum % 5) * 26;
                 const newTbl = {
                     id: "t" + Date.now(),
                     num: `Стіл №${nextNum}`,
@@ -1162,10 +1506,9 @@
                     endPos: p.endPos,
                     surfW: p.surfW,
                     surfH: p.surfH,
-                    w: p.surfW + 46,
-                    h: p.surfH + 44,
-                    x: 200 + offset,
-                    y: 235 + offset,
+                    w, h,
+                    x: spot.x,
+                    y: spot.y,
                     status: "free",
                     resTime: "",
                     resName: "",
@@ -1180,16 +1523,18 @@
             });
         });
 
-        // Дублювання вибраного столу поруч
+        // Дублювання вибраного столу у найближчий вільний хітбокс поруч
         document.getElementById("dupTableBtn").addEventListener("click", () => {
             const src = (state.tables || []).find((x) => x.id === editSelectedId);
             if (!src) return;
-            const nextNum = state.tables.length + 1;
+            const spot = findNearestFreeSpot(src.x + src.w + 10, src.y, src.w, src.h, null);
+            if (!spot) return alert("Поруч немає вільного місця без перетину хітбоксів!");
+
             const copy = JSON.parse(JSON.stringify(src));
             copy.id = "t" + Date.now();
-            copy.num = `Стіл №${nextNum}`;
-            copy.x = Math.min(1100 - copy.w, src.x + 36);
-            copy.y = Math.min(590 - copy.h, src.y + 24);
+            copy.num = `Стіл №${state.tables.length + 1}`;
+            copy.x = spot.x;
+            copy.y = spot.y;
             copy.status = "free";
             copy.orderItems = [];
             copy.waiter = "";
@@ -1200,10 +1545,8 @@
             persistLayoutNow();
         });
 
-        // Видалення вибраного столу кнопкою на панелі
         document.getElementById("delTableBtn").addEventListener("click", () => deleteTableById(editSelectedId));
 
-        // Скидання до базової схеми 15 столів Доміно
         document.getElementById("resetDefaultBtn").addEventListener("click", () => {
             if (!confirm("Повернути стандартну схему Кафе «Доміно» на 15 столів?")) return;
             state.tables = JSON.parse(JSON.stringify(BASE_15_TABLES));
@@ -1216,15 +1559,29 @@
         function updateSelectedTableFromInputs() {
             const t = (state.tables || []).find((x) => x.id === editSelectedId);
             if (!t) return;
+            const nextSurfW = Number(document.getElementById("edSurfW").value);
+            const nextSurfH = Number(document.getElementById("edSurfH").value);
+            const nextOrient = document.getElementById("edOrient").value;
+            const nextW = (nextOrient === "horiz" ? nextSurfH : nextSurfW) + 46;
+            const nextH = (nextOrient === "horiz" ? nextSurfW : nextSurfH) + 44;
+
+            // Перевіряємо хітбокс при зміні розміру чи повороті
+            const spot = findNearestFreeSpot(t.x, t.y, nextW, nextH, t.id);
+            if (!spot) {
+                syncEditorFields();
+                return;
+            }
             t.num = document.getElementById("edNum").value || t.num;
-            t.surfW = Number(document.getElementById("edSurfW").value);
-            t.surfH = Number(document.getElementById("edSurfH").value);
+            t.surfW = nextSurfW;
+            t.surfH = nextSurfH;
+            t.orient = nextOrient;
+            t.endPos = document.getElementById("edEndPos").value || null;
+            t.w = nextW;
+            t.h = nextH;
+            t.x = spot.x;
+            t.y = spot.y;
             document.getElementById("edWVal").textContent = t.surfW;
             document.getElementById("edHVal").textContent = t.surfH;
-            t.orient = document.getElementById("edOrient").value;
-            t.endPos = document.getElementById("edEndPos").value || null;
-            t.w = (t.orient === "horiz" ? t.surfH : t.surfW) + 46;
-            t.h = (t.orient === "horiz" ? t.surfW : t.surfH) + 44;
             renderEditor();
             scheduleAutoSave();
         }
@@ -1250,7 +1607,7 @@
 
         document.getElementById("saveLayoutBtn").addEventListener("click", persistLayoutNow);
 
-        /* БІГУНКИ, ОНЛАЙН-БРОНІ ТА КАБІНЕТ ВЛАСНИКА */
+        /* БІГУНКИ, БРОНІ ТА КАБІНЕТ ВЛАСНИКА */
         function renderRunnersAndBookings() {
             document.getElementById("runnersCount").textContent = (state.runners || []).length;
             document.getElementById("runnersGrid").innerHTML = (state.runners || []).length === 0
