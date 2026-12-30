@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOMINO Gastro & Lounge — Меню та Інтерактивна карта посадок (м. Кодима)</title>
+    <meta name="description" content="Кафе Доміно (м. Кодима, вул. Юзефа Любомирського, 74). Оберіть свій столик на візуальній схемі залу, замовте страви до приходу гостей або доставку додому.">
+    <meta property="og:title" content="DOMINO — Ресторанне меню та Візуальне бронювання столиків">
+    <meta property="og:description" content="Жива карта залу з вибором місця посадки, авторські суші, мангал, стейки та піца.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080706;
+            --surface: #110f0d;
+            --surface-2: #181512;
+            --border: #2a241e;
+            --gold: #d4af37;
+            --gold-bright: #f0cc5b;
+            --gold-soft: rgba(212, 175, 55, 0.14);
+            --text: #f7f4ef;
+            --muted: #a39b8f;
+            --free: #34d399;
+            --busy: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        /* Преміум Шапка */
+        .header {
+            background: rgba(8, 7, 6, 0.88);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(16px);
+        }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; height: 74px; gap: 14px; }
+        .logo { text-decoration: none; color: var(--text); display: flex; flex-direction: column; line-height: 1; }
+        .logo-main { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 700; letter-spacing: 3px; }
+        .logo-main span { color: var(--gold); }
+        .logo-sub { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+        .nav { display: flex; gap: 30px; }
+        .nav a { color: #d6d0c6; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.4px; transition: color 0.2s; }
+        .nav a:hover { color: var(--gold); }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .header-cta {
+            background: linear-gradient(135deg, var(--gold), #b89020);
+            color: #090806; padding: 9px 18px; border-radius: 999px;
+            font-weight: 800; font-size: 13px; text-decoration: none; white-space: nowrap;
+        }
+        .burger { display: none; background: var(--surface-2); color: #fff; border: 1px solid var(--border); border-radius: 8px; width: 40px; height: 40px; font-size: 19px; cursor: pointer; align-items: center; justify-content: center; }
+
+        /* Hero */
+        .hero {
+            padding: 86px 0 74px;
+            background:
+                radial-gradient(circle at 80% 15%, rgba(212, 175, 55, 0.16), transparent 48%),
+                radial-gradient(circle at 15% 85%, rgba(180, 83, 9, 0.1), transparent 45%);
+            border-bottom: 1px solid var(--border);
+        }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--gold-soft); color: var(--gold-bright);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            padding: 6px 16px; border-radius: 999px;
+            font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+        .hero h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 58px; line-height: 1.06; font-weight: 700;
+            max-width: 820px; margin-bottom: 20px;
+        }
+        .hero h1 em { color: var(--gold); font-style: italic; }
+        .hero-sub { color: var(--muted); font-size: 17px; max-width: 620px; margin-bottom: 34px; }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn {
+            display: inline-block; padding: 15px 28px; border-radius: 999px;
+            font-size: 15px; font-weight: 700; text-decoration: none;
+            cursor: pointer; font-family: inherit; border: none; text-align: center;
+            transition: all 0.2s;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-bright), #b88f1e);
+            color: #090806;
+            box-shadow: 0 8px 26px rgba(212, 175, 55, 0.22);
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(212, 175, 55, 0.34); }
+        .btn-outline { background: rgba(255,255,255,0.03); color: var(--text); border: 1px solid #3a3229; }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+        .section { padding: 78px 0; }
+        .section-alt { background: #0c0a08; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .sec-kicker { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 6px; }
+        .sec-title { font-family: "Cormorant Garamond", serif; font-size: 44px; line-height: 1.12; margin-bottom: 10px; }
+        .sec-sub { color: var(--muted); margin-bottom: 32px; max-width: 660px; }
+
+        /* =====================================================
+           АРХІТЕКТУРНА КАРТА ПОСАДОК ІЗ РЕАЛЬНИМИ КРІСЛАМИ/ДИВАНАМИ
+           ===================================================== */
+        .seating-wrap { display: grid; grid-template-columns: 1.48fr 1fr; gap: 26px; align-items: start; }
+        .blueprint-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px; padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+        .hall-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .hall-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .hall-tab {
+            padding: 9px 16px; border-radius: 999px;
+            border: 1px solid var(--border); background: var(--bg);
+            color: var(--muted); font-weight: 700; font-size: 13px;
+            cursor: pointer; font-family: inherit; transition: all 0.2s;
+        }
+        .hall-tab.active {
+            background: var(--gold-soft); color: var(--gold-bright);
+            border-color: var(--gold);
+        }
+
+        .guest-filter { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+        .gf-label { font-size: 12px; color: var(--muted); margin-right: 4px; }
+        .gf-btn {
+            padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+            background: transparent; color: #d6d0c6; font-size: 12px; font-weight: 600;
+            cursor: pointer; font-family: inherit;
+        }
+        .gf-btn.active { background: var(--gold); color: #090806; border-color: var(--gold); font-weight: 800; }
+
+        .legend-bar { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+        .leg { display: inline-flex; align-items: center; gap: 7px; }
+        .leg-swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+        .sw-free { background: #1a241e; border: 1.5px solid var(--free); }
+        .sw-sel { background: linear-gradient(135deg, var(--gold-bright), #a87f14); box-shadow: 0 0 10px rgba(212,175,55,0.5); }
+        .sw-busy { background: #221414; border: 1.5px solid #7f1d1d; }
+
+        /* Сама кімната-креслення залу */
+        .room-blueprint {
+            background:
+                radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.04), transparent 70%),
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+                #0a0907;
+            background-size: 100% 100%, 26px 26px, 26px 26px, 100% 100%;
+            border: 2px solid #332b22;
+            border-radius: 18px;
+            padding: 18px;
+            position: relative;
+        }
+
+        /* Архітектурні орієнтири залу */
+        .wall-top {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            margin-bottom: 22px; flex-wrap: wrap;
+        }
+        .window-strip {
+            flex: 1; min-width: 180px;
+            background: linear-gradient(90deg, rgba(56,189,248,0.08), rgba(212,175,55,0.08), rgba(56,189,248,0.08));
+            border: 1px solid #383028; border-top: 3px solid #7dd3fc;
+            border-radius: 8px; padding: 7px 12px;
+            font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+            color: #cbd5e1; text-align: center;
+        }
+        .bar-zone {
+            background: #17130f; border: 1px solid #3d3226; border-radius: 10px;
+            padding: 7px 14px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+        }
+        .bar-title { font-size: 10px; font-weight: 800; letter-spacing: 1.4px; color: var(--gold); text-transform: uppercase; }
+        .bar-stools { display: flex; gap: 7px; }
+        .bar-stool { width: 11px; height: 11px; border-radius: 50%; background: #2c241b; border: 1.5px solid #6b5840; }
+
+        .wall-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 20px; padding-top: 12px; border-top: 1px dashed #2d261f;
+            font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase;
+        }
+        .door-badge { background: #17130f; border: 1px solid #382f25; padding: 5px 12px; border-radius: 6px; color: #d6d0c6; font-weight: 700; }
+
+        /* Сітка розташування столів у залі */
+        .floor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px 16px;
+            align-items: center;
+        }
+
+        /* Картка одного столу зі стільцями/диванами */
+        .seat-spot {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid #241f1a;
+            border-radius: 16px;
+            padding: 14px 8px 10px;
+            cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: all 0.22s ease;
+            position: relative;
+            font-family: inherit; color: var(--text);
+            min-height: 148px;
+        }
+        .seat-spot.span-2 { grid-column: span 2; }
+        .seat-spot.span-3 { grid-column: span 3; }
+
+        .seat-spot:hover:not(.is-busy) {
+            border-color: rgba(212, 175, 55, 0.6);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-2px);
+        }
+        .seat-spot.dimmed { opacity: 0.28; }
+
+        /* Меблі: Стільниця + Крісла + Дивани */
+        .furniture { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-bottom: 8px; }
+        .furniture-row { display: flex; align-items: center; gap: 5px; }
+
+        /* Крісло (де реально сидить 1 людина) */
+        .chair {
+            width: 18px; height: 11px;
+            background: #222c26; border: 1.5px solid #34d399;
+            border-radius: 5px 5px 2px 2px;
+            transition: all 0.2s;
+        }
+        .chair.bottom { border-radius: 2px 2px 5px 5px; }
+        .chair.side { width: 11px; height: 18px; border-radius: 5px 2px 2px 5px; }
+        .chair.side-r { width: 11px; height: 18px; border-radius: 2px 5px 5px 2px; }
+        .chairs-line { display: flex; gap: 8px; justify-content: center; }
+
+        /* М'який диван на 2–3 людини зі спинкою */
+        .sofa {
+            width: 78px; height: 15px;
+            background: #1d2922; border: 1.5px solid #34d399;
+            border-radius: 7px 7px 3px 3px;
+            position: relative; transition: all 0.2s;
+        }
+        .sofa::after {
+            content: ""; position: absolute; top: 2px; left: 5px; right: 5px; height: 3px;
+            background: rgba(255,255,255,0.18); border-radius: 2px;
+        }
+        .sofa.bottom { border-radius: 3px 3px 7px 7px; }
+        .sofa.bottom::after { top: auto; bottom: 2px; }
+        .sofa.long { width: 116px; }
+
+        /* Стільниця */
+        .tabletop {
+            background: linear-gradient(145deg, #252019, #181410);
+            border: 2px solid #34d399;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; transition: all 0.22s;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+        }
+        .tabletop.round { width: 52px; height: 52px; border-radius: 50%; }
+        .tabletop.rect { width: 78px; height: 46px; border-radius: 10px; }
+        .tabletop.lounge { width: 114px; height: 48px; border-radius: 12px; }
+        .tabletop.banquet { width: 186px; height: 54px; border-radius: 26px; }
+
+        /* Світильник / свічка по центру столу */
+        .lamp {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: rgba(52, 211, 153, 0.45);
+            box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+            transition: all 0.22s;
+        }
+
+        .spot-title { font-size: 13px; font-weight: 800; letter-spacing: 0.2px; }
+        .spot-meta { font-size: 11px; color: var(--muted); }
+
+        /* СТАН: ОБРАНИЙ СТОЛИК */
+        .seat-spot.is-selected {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: var(--gold);
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.18);
+        }
+        .seat-spot.is-selected .tabletop {
+            background: linear-gradient(145deg, #3b2f13, #241c0b);
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .seat-spot.is-selected .chair,
+        .seat-spot.is-selected .sofa {
+            background: var(--gold);
+            border-color: var(--gold-bright);
+        }
+        .seat-spot.is-selected .lamp {
+            background: #fffbeb;
+            box-shadow: 0 0 14px 4px rgba(240, 204, 91, 0.9);
+        }
+        .seat-spot.is-selected .spot-title { color: var(--gold-bright); }
+
+        /* СТАН: ЗАЙНЯТИЙ СТОЛИК */
+        .seat-spot.is-busy { cursor: not-allowed; opacity: 0.65; }
+        .seat-spot.is-busy .tabletop,
+        .seat-spot.is-busy .chair,
+        .seat-spot.is-busy .sofa {
+            background: #231414; border-color: #7f1d1d;
+        }
+        .seat-spot.is-busy .lamp { background: #ef4444; box-shadow: none; }
+        .seat-spot.is-busy .spot-meta { color: #f87171; }
+
+        /* Права картка бронювання */
+        .concierge-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px; padding: 26px;
+            position: sticky; top: 92px;
+        }
+        .sel-summary {
+            background: var(--gold-soft);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            border-radius: 14px; padding: 14px 16px; margin: 14px 0 18px;
+        }
+        .sel-name { font-weight: 800; color: var(--gold-bright); font-size: 16px; display: block; }
+        .sel-desc { font-size: 13px; color: #e7e0d3; margin-top: 2px; display: block; }
+
+        .time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 14px; }
+        .slot-btn {
+            padding: 8px 4px; border-radius: 8px; border: 1px solid var(--border);
+            background: var(--bg); color: #d6d0c6; font-size: 13px; font-weight: 700;
+            cursor: pointer; font-family: inherit;
+        }
+        .slot-btn.active { background: var(--gold); color: #090806; border-color: var(--gold); }
+
+        .concierge-card input, .concierge-card select {
+            width: 100%; padding: 12px 14px; margin-bottom: 11px;
+            border-radius: 10px; border: 1px solid var(--border);
+            background: var(--bg); color: var(--text); font-size: 14px; font-family: inherit;
+        }
+        .concierge-card input:focus, .concierge-card select:focus { outline: none; border-color: var(--gold); }
+
+        .preorder-pill {
+            display: none; background: #171410; border: 1px dashed #4a3d28;
+            border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; color: #e5dec9;
+        }
+        .preorder-pill button { background: none; border: none; color: #f87171; cursor: pointer; font-size: 12px; float: right; }
+
+        .ok-msg {
+            display: none; margin-top: 12px; padding: 12px; border-radius: 10px;
+            background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #6ee7b7; text-align: center; font-size: 13px; font-weight: 600;
+        }
+
+        /* === ПРЕМІУМ МЕНЮ З ПЕРЕДЗАМОВЛЕННЯМ ДО СТОЛУ === */
+        .menu-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+        .m-tab {
+            padding: 10px 20px; border-radius: 999px;
+            border: 1px solid var(--border); background: var(--surface);
+            color: #d6d0c6; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit;
+        }
+        .m-tab.active { background: var(--gold); color: #090806; border-color: var(--gold); }
+        .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .dish-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 18px; padding: 24px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+        .dish-card:hover { border-color: rgba(212, 175, 55, 0.5); }
+        .dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+        .dish-tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; }
+        .dish-weight { font-size: 12px; color: var(--muted); }
+        .dish-card h3 { font-family: "Cormorant Garamond", serif; font-size: 25px; margin-bottom: 8px; line-height: 1.2; }
+        .dish-card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+        .dish-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid #1f1b17; }
+        .add-table-btn {
+            background: var(--gold-soft); color: var(--gold-bright);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+            cursor: pointer; font-family: inherit; transition: all 0.15s;
+        }
+        .add-table-btn:hover { background: var(--gold); color: #090806; }
+
+        .poster-banner {
+            margin-top: 30px; background: linear-gradient(135deg, #16130f, #0f0d0a);
+            border: 1px solid #382f22; border-radius: 18px; padding: 26px 30px;
+            display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+        }
+
+        /* Контакти */
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; }
+        .contacts-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 30px; }
+        .c-item { margin-bottom: 18px; }
+        .c-label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+        .phone-link { color: var(--gold-bright); font-size: 25px; font-weight: 800; text-decoration: none; }
+        .map-wrap { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); min-height: 380px; }
+        .map-wrap iframe { width: 100% !important; height: 100% !important; min-height: 380px; border: 0; display: block; }
+
+        .footer { border-top: 1px solid var(--border); padding: 26px 0; text-align: center; color: #70695f; font-size: 13px; }
+
+        @media (max-width: 960px) {
+            .nav { display: none; }
+            .burger { display: inline-flex; }
+            .nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #0f0d0b; border-bottom: 1px solid var(--border); padding: 18px 20px; gap: 16px; }
+            .seating-wrap, .menu-grid, .contacts-grid { grid-template-columns: 1fr; }
+            .concierge-card { position: static; }
+        }
+        @media (max-width: 640px) {
+            .hero { padding: 52px 0 46px; }
+            .hero h1 { font-size: 38px; }
+            .sec-title { font-size: 34px; }
+            .hero-btns { flex-direction: column; }
+            .btn { width: 100%; }
+            .floor-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .seat-spot.span-2, .seat-spot.span-3 { grid-column: span 2; }
+            .tabletop.banquet { width: 146px; }
+            .poster-banner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <span class="logo-main">DOMI<span>NO</span></span>
+                <span class="logo-sub">Gastro & Lounge • Кодима</span>
+            </a>
+            <nav class="nav" id="navMenu">
+                <a href="#seating">Карта посадок</a>
+                <a href="#menu">Авторське меню</a>
+                <a href="https://domino5.ps.me/" target="_blank">Доставка</a>
+                <a href="#contacts">Локація</a>
+            </nav>
+            <div class="header-right">
+                <a href="#seating" class="header-cta">Забронювати стіл</a>
+                <button type="button" class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="eyebrow">✨ м. Кодима, вул. Юзефа Любомирського, 74 • 09:00 – 21:45</span>
+            <h1>Оберіть своє ідеальне місце в <em>«Доміно»</em> ще до візиту</h1>
+            <p class="hero-sub">
+                Затишні столики біля вікна для двох, м'які диванні ложі для друзів або банкетний стіл для особливої події. Бронюйте на інтерактивній схемі залу за 15 секунд.
+            </p>
+            <div class="hero-btns">
+                <a href="#seating" class="btn btn-gold">Обрати столик на схемі залу</a>
+                <a href="#menu" class="btn btn-outline">Переглянути страви та накрити до приходу</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- АРХІТЕКТУРНА КАРТА ПОСАДОК -->
+    <section id="seating" class="section section-alt">
+        <div class="container">
+            <span class="sec-kicker">Онлайн-хостес</span>
+            <h2 class="sec-title">Візуальна карта посадок залу</h2>
+            <p class="sec-sub">Кожен стіл відображає реальний тип посадки (окремі крісла або м'які дивани) та кількість місць. Клікніть на будь-який вільний столик:</p>
+
+            <div class="seating-wrap">
+                <div class="blueprint-card">
+                    <div class="hall-controls">
+                        <div class="hall-tabs" id="hallTabs">
+                            <button type="button" class="hall-tab active" data-hall="main">🏛️ Основний зал</button>
+                            <button type="button" class="hall-tab" data-hall="lounge">🛋️ М'яка лаунж-зона</button>
+                            <button type="button" class="hall-tab" data-hall="banquet">🥂 Банкетний зал</button>
+                        </div>
+                    </div>
+
+                    <div class="guest-filter" id="guestFilter">
+                        <span class="gf-label">Підсвітити столи для компанії:</span>
+                        <button type="button" class="gf-btn active" data-cap="0">Всі столи</button>
+                        <button type="button" class="gf-btn" data-cap="2">На 2 особи</button>
+                        <button type="button" class="gf-btn" data-cap="4">На 3–4 особи</button>
+                        <button type="button" class="gf-btn" data-cap="6">Компанія 5–8+</button>
+                    </div>
+
+                    <div class="legend-bar">
+                        <span class="leg"><i class="leg-swatch sw-free"></i>Вільний стіл</span>
+                        <span class="leg"><i class="leg-swatch sw-sel"></i>Ваш обраний стіл</span>
+                        <span class="leg"><i class="leg-swatch sw-busy"></i>Заброньовано</span>
+                    </div>
+
+                    <!-- Архітектурне полотно залу -->
+                    <div class="room-blueprint">
+                        <div class="wall-top" id="roomTopWall">
+                            <div class="window-strip">🪟 Вікна з видом на вул. Любомирського</div>
+                            <div class="bar-zone">
+                                <span class="bar-title">🍸 Барна стійка</span>
+                                <div class="bar-stools">
+                                    <span class="bar-stool"></span>
+                                    <span class="bar-stool"></span>
+                                    <span class="bar-stool"></span>
+                                    <span class="bar-stool"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="floor-grid" id="floorGrid"></div>
+
+                        <div class="wall-bottom">
+                            <span id="hallNoteText">Зона комфортної посадки</span>
+                            <span class="door-badge">🚪 Вхід до залу</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Консьєрж-панель бронювання -->
+                <div class="concierge-card">
+                    <span class="sec-kicker">Ваша резервація</span>
+                    <h3 class="serif" style="font-size:30px; line-height:1.1;">Деталі візиту</h3>
+
+                    <div class="sel-summary">
+                        <span class="sel-name" id="selName">Стіл №1 • Основний зал</span>
+                        <span class="sel-desc" id="selDesc">Біля вікна • 2 м'які крісла (ідеально для двох)</span>
+                    </div>
+
+                    <div class="preorder-pill" id="preorderPill">
+                        <button type="button" id="clearPreorder">Очистити ✕</button>
+                        <strong>🍽️ Накрити до приходу:</strong>
+                        <div id="preorderListText" style="margin-top:4px; color:#fcd34d;"></div>
+                    </div>
+
+                    <span style="font-size:12px; color:var(--muted); display:block; margin-bottom:7px;">Оберіть час приходу:</span>
+                    <div class="time-slots" id="timeSlots">
+                        <button type="button" class="slot-btn" data-time="13:00">13:00</button>
+                        <button type="button" class="slot-btn" data-time="16:00">16:00</button>
+                        <button type="button" class="slot-btn active" data-time="18:30">18:30</button>
+                        <button type="button" class="slot-btn" data-time="20:00">20:00</button>
+                    </div>
+
+                    <form id="reserveForm">
+                        <input type="date" id="rDate" required>
+                        <input type="text" id="rName" placeholder="На чиє ім'я бронюємо?" required>
+                        <input type="tel" id="rPhone" placeholder="Телефон для підтвердження (+380...)" required>
+                        <select id="rGuests">
+                            <option value="2 гості">👥 2 гості</option>
+                            <option value="3–4 гості">👥 3–4 гості</option>
+                            <option value="5–6 гостей">👥 5–6 гостей</option>
+                            <option value="Банкет 8–12+ гостей">🥂 Банкет (8–12+ гостей)</option>
+                        </select>
+                        <button type="submit" class="btn btn-gold" style="width:100%; margin-top:4px;">Підтвердити бронювання</button>
+                        <div class="ok-msg" id="okMsg">
+                            ✨ Ваш столик заброньовано! Адміністратор «Доміно» вже отримав деталі в Telegram.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- АВТОРСЬКЕ МЕНЮ З ПЕРЕДЗАМОВЛЕННЯМ ДО СТОЛИКА -->
+    <section id="menu" class="section">
+        <div class="container">
+            <span class="sec-kicker">Гастрономія «Доміно»</span>
+            <h2 class="sec-title">Фірмові страви кухні та мангалу</h2>
+            <p class="sec-sub">Ви можете додати улюблені позиції прямо до своєї броні — ми приготуємо та подамо їх гарячими точно на ваш час приходу</p>
+
+            <div class="menu-tabs" id="menuTabs">
+                <button type="button" class="m-tab active" data-cat="grill">🔥 Мангал & Стейки</button>
+                <button type="button" class="m-tab" data-cat="sushi">🍣 Суші & Суші-бургери</button>
+                <button type="button" class="m-tab" data-cat="pizza">🍕 Піца & Пінерлі</button>
+                <button type="button" class="m-tab" data-cat="kitchen">🍲 Кухня & Десерти</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid"></div>
+
+            <div class="poster-banner">
+                <div>
+                    <h3 class="serif" style="font-size:28px; margin-bottom:4px;">Повний онлайн-каталог та доставка додому</h3>
+                    <p style="color:var(--muted); font-size:14px;">Усі 100+ страв із актуальними цінами кафе «Доміно» у системі Poster</p>
+                </div>
+                <a href="https://domino5.ps.me/" target="_blank" class="btn btn-gold">Відкрити повне меню доставки ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТИ -->
+    <section id="contacts" class="section section-alt">
+        <div class="container">
+            <div class="contacts-grid">
+                <div class="contacts-box">
+                    <span class="sec-kicker">Контакти та атмосфера</span>
+                    <h2 class="serif" style="font-size:38px; margin-bottom:18px;">Чекаємо в гості щодня</h2>
+
+                    <div class="c-item">
+                        <span class="c-label">Адреса закладу</span>
+                        <strong>м. Кодима, вул. Юзефа Любомирського, 74</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Години роботи</span>
+                        <strong>Щодня: 09:00 – 21:45</strong>
+                    </div>
+                    <div class="c-item">
+                        <span class="c-label">Прямий телефон адміністратора</span>
+                        <a href="tel:+380680744225" class="phone-link">(068) 074-42-25</a>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:10px; margin-top:22px;">
+                        <a href="#seating" class="btn btn-gold">Обрати столик на карті</a>
+                        <a href="tel:+380680744225" class="btn btn-outline">📞 Зателефонувати в кафе</a>
+                    </div>
+                </div>
+
+                <div class="map-wrap">
+                    <iframe
+                        src="https://maps.google.com/maps?q=%D0%9A%D0%BE%D0%B4%D0%B8%D0%BC%D0%B0,+%D0%B2%D1%83%D0%BB.+%D0%AE%D0%B7%D0%B5%D1%84%D0%B0+%D0%9B%D1%8E%D0%B1%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE,+74&z=16&output=embed"
+                        loading="lazy"
+                        title="Карта Кафе Доміно Кодима">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            © 2026 DOMINO Gastro & Lounge • м. Кодима, вул. Юзефа Любомирського, 74
+        </div>
+    </footer>
+
+    <script>
+        // Мобільне меню
+        const burgerBtn = document.getElementById("burgerBtn");
+        const navMenu = document.getElementById("navMenu");
+        burgerBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("open");
+            burgerBtn.textContent = navMenu.classList.contains("open") ? "✕" : "☰";
+        });
+        navMenu.querySelectorAll("a").forEach((l) => l.addEventListener("click", () => {
+            navMenu.classList.remove("open");
+            burgerBtn.textContent = "☰";
+        }));
+
+        document.getElementById("rDate").valueAsDate = new Date();
+
+        /* ==============================================================
+           КОНФІГУРАЦІЯ ЗАЛІВ ТА СТОЛІВ (легко змінюється під реальний зал!)
+           type: "pair" (круглий на 2 крісла), "quad" (4 крісла),
+                 "booth" (2 дивани на 4-6 осіб), "banquet" (довгий на 10 крісел)
+           ============================================================== */
+        const HALLS = {
+            main: {
+                wallText: "🪟 Панорамні вікна на вул. Любомирського",
+                note: "Основний зал • Затишне вечірнє освітлення",
+                tables: [
+                    { id: "m1", title: "Стіл №1", zone: "Біля вікна • 2 крісла", cap: 2, type: "pair" },
+                    { id: "m2", title: "Стіл №2", zone: "Біля вікна • 4 крісла", cap: 4, type: "quad" },
+                    { id: "m3", title: "Стіл №3", zone: "Біля вікна • 2 крісла", cap: 2, type: "pair" },
+                    { id: "m4", title: "Стіл №4", zone: "Центр залу • 4 крісла", cap: 4, type: "quad" },
+                    { id: "m5", title: "Стіл №5", zone: "Резерв на 19:00", cap: 4, type: "quad", busy: true },
+                    { id: "m6", title: "Стіл №6", zone: "М'які дивани • 4–6 місць", cap: 6, type: "booth" }
+                ]
+            },
+            lounge: {
+                wallText: "✨ Камерна лаунж-стіна з теплим підсвічуванням",
+                note: "Лаунж-зона • Глибокі м'які дивани для компаній",
+                tables: [
+                    { id: "l1", title: "Ложа №7", zone: "М'які дивани • 4–6 місць", cap: 6, type: "booth" },
+                    { id: "l2", title: "Ложа №8", zone: "Кутова диванна зона • 6 місць", cap: 6, type: "booth" },
+                    { id: "l3", title: "Стіл №9", zone: "Усамітнений для двох • 2 крісла", cap: 2, type: "pair" },
+                    { id: "l4", title: "VIP-Ложа №10", zone: "Велика компанія • 8–10 місць", cap: 8, type: "banquet", span: "span-2" },
+                    { id: "l5", title: "Стіл №11", zone: "Резерв на 18:30", cap: 4, type: "quad", busy: true }
+                ]
+            },
+            banquet: {
+                wallText: "🎂 Святкова фотозона та простір для подій",
+                note: "Банкетний простір • Дні народження, хрестини та дитячі свята",
+                tables: [
+                    { id: "b1", title: "Банкетний стіл №12", zone: "Урочиста посадка • 10–14 крісел", cap: 12, type: "banquet", span: "span-2" },
+                    { id: "b2", title: "Сімейний стіл №13", zone: "Диванні місця • 6 гостей", cap: 6, type: "booth" },
+                    { id: "b3", title: "Дитячий / Гостьовий №14", zone: "Поруч із банкетом • 4–6 місць", cap: 6, type: "booth" },
+                    { id: "b4", title: "Стіл №15", zone: "Терасна зона • 4 крісла", cap: 4, type: "quad" },
+                    { id: "b5", title: "Стіл №16", zone: "Терасна зона • 4 крісла", cap: 4, type: "quad" }
+                ]
+            }
+        };
+
+        // Малюємо реальні меблі та посадочні місця навколо столу
+        function drawFurniture(type) {
+            if (type === "pair") {
+                return `
+                    <div class="furniture">
+                        <div class="furniture-row">
+                            <span class="chair side"></span>
+                            <div class="tabletop round"><span class="lamp"></span></div>
+                            <span class="chair side-r"></span>
+                        </div>
+                    </div>`;
+            }
+            if (type === "quad") {
+                return `
+                    <div class="furniture">
+                        <div class="chairs-line"><span class="chair"></span><span class="chair"></span></div>
+                        <div class="tabletop rect"><span class="lamp"></span></div>
+                        <div class="chairs-line"><span class="chair bottom"></span><span class="chair bottom"></span></div>
+                    </div>`;
+            }
+            if (type === "booth") {
+                return `
+                    <div class="furniture">
+                        <div class="sofa"></div>
+                        <div class="tabletop rect"><span class="lamp"></span></div>
+                        <div class="sofa bottom"></div>
+                    </div>`;
+            }
+            // banquet (10 видимих посадочних крісел навколо великого овального столу)
+            return `
+                <div class="furniture">
+                    <div class="chairs-line"><span class="chair"></span><span class="chair"></span><span class="chair"></span><span class="chair"></span></div>
+                    <div class="furniture-row">
+                        <span class="chair side"></span>
+                        <div class="tabletop banquet"><span class="lamp"></span></div>
+                        <span class="chair side-r"></span>
+                    </div>
+                    <div class="chairs-line"><span class="chair bottom"></span><span class="chair bottom"></span><span class="chair bottom"></span><span class="chair bottom"></span></div>
+                </div>`;
+        }
+
+        let currentHallKey = "main";
+        let currentCapFilter = 0;
+        let selectedSpot = { hallName: "Основний зал", ...HALLS.main.tables[0] };
+        let selectedTime = "18:30";
+        let preorderedDishes = [];
+
+        const floorGrid = document.getElementById("floorGrid");
+        const selNameEl = document.getElementById("selName");
+        const selDescEl = document.getElementById("selDesc");
+
+        function renderHall() {
+            const hall = HALLS[currentHallKey];
+            const hallLabel = document.querySelector(`.hall-tab[data-hall="${currentHallKey}"]`).textContent.trim();
+            document.querySelector(".window-strip").textContent = hall.wallText;
+            document.getElementById("hallNoteText").textContent = hall.note;
+
+            floorGrid.innerHTML = hall.tables.map((t) => {
+                const isSel = selectedSpot.id === t.id;
+                const dimmed = currentCapFilter > 0 && (
+                    (currentCapFilter === 2 && t.cap > 2) ||
+                    (currentCapFilter === 4 && (t.cap < 3 || t.cap > 4)) ||
+                    (currentCapFilter === 6 && t.cap < 6)
+                );
+                const classes = [
+                    "seat-spot",
+                    t.span || "",
+                    t.busy ? "is-busy" : "",
+                    isSel ? "is-selected" : "",
+                    dimmed ? "dimmed" : ""
+                ].join(" ");
+
+                return `
+                    <button type="button" class="${classes}" data-id="${t.id}" ${t.busy ? "disabled" : ""}>
+                        ${drawFurniture(t.type)}
+                        <span class="spot-title">${t.title}</span>
+                        <span class="spot-meta">${t.zone}</span>
+                    </button>`;
+            }).join("");
+
+            floorGrid.querySelectorAll(".seat-spot:not(.is-busy)").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const found = hall.tables.find((x) => x.id === btn.dataset.id);
+                    selectedSpot = { hallName: hallLabel, ...found };
+                    selNameEl.textContent = `${found.title} • ${hallLabel}`;
+                    selDescEl.textContent = found.zone;
+                    document.getElementById("okMsg").style.display = "none";
+                    renderHall();
+                });
+            });
+        }
+        renderHall();
+
+        document.querySelectorAll(".hall-tab").forEach((tab) => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll(".hall-tab").forEach((b) => b.classList.remove("active"));
+                tab.classList.add("active");
+                currentHallKey = tab.dataset.hall;
+                renderHall();
+            });
+        });
+
+        document.querySelectorAll(".gf-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".gf-btn").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentCapFilter = Number(btn.dataset.cap);
+                renderHall();
+            });
+        });
+
+        document.querySelectorAll(".slot-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                selectedTime = btn.dataset.time;
+            });
+        });
+
+        // Меню з можливістю додати страви до броні столу
+        const MENU = {
+            grill: [
+                { tag: "Відкритий вогонь", weight: "Мангал", title: "Шашлик фірмовий та Люля-кебаб", desc: "Соковите м'ясо з димком (свинина, курка або мікс) із маринованою цибулею та соусом." },
+                { tag: "Преміум стейк", weight: "Гриль", title: "Стейк «Нью-Йорк» & Ребра BBQ", desc: "Мармурова яловичина ідеального прожарювання та томлені ребра у карамельній глазурі." },
+                { tag: "Морський гриль", weight: "На вугіллі", title: "Лосось, Тунець та Скумбрія на грилі", desc: "Ніжне філе риби з хрусткою золотистою скоринкою, лимоном і свіжими травами." }
+            ],
+            sushi: [
+                { tag: "Бестселер Доміно", weight: "Авторське", title: "Суші-бургер та Суші-шаурма", desc: "Хрустка скоринка темпура, багато ніжного лосося, вершковий сир та фірмовий соус унагі." },
+                { tag: "Преміум роли", weight: "Сети & Роли", title: "Філадельфія, Дракони та Запечені роли", desc: "Щедра порція охолодженого лосося, вугра й тигрової креветки. Доступні великі сети." },
+                { tag: "Гаряча Азія", weight: "WOK-меню", title: "Локшина WOK та Спринг-роли", desc: "Обсмажена на вогні локшина з телятиною, куркою або морепродуктами у фірмовому соусі." }
+            ],
+            pizza: [
+                { tag: "Гаряча піч", weight: "Різні розміри", title: "Фірмова Піца & Човники Пінерлі", desc: "Крафтове тісто, італійські томати, тягуча моцарела та щедрі м'ясні й сирні начинки." },
+                { tag: "Для компанії", weight: "Гарячі закуски", title: "Сулугуні, Стрітфуд та Пивні сети", desc: "Хрусткі гарячі закуски, фірмова шаурма та великі тарілки до пінного для друзів." },
+                { tag: "Десертна піч", weight: "Солодке", title: "Солодке кальцоне з яблуком і гарбузом", desc: "Ароматна випічка з карамелізованою начинкою, корицею та кулькою морозива." }
+            ],
+            kitchen: [
+                { tag: "Перші страви", weight: "Гаряче", title: "Солянка, Борщ та Ніжні крем-супи", desc: "Гарбузовий і грибний крем-супи з вершками, наваристий домашній борщ та м'ясна солянка." },
+                { tag: "Ранок з 09:00", weight: "Сніданки", title: "Ситні сніданки та десертна карта", desc: "Ранкові страви, свіжозмелена кава, авторські лимонади та коктейлі." },
+                { tag: "Особливі події", weight: "Під замовлення", title: "Банкетні страви та Дитяче свято", desc: "Індивідуальне святкове накриття столу на День народження чи сімейне свято." }
+            ]
+        };
+
+        const menuGrid = document.getElementById("menuGrid");
+        const preorderPill = document.getElementById("preorderPill");
+        const preorderListText = document.getElementById("preorderListText");
+
+        function updatePreorderUI() {
+            if (preorderedDishes.length === 0) {
+                preorderPill.style.display = "none";
+            } else {
+                preorderPill.style.display = "block";
+                preorderListText.textContent = preorderedDishes.join(", ");
+            }
+        }
+
+        document.getElementById("clearPreorder").addEventListener("click", () => {
+            preorderedDishes = [];
+            updatePreorderUI();
+        });
+
+        function renderMenu(cat) {
+            menuGrid.innerHTML = MENU[cat].map((d) => `
+                <div class="dish-card">
+                    <div>
+                        <div class="dish-top">
+                            <span class="dish-tag">${d.tag}</span>
+                            <span class="dish-weight">${d.weight}</span>
+                        </div>
+                        <h3>${d.title}</h3>
+                        <p>${d.desc}</p>
+                    </div>
+                    <div class="dish-foot">
+                        <span style="font-size:12px; color:var(--muted);">Готуємо до приходу</span>
+                        <button type="button" class="add-table-btn" data-dish="${d.title}">+ До столу</button>
+                    </div>
+                </div>
+            `).join("");
+
+            menuGrid.querySelectorAll(".add-table-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (!preorderedDishes.includes(btn.dataset.dish)) {
+                        preorderedDishes.push(btn.dataset.dish);
+                    }
+                    btn.textContent = "✓ Додано до броні";
+                    updatePreorderUI();
+                });
+            });
+        }
+        renderMenu("grill");
+
+        document.querySelectorAll(".m-tab").forEach((tab) => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll(".m-tab").forEach((b) => b.classList.remove("active"));
+                tab.classList.add("active");
+                renderMenu(tab.dataset.cat);
+            });
+        });
+
+        // Відправка броні в Telegram
+        document.getElementById("reserveForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const date = document.getElementById("rDate").value;
+            const guests = document.getElementById("rGuests").value;
+            const dishesNote = preorderedDishes.length ? ` | Передзамовлення: ${preorderedDishes.join(", ")}` : "";
+
+            try {
+                await fetch("/api/lead", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        source: "🥂 ПРЕМІУМ-БРОНЬ СТОЛИКА — КАФЕ ДОМІНО!",
+                        name: document.getElementById("rName").value,
+                        phone: document.getElementById("rPhone").value,
+                        car: `${selNameEl.textContent} (${selDescEl.textContent}) | ${date} о ${selectedTime} | ${guests}${dishesNote}`
+                    })
+                });
+            } catch (_) {}
+
+            document.getElementById("okMsg").style.display = "block";
+            preorderedDishes = [];
+            updatePreorderUI();
+            e.target.reset();
+            document.getElementById("rDate").valueAsDate = new Date();
+        });
+    </script>
+</body>
+</html>
