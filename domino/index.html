@@ -3,1066 +3,1347 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOMINO — Кафе, Жива карта посадок 3D та Онлайн-меню (м. Кодима)</title>
-    <meta name="description" content="Кафе Доміно у м. Кодима (вул. Юзефа Любомирського, 74). Перевірте вільні столики онлайн, змініть масштаб залу та зробіть передзамовлення страв або доставку.">
+    <title>DOMINO Staff POS — Офіціанти, Адмін & Власник</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #000000;
-            --panel: #0c0c0e;
-            --line: #222226;
-            --ink: #ecece6;
-            --muted: #8e8e98;
+            --bg: #050507;
+            --panel: #0e0e12;
+            --panel-2: #16161d;
+            --line: #25252e;
+            --ink: #f3f3ee;
+            --muted: #8e8e9a;
             --signal: #f59e0b;
-            --signal-glow: rgba(245, 158, 11, 0.24);
             --free: #34d399;
             --reserved: #f97316;
             --occupied: #ef4444;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body {
-            background: var(--bg);
-            color: var(--ink);
-            font-family: "Onest", system-ui, -apple-system, sans-serif;
-            font-size: 16px;
-            line-height: 1.6;
-            overflow-x: hidden;
-            padding-bottom: 100px;
-        }
-        ::selection { background: var(--signal); color: #000; }
+        body { background: var(--bg); color: var(--ink); font-family: "Onest", sans-serif; font-size: 14px; min-height: 100vh; }
+        .display { font-family: "Unbounded", sans-serif; letter-spacing: -0.02em; }
 
-        .display { font-family: "Unbounded", sans-serif; letter-spacing: -0.03em; line-height: 1.08; }
-        .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+        /* ЕКРАН ВХОДУ ЗА PIN-КОДОМ */
+        .login-screen {
+            position: fixed; inset: 0; z-index: 500; background: #000;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .login-screen.hidden { display: none; }
+        .login-box {
+            background: var(--panel); border: 1px solid var(--line); border-radius: 24px;
+            padding: 28px; width: 100%; max-width: 440px; text-align: center;
+        }
+        .pin-input {
+            width: 100%; padding: 14px; font-size: 24px; text-align: center; letter-spacing: 0.35em;
+            font-family: "Unbounded", sans-serif; background: #050507; border: 1px solid #32323e;
+            color: var(--signal); border-radius: 14px; margin: 16px 0 12px;
+        }
+        .quick-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; text-align: left; }
+        .q-role {
+            background: #14141a; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+            cursor: pointer; color: var(--ink); font-family: inherit; transition: 0.18s;
+        }
+        .q-role:hover { border-color: var(--signal); background: rgba(245,158,11,0.08); }
+        .q-role strong { display: block; font-size: 13px; }
+        .q-role span { font-size: 11px; color: var(--muted); }
 
-        /* PRELOADER */
-        #pre {
-            position: fixed; inset: 0; z-index: 9999; background: #000;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: clip-path 0.85s cubic-bezier(.76, 0, .24, 1); clip-path: inset(0 0 0 0);
+        /* ВЕРХНЯ ПАНЕЛЬ */
+        .topbar {
+            position: sticky; top: 0; z-index: 100; background: rgba(10,10,14,0.94); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line); padding: 10px 18px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
         }
-        #pre.done { clip-path: inset(0 0 100% 0); pointer-events: none; }
-        .pre-word {
-            font-family: "Unbounded", sans-serif; font-size: clamp(2rem, 6vw, 4rem);
-            font-weight: 800; letter-spacing: -0.03em; display: flex; gap: 3px; overflow: hidden; margin-bottom: 20px;
+        .tb-left { display: flex; align-items: center; gap: 12px; }
+        .role-badge { background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.45); color: #fde68a; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+        .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .n-tab {
+            padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+            background: var(--panel); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
         }
-        .pre-word span { display: inline-block; transform: translateY(110%); animation: riseUp 0.55s cubic-bezier(.22, 1, .36, 1) forwards; }
-        .pre-word span.accent { color: var(--signal); }
-        .pre-track { width: min(280px, 72vw); height: 1px; background: #222226; overflow: hidden; }
-        .pre-bar { height: 100%; width: 0%; background: var(--signal); transition: width 0.08s linear; }
-        .pre-pct { margin-top: 12px; font-family: "Unbounded", sans-serif; font-size: 12px; color: var(--muted); }
-        @keyframes riseUp { to { transform: translateY(0); } }
+        .n-tab.active { background: var(--signal); color: #000; border-color: var(--signal); }
 
-        #bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.55; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 8px 14px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
+            cursor: pointer; border: 1px solid transparent; font-family: inherit; transition: 0.18s; white-space: nowrap;
+        }
+        .btn-amber { background: var(--signal); color: #000; }
+        .btn-amber:hover { background: #fbbf24; }
+        .btn-green { background: var(--free); color: #000; }
+        .btn-red { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.45); }
+        .btn-red:hover { background: #ef4444; color: #fff; }
+        .btn-ghost { background: #15151c; color: var(--ink); border-color: #2e2e38; }
+        .btn-ghost:hover { border-color: var(--signal); color: var(--signal); }
 
-        /* HEADER */
-        .header {
-            position: sticky; top: 0; z-index: 140; height: 68px;
-            background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
-        }
-        .header-row { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-        .brand {
-            text-decoration: none; color: var(--ink); font-family: "Unbounded", sans-serif;
-            font-weight: 700; font-size: 18px; display: inline-flex; align-items: center; gap: 8px;
-        }
-        .brand-bar { width: 4px; height: 20px; background: var(--signal); border-radius: 2px; box-shadow: 0 0 12px var(--signal); }
+        .view-pane { display: none; padding: 16px; max-width: 1420px; margin: 0 auto; }
+        .view-pane.active { display: block; }
 
-        .gooey-nav {
-            position: relative; background: rgba(34, 34, 42, 0.68); backdrop-filter: blur(20px) saturate(1.6);
-            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 999px; padding: 5px;
-            display: flex; align-items: center; gap: 2px;
+        /* КАРТА ЗАЛУ В POS + КОНСТРУКТОР ПОСАДКИ */
+        .pos-toolbar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px;
         }
-        .gooey-pill {
-            position: absolute; top: 5px; bottom: 5px; left: 5px; width: 92px;
-            background: var(--signal); border-radius: 999px;
-            transition: transform 0.36s cubic-bezier(.22, 1, .36, 1), width 0.36s cubic-bezier(.22, 1, .36, 1);
-            z-index: 0; box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
-        }
-        .gooey-nav a {
-            position: relative; z-index: 1; color: rgba(244, 244, 245, 0.72);
-            text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 999px; white-space: nowrap;
-        }
-        .gooey-nav a.active { color: #000; font-weight: 700; }
-
-        .pill-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 700; font-family: inherit;
-            text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.22s ease; white-space: nowrap;
-        }
-        .pill-white { background: var(--ink); color: #000; }
-        .pill-white:hover { background: var(--signal); color: #000; transform: translateY(-2px); }
-        .pill-signal { background: var(--signal); color: #000; box-shadow: 0 6px 22px var(--signal-glow); }
-        .pill-signal:hover { background: #fbbf24; transform: translateY(-2px); }
-        .pill-ghost { background: transparent; color: var(--ink); border-color: #2f2f36; }
-        .pill-ghost:hover { border-color: var(--ink); background: rgba(255,255,255,0.04); }
-
-        /* HERO */
-        .hero { padding: 68px 0 60px; border-bottom: 1px solid var(--line); }
-        .kicker {
-            display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line);
-            background: var(--panel); padding: 6px 14px; border-radius: 999px; font-size: 12px; color: var(--muted); margin-bottom: 24px;
-        }
-        .kicker-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--free); box-shadow: 0 0 10px var(--free); }
-        .hero h1 { font-family: "Unbounded", sans-serif; font-size: clamp(2.15rem, 6.2vw, 4.8rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 28px; }
-        .hero h1 span.hl { color: var(--signal); }
-        .hero-split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: end; padding-top: 24px; border-top: 1px solid var(--line); }
-        .hero-desc { color: var(--muted); font-size: 17px; max-width: 560px; }
-        .hero-ctas { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
-
-        .showcase-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 42px; }
-        .sc-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--ink); transition: 0.25s; }
-        .sc-card:hover { border-color: var(--signal); transform: translateY(-4px); }
-        .sc-img { aspect-ratio: 16/10; overflow: hidden; background: #16161a; }
-        .sc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s; }
-        .sc-card:hover .sc-img img { transform: scale(1.05); }
-        .sc-meta { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
-        .sc-meta span { color: var(--muted); font-size: 12px; }
-
-        .sec { padding: 74px 0; border-bottom: 1px solid var(--line); }
-        .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
-        .sec-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--signal); font-weight: 700; display: block; margin-bottom: 10px; }
-        .sec-title { font-family: "Unbounded", sans-serif; font-size: clamp(1.7rem, 3.8vw, 2.8rem); letter-spacing: -0.03em; line-height: 1.1; }
-        .sec-sub { color: var(--muted); max-width: 540px; font-size: 15px; }
-
-        .active-preorder-bar {
-            display: none; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45);
-            border-radius: 16px; padding: 14px 20px; margin-bottom: 24px; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-        }
-        .active-preorder-bar.show { display: flex; }
-
-        /* === ЖИВА КАРТА ЗАЛУ ЗІ СТАТУСАМИ БРОНІ ТА МАСШТАБУВАННЯМ === */
-        .frame-box { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.8); }
-        .frame-top {
-            min-height: 50px; padding: 8px 18px; border-bottom: 1px solid var(--line);
-            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #08080a;
-        }
-        .dots { display: flex; gap: 7px; }
-        .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-        .dots i:first-child { background: #ef4444; }
-        .dots i:nth-child(2) { background: #f59e0b; }
-        .dots i:nth-child(3) { background: #22c55e; }
-
-        /* Легенда статусів + кнопки зміни масштабу */
-        .status-legend { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 12px; font-weight: 600; }
-        .leg-item { display: inline-flex; align-items: center; gap: 6px; }
-        .leg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-
-        .zoom-controls {
-            display: inline-flex; align-items: center; gap: 6px;
-            background: #121217; border: 1px solid #2b2b34; border-radius: 999px; padding: 3px 8px;
-        }
-        .z-btn {
-            background: #1d1d24; border: 1px solid #32323d; color: var(--ink);
-            border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
-        }
-        .z-btn:hover { border-color: var(--signal); color: var(--signal); }
-        .z-val { font-size: 12px; font-weight: 700; min-width: 42px; text-align: center; color: var(--signal); }
-
-        .map-filters-bar {
-            padding: 12px 18px; border-bottom: 1px solid var(--line);
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-        }
-        .f-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .f-chip {
-            padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line);
-            background: #050506; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
-        }
-        .f-chip.active { background: var(--ink); color: #000; border-color: var(--ink); font-weight: 700; }
-
-        .busy-toast {
-            display: none; margin: 12px 18px 0; padding: 11px 16px; border-radius: 12px;
-            background: rgba(249, 115, 22, 0.14); border: 1px solid rgba(249, 115, 22, 0.5);
-            color: #fed7aa; font-size: 13px; font-weight: 600;
-        }
-        .busy-toast.show { display: block; }
-
-        .plan-scroll { overflow: auto; -webkit-overflow-scrolling: touch; padding: 18px; }
-        .zoom-holder { margin: 0 auto; transition: width 0.2s, height 0.2s; position: relative; }
+        .zoom-bar { display: inline-flex; align-items: center; gap: 6px; }
+        .plan-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px; overflow: auto; }
+        .zoom-holder { position: relative; margin: 0 auto; }
         .cad-stage {
-            position: relative; width: 1120px; height: 610px;
-            transform-origin: top left; transition: transform 0.2s ease;
+            position: relative; width: 1120px; height: 610px; transform-origin: top left;
             background:
-                radial-gradient(circle at 50% 50%, rgba(245,158,11,0.03), transparent 70%),
-                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
-                #060608;
-            background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
-            border-radius: 16px;
+                linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px),
+                #07070a;
+            background-size: 24px 24px, 24px 24px, 100% 100%;
+            border-radius: 14px; user-select: none;
         }
         .cad-walls { position: absolute; inset: 0; width: 1120px; height: 610px; pointer-events: none; }
+        .z-bar { position: absolute; left: 26px; top: 24px; width: 368px; height: 68px; background: #121216; border: 1.5px solid #383842; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: "Unbounded", sans-serif; font-size: 17px; color: var(--signal); letter-spacing: 0.2em; pointer-events: none; }
+        .z-staff { position: absolute; left: 716px; top: 24px; width: 380px; height: 176px; background: #0d0d11; border: 1.5px solid #282830; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: "Unbounded", sans-serif; font-size: 12px; color: #555560; letter-spacing: 0.16em; text-transform: uppercase; pointer-events: none; }
+        .z-kab-title { position: absolute; left: 810px; top: 374px; width: 200px; text-align: center; font-family: "Unbounded", sans-serif; font-size: 19px; color: rgba(245,158,11,0.7); transform: rotate(-6deg); pointer-events: none; }
+        .z-door { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; pointer-events: none; }
+        .z-door-main { left: 24px; top: 504px; width: 70px; height: 94px; border-left: 2px solid #52525e; border-right: 2px solid #52525e; }
+        .z-door-terrace { left: 402px; top: 510px; width: 78px; height: 88px; color: var(--free); border-left: 2px solid #285e48; border-right: 2px solid #285e48; }
 
-        .z-bar {
-            position: absolute; left: 26px; top: 24px; width: 368px; height: 68px;
-            background: #121216; border: 1.5px solid #383842; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            font-family: "Unbounded", sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.2em; color: var(--signal);
-        }
-        .z-staff {
-            position: absolute; left: 716px; top: 24px; width: 380px; height: 176px;
-            background: repeating-linear-gradient(-45deg, #0b0b0e, #0b0b0e 10px, #111116 10px, #111116 20px);
-            border: 1.5px solid #282830; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            font-family: "Unbounded", sans-serif; font-size: 13px; color: #555560; letter-spacing: 0.16em; text-transform: uppercase;
-        }
-        .z-kab-title {
-            position: absolute; left: 810px; top: 374px; width: 200px; text-align: center;
-            font-family: "Unbounded", sans-serif; font-size: 20px; font-weight: 700;
-            color: rgba(245, 158, 11, 0.78); transform: rotate(-6deg); pointer-events: none;
-        }
-        .z-door { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 700; text-transform: uppercase; line-height: 1.2; pointer-events: none; }
-        .z-door-main { left: 24px; top: 504px; width: 70px; height: 94px; color: var(--ink); border-left: 2.5px solid #52525e; border-right: 2.5px solid #52525e; background: linear-gradient(0deg, rgba(255,255,255,0.08), transparent); }
-        .z-door-terrace { left: 402px; top: 510px; width: 78px; height: 88px; color: var(--free); border-left: 2.5px solid #285e48; border-right: 2.5px solid #285e48; background: linear-gradient(0deg, rgba(52,211,153,0.12), transparent); }
-
-        /* СТОЛИ ТА ЇХНІ 3 СТАТУСИ (FREE / RESERVED / OCCUPIED) */
         .cad-table {
-            position: absolute; background: rgba(255, 255, 255, 0.02); border: 1px solid #26262e;
+            position: absolute; background: rgba(255,255,255,0.025); border: 1.5px solid #2c2c36;
             border-radius: 14px; cursor: pointer; color: var(--ink); font-family: inherit;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: all 0.2s cubic-bezier(.22,1,.36,1);
         }
-        .cad-table:hover { border-color: var(--signal); transform: translateY(-2px) scale(1.02); z-index: 10; }
-        .cad-table.dimmed { opacity: 0.2; }
-
-        .tbl-badge {
-            position: absolute; top: -9px; right: -4px; z-index: 5;
-            font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-            white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+        .cad-table:hover { border-color: var(--signal); z-index: 10; }
+        .cad-table.draggable-tbl { touch-action: none; cursor: grab; }
+        .cad-table.draggable-tbl:active { cursor: grabbing; }
+        .cad-table.edit-sel {
+            outline: 2.5px dashed var(--signal);
+            background: rgba(245,158,11,0.16);
+            box-shadow: 0 0 24px rgba(245,158,11,0.3);
+            z-index: 25;
         }
-        .tbl-badge.b-free { background: #063322; color: #6ee7b7; border: 1px solid var(--free); }
-        .tbl-badge.b-res { background: #431a04; color: #fdba74; border: 1px solid var(--reserved); }
-        .tbl-badge.b-occ { background: #450a0a; color: #fca5a5; border: 1px solid var(--occupied); }
 
-        .furn { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        /* Кнопки прямо на столі в режимі конструктора */
+        .tbl-quick-del {
+            position: absolute; top: -11px; left: -9px; z-index: 30;
+            width: 24px; height: 24px; border-radius: 50%;
+            background: #ef4444; color: #fff; border: 2px solid #000;
+            font-size: 12px; font-weight: 800; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+        }
+        .tbl-quick-del:hover { transform: scale(1.15); background: #dc2626; }
+
+        .tbl-resize-grip {
+            position: absolute; right: -8px; bottom: -8px; z-index: 30;
+            width: 22px; height: 22px; border-radius: 6px;
+            background: var(--signal); color: #000; border: 2px solid #000;
+            font-size: 12px; font-weight: 900; cursor: nwse-resize; touch-action: none;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+        }
+
+        .tbl-badge { position: absolute; top: -9px; right: -4px; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; z-index: 5; pointer-events: none; }
+        .b-free { background: #063322; color: #6ee7b7; border: 1px solid var(--free); }
+        .b-res { background: #431a04; color: #fdba74; border: 1px solid var(--reserved); }
+        .b-occ { background: #450a0a; color: #fca5a5; border: 1px solid var(--occupied); }
+
+        .furn { display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
         .furn-mid { display: flex; align-items: center; gap: 4px; }
-        .c-col { display: flex; flex-direction: column; gap: 7px; justify-content: center; }
-        .c-row { display: flex; gap: 7px; justify-content: center; }
+        .c-col { display: flex; flex-direction: column; gap: 7px; }
+        .c-row { display: flex; gap: 7px; }
+        .seat { width: 18px; height: 9px; background: #16231c; border: 1.5px solid var(--free); border-radius: 4px; }
+        .seat.lft, .seat.rgt { width: 9px; height: 17px; }
+        .top-surf { background: #141418; border: 2px solid var(--free); border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; text-align: center; padding: 3px; }
+        .top-surf strong { font-family: "Unbounded", sans-serif; font-size: 10.5px; }
+        .top-surf small { font-size: 9px; color: #86efac; }
 
-        .seat { width: 18px; height: 9px; background: #16231c; border: 1.5px solid var(--free); border-radius: 5px 5px 2px 2px; }
-        .seat.bot { border-radius: 2px 2px 5px 5px; }
-        .seat.lft { width: 9px; height: 17px; border-radius: 5px 2px 2px 5px; }
-        .seat.rgt { width: 9px; height: 17px; border-radius: 2px 5px 5px 2px; }
+        .st-reserved .top-surf { background: #271306; border-color: var(--reserved); }
+        .st-reserved .seat { background: #3b1906; border-color: var(--reserved); }
+        .st-occupied .top-surf { background: #280a0a; border-color: var(--occupied); }
+        .st-occupied .seat { background: #3f0d0d; border-color: var(--occupied); }
 
-        .top-surf {
-            background: #141418; border: 2px solid var(--free); border-radius: 9px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            line-height: 1.15; text-align: center; padding: 4px;
+        /* ПАНЕЛЬ ШВИДКОГО ДОДАВАННЯ ТА НАЛАШТУВАННЯ СТОЛІВ */
+        .add-templates-bar {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            background: #111117; border: 1px solid #2b2b36; border-radius: 14px; padding: 10px 14px; margin-bottom: 10px;
         }
-        .top-surf strong { font-family: "Unbounded", sans-serif; font-size: 11px; color: #fff; }
-        .top-surf small { font-size: 9.5px; color: #86efac; font-weight: 600; margin-top: 2px; }
+        .tpl-btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
-        /* Статус: ЗАБРОНЬОВАНО */
-        .cad-table.st-reserved { background: rgba(249, 115, 22, 0.08); border-color: rgba(249, 115, 22, 0.45); }
-        .cad-table.st-reserved .top-surf { background: #271306; border-color: var(--reserved); }
-        .cad-table.st-reserved .top-surf small { color: #fdba74; }
-        .cad-table.st-reserved .seat { background: #3b1906; border-color: var(--reserved); }
-
-        /* Статус: ЗАЙНЯТО ГОСТЯМИ */
-        .cad-table.st-occupied { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.45); cursor: not-allowed; }
-        .cad-table.st-occupied .top-surf { background: #280a0a; border-color: var(--occupied); }
-        .cad-table.st-occupied .top-surf small { color: #fca5a5; }
-        .cad-table.st-occupied .seat { background: #3f0d0d; border-color: var(--occupied); }
-
-        /* Вибраний вільний стіл */
-        .cad-table.selected { background: rgba(245, 158, 11, 0.16); border-color: var(--signal); box-shadow: 0 0 28px rgba(245, 158, 11, 0.28); z-index: 11; }
-        .cad-table.selected .top-surf { background: #291d06; border-color: var(--signal); }
-        .cad-table.selected .seat { background: var(--signal); border-color: #fde68a; }
-
-        /* МОДАЛКИ */
-        .overlay {
-            display: none; position: fixed; inset: 0; z-index: 350;
-            background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(10px);
-            align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+        .editor-panel {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px;
+            background: #121218; border: 1px solid rgba(245,158,11,0.5); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px;
         }
-        .overlay.open { display: flex; }
-        .seat-preview-card {
-            background: var(--panel); border: 1px solid #2e2e36; border-radius: 24px;
-            width: 100%; max-width: 600px; overflow: hidden; position: relative; box-shadow: 0 30px 80px rgba(0,0,0,0.95);
+        .ed-field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+        .ed-field input, .ed-field select {
+            width: 100%; padding: 7px 10px; border-radius: 9px; border: 1px solid #2e2e38;
+            background: #07070a; color: var(--ink); font-size: 12.5px; font-family: inherit;
         }
-        .sp-visual { position: relative; height: 280px; overflow: hidden; background: #09090c; border-bottom: 1px solid var(--line); }
-        .sp-photo { width: 100%; height: 100%; object-fit: cover; opacity: 0.42; }
-        .sp-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(12,12,14,0.96) 100%); }
-        .sp-close { position: absolute; top: 14px; right: 14px; z-index: 5; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 18px; cursor: pointer; }
-        .sp-zone-pill { position: absolute; top: 16px; left: 16px; z-index: 4; background: rgba(0,0,0,0.72); border: 1px solid rgba(245,158,11,0.45); color: #fde68a; padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-
-        .sp-3d-stage { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; perspective: 650px; padding-top: 22px; }
-        .table-3d-scene { transform: rotateX(26deg); transform-style: preserve-3d; display: flex; flex-direction: column; align-items: center; gap: 7px; }
-        .t3d-mid { display: flex; align-items: center; gap: 12px; }
-        .t3d-col { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
-        .t3d-chair-pill { background: var(--signal); color: #000; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
-        .t3d-chair-pill.end-seat { background: #fde68a; border: 1.5px solid var(--signal); }
-        .t3d-board-vert { background: linear-gradient(145deg, #2a2115, #17120c); border: 2px solid var(--signal); border-radius: 18px; padding: 14px 20px; min-width: 96px; min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: space-around; gap: 8px; box-shadow: 0 18px 34px rgba(0,0,0,0.85); }
-        .t3d-board-vert.tall { min-height: 142px; }
-        .t3d-plate { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.08); }
-        .t3d-candle { width: 13px; height: 13px; border-radius: 50%; background: #fffbeb; box-shadow: 0 0 18px 6px rgba(245, 158, 11, 0.95); }
-
-        .sp-body { padding: 22px 26px 26px; }
-        .sp-title { font-family: "Unbounded", sans-serif; font-size: 22px; margin-bottom: 6px; }
-        .sp-desc { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-        .sp-perks { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-        .sp-perk { border: 1px solid var(--line); background: #070709; padding: 5px 12px; border-radius: 999px; font-size: 12px; color: #d4d4d8; }
-        .preorder-offer-box { background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(245,158,11,0.04)); border: 1px solid rgba(245,158,11,0.38); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; }
-        .preorder-offer-box strong { display: block; font-size: 15px; color: #fde68a; margin-bottom: 4px; }
-        .preorder-offer-box p { font-size: 13px; color: #d4d4d8; }
-        .sp-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
-
-        /* МЕНЮ */
-        .menu-bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
-        .m-cats { display: flex; gap: 8px; flex-wrap: wrap; }
-        .m-cat { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
-        .m-cat.active { background: var(--ink); color: #000; border-color: var(--ink); }
-        .m-search { background: var(--panel); border: 1px solid var(--line); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-size: 14px; min-width: 250px; font-family: inherit; }
-
-        .dishes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-        .d-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: 0.22s; }
-        .d-card:hover { border-color: #3f3f48; transform: translateY(-3px); }
-        .d-img { aspect-ratio: 16/11; overflow: hidden; position: relative; background: #16161a; }
-        .d-img img { width: 100%; height: 100%; object-fit: cover; }
-        .d-tag { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.78); border: 1px solid rgba(255,255,255,0.12); color: var(--ink); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-        .d-body { padding: 16px 16px 8px; }
-        .d-body h3 { font-family: "Unbounded", sans-serif; font-size: 15px; line-height: 1.3; margin-bottom: 6px; }
-        .d-body p { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
-        .d-foot { padding: 12px 16px 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .d-price { font-family: "Unbounded", sans-serif; font-size: 16px; font-weight: 700; }
-        .d-add { background: var(--ink); color: #000; border: none; padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
-        .d-add:hover { background: var(--signal); }
-        .qty-ctrl { display: inline-flex; align-items: center; gap: 10px; background: #1a1a20; border: 1px solid var(--signal); border-radius: 999px; padding: 4px 10px; }
-        .qty-ctrl button { background: none; border: none; color: var(--signal); font-size: 16px; font-weight: 800; cursor: pointer; }
-        .qty-ctrl span { font-size: 13px; font-weight: 700; min-width: 14px; text-align: center; }
-
-        .split-2 { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; }
-        details.faq-row { border-bottom: 1px solid var(--line); padding: 18px 0; }
-        details.faq-row summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
-        details.faq-row summary::-webkit-details-marker { display: none; }
-        details.faq-row p { color: var(--muted); font-size: 14px; margin-top: 10px; }
-        .big-phone { font-family: "Unbounded", sans-serif; font-size: clamp(1.6rem, 4.5vw, 3.3rem); color: var(--ink); text-decoration: none; display: inline-block; margin: 10px 0 22px; }
-        .map-frame { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); height: 320px; }
-        .map-frame iframe { width: 100%; height: 100%; border: 0; }
-
-        .float-cart {
-            display: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-            width: calc(100% - 32px); max-width: 640px; z-index: 160;
-            background: rgba(18, 18, 22, 0.94); backdrop-filter: blur(18px);
-            border: 1px solid var(--signal); border-radius: 999px; padding: 10px 12px 10px 22px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.9); justify-content: space-between; align-items: center; gap: 12px;
+        .save-indicator {
+            font-size: 12px; font-weight: 700; color: var(--free);
+            padding: 5px 12px; border-radius: 999px; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.35);
         }
-        .float-cart.show { display: flex; }
 
-        .checkout-card { background: var(--panel); border: 1px solid #2e2e36; border-radius: 24px; padding: 26px; width: 100%; max-width: 520px; position: relative; max-height: 92vh; overflow-y: auto; }
-        .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
-        .m-mode { padding: 10px 6px; border-radius: 12px; border: 1px solid var(--line); background: #050507; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
-        .m-mode.active { background: var(--ink); color: #000; border-color: var(--ink); }
-        .cart-box { background: #060608; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; }
-        .c-line { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #18181d; }
-        .c-sum { display: flex; justify-content: space-between; padding-top: 10px; margin-top: 6px; border-top: 1px dashed #2c2c34; font-family: "Unbounded", sans-serif; font-size: 15px; color: var(--signal); }
-        .checkout-card input, .checkout-card select { width: 100%; padding: 12px 14px; margin-bottom: 10px; border-radius: 12px; border: 1px solid var(--line); background: #050507; color: var(--ink); font-size: 14px; font-family: inherit; }
-        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .ok-banner { display: none; margin-top: 12px; padding: 14px; border-radius: 12px; background: rgba(52,211,153,0.14); border: 1px solid rgba(52,211,153,0.4); color: #6ee7b7; text-align: center; font-size: 13px; font-weight: 600; }
-
-        .footer { padding: 28px 0; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; flex-wrap: wrap; gap: 12px; }
-        .staff-link {
-            display: inline-flex; align-items: center; gap: 6px;
-            border: 1px solid #2d2d36; background: #101014; color: var(--ink);
-            padding: 7px 14px; border-radius: 999px; text-decoration: none; font-size: 12px; font-weight: 700;
+        /* МОДАЛКА ТЕРМІНАЛУ ОФІЦІАНТА */
+        .pos-modal {
+            display: none; position: fixed; inset: 0; z-index: 300;
+            background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); padding: 14px; overflow-y: auto;
         }
-        .staff-link:hover { border-color: var(--signal); color: var(--signal); }
+        .pos-modal.open { display: flex; align-items: center; justify-content: center; }
+        .pos-window {
+            background: var(--panel); border: 1px solid #2e2e38; border-radius: 22px;
+            width: 100%; max-width: 1100px; min-height: 580px; max-height: 94vh;
+            display: grid; grid-template-columns: 1.35fr 0.95fr; overflow: hidden;
+        }
+        .pos-menu-side { padding: 18px; border-right: 1px solid var(--line); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .pos-check-side { padding: 18px; background: #09090c; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
 
-        @media (max-width: 1140px) { .dishes-grid { grid-template-columns: repeat(2, 1fr); } }
+        .pos-dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 9px; }
+        .p-dish {
+            background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+            text-align: left; color: var(--ink); cursor: pointer; font-family: inherit; transition: 0.15s;
+        }
+        .p-dish:hover { border-color: var(--signal); transform: translateY(-2px); }
+        .p-dish strong { display: block; font-size: 13px; line-height: 1.25; margin-bottom: 6px; }
+        .p-dish span { font-family: "Unbounded", sans-serif; font-size: 12px; color: var(--signal); }
+        .p-dish small { display: block; font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+
+        .check-list { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 10px 12px; min-height: 180px; max-height: 270px; overflow-y: auto; }
+        .chk-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid #1c1c24; font-size: 13px; }
+        .chk-row:last-child { border-bottom: none; }
+        .chk-qty { display: inline-flex; align-items: center; gap: 7px; background: #191922; border-radius: 999px; padding: 2px 8px; }
+        .chk-qty button { background: none; border: none; color: var(--signal); font-size: 15px; font-weight: 800; cursor: pointer; }
+
+        .note-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+        .n-chip { background: #16161e; border: 1px solid #2b2b36; color: #d4d4dc; padding: 4px 10px; border-radius: 999px; font-size: 11px; cursor: pointer; }
+        .n-chip:hover { border-color: var(--signal); color: var(--signal); }
+
+        /* БІГУНОК КУХНІ (80ММ) */
+        .runner-modal-box {
+            background: #fff; color: #000; border-radius: 16px; padding: 22px; width: 100%; max-width: 380px;
+            font-family: "Courier New", monospace; box-shadow: 0 25px 70px rgba(0,0,0,0.95);
+        }
+        .runner-station { border-top: 2px dashed #000; padding-top: 8px; margin-top: 10px; }
+        .runner-station h4 { font-size: 14px; background: #000; color: #fff; padding: 3px 8px; margin-bottom: 6px; }
+        .runner-line { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; padding: 3px 0; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .kpi-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+        .kpi-card span { color: var(--muted); font-size: 12px; display: block; margin-bottom: 6px; }
+        .kpi-card strong { font-family: "Unbounded", sans-serif; font-size: 24px; color: var(--signal); }
+
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+        .info-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+        table.data-tbl { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+        table.data-tbl th, table.data-tbl td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13px; }
+        table.data-tbl th { color: var(--muted); font-size: 11px; text-transform: uppercase; background: #09090c; }
+
         @media (max-width: 860px) {
-            .gooey-nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 145; background: rgba(20,20,26,0.92); }
-            body.has-cart .gooey-nav { bottom: 82px; }
-            body { padding-bottom: 145px; }
-            .hero-split, .split-2, .showcase-strip { grid-template-columns: 1fr; }
-            .hero-ctas { justify-content: flex-start; }
+            .pos-window { grid-template-columns: 1fr; max-height: 95vh; overflow-y: auto; }
+            .pos-menu-side { border-right: none; border-bottom: 1px solid var(--line); }
         }
-        @media (max-width: 600px) {
-            .dishes-grid, .sp-actions, .mode-tabs { grid-template-columns: 1fr; }
-            .m-search { width: 100%; }
-            .gooey-nav a { padding: 7px 11px; font-size: 12px; }
+        @media print {
+            body * { visibility: hidden; }
+            #runnerPrintArea, #runnerPrintArea * { visibility: visible; }
+            #runnerPrintArea { position: fixed; left: 0; top: 0; width: 78mm; box-shadow: none; }
+            .no-print { display: none !important; }
         }
     </style>
 </head>
 <body>
 
-    <div id="pre">
-        <div class="pre-word">
-            <span style="animation-delay:0ms">D</span><span style="animation-delay:55ms">O</span><span style="animation-delay:110ms">M</span><span style="animation-delay:165ms">I</span><span class="accent" style="animation-delay:220ms">N</span><span class="accent" style="animation-delay:275ms">O</span>
+    <!-- 1. ВХІД ЗА PIN-КОДОМ -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-box">
+            <span style="color:var(--signal); font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;">Кафе «Доміно» • Кодима</span>
+            <h1 class="display" style="font-size:24px; margin-top:6px;">Вхід у Staff POS</h1>
+            <p style="color:var(--muted); font-size:13px; margin-top:6px;">Введіть особистий PIN-код або оберіть акаунт нижче:</p>
+
+            <input type="password" id="pinInput" class="pin-input" maxlength="4" placeholder="••••" inputmode="numeric">
+            <button type="button" class="btn btn-amber" id="pinLoginBtn" style="width:100%; padding:12px;">Увійти в зміну →</button>
+            <p id="pinErr" style="color:#ef4444; font-size:12px; margin-top:8px; display:none;">Невірний PIN-код</p>
+
+            <div class="quick-roles" id="quickRolesBox"></div>
+            <a href="index.html" style="display:inline-block; margin-top:16px; color:var(--muted); font-size:12px; text-decoration:none;">← Повернутись на сайт для гостей</a>
         </div>
-        <div class="pre-track"><div class="pre-bar" id="preBar"></div></div>
-        <div class="pre-pct" id="prePct">0%</div>
     </div>
 
-    <canvas id="bgCanvas"></canvas>
+    <!-- 2. ШАПКА СИСТЕМИ -->
+    <header class="topbar">
+        <div class="tb-left">
+            <strong class="display" style="font-size:16px;">DOMINO <span style="color:var(--signal);">POS</span></strong>
+            <span class="role-badge" id="currentUserBadge">Назар • Офіціант</span>
+        </div>
 
-    <header class="header">
-        <div class="wrap header-row">
-            <a href="#top" class="brand"><i class="brand-bar"></i>DOMINO</a>
-            <nav class="gooey-nav" id="gooeyNav">
-                <div class="gooey-pill" id="gooeyPill"></div>
-                <a href="#top" class="active">Головна</a>
-                <a href="#seating">Карта залу</a>
-                <a href="#menu">Меню</a>
-                <a href="#contacts">Контакти</a>
-            </nav>
-            <button type="button" class="pill-btn pill-white" id="topOrderBtn" style="padding:9px 18px; font-size:13px;">
-                🛒 <span id="topCartLabel">Кошик / Бронь</span>
-            </button>
+        <div class="nav-tabs" id="navTabs">
+            <button type="button" class="n-tab active" data-pane="paneHall">🗺️ Зал & Каса</button>
+            <button type="button" class="n-tab" data-pane="paneRunners">🖨️ Бігунки кухні (<span id="runnersCount">0</span>)</button>
+            <button type="button" class="n-tab role-admin" data-pane="paneBookings">📅 Онлайн-броні</button>
+            <button type="button" class="n-tab role-admin" data-pane="paneEditor">📐 Конструктор столів</button>
+            <button type="button" class="n-tab role-owner" data-pane="paneOwner">👑 Власник & Персонал</button>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+            <a href="index.html" target="_blank" class="btn btn-ghost" style="text-decoration:none; font-size:12px;">🌐 Сайт гостей</a>
+            <button type="button" class="btn btn-ghost" id="logoutBtn" style="font-size:12px;">Вийти</button>
         </div>
     </header>
 
-    <section id="top" class="hero">
-        <div class="wrap">
-            <div class="kicker"><i class="kicker-dot"></i> м. Кодима, вул. Юзефа Любомирського, 74 • 09:00–21:45</div>
-            <h1>Кафе <span class="hl">Доміно</span> — смак,<br>мангал та бронь місця</h1>
-            <div class="hero-split">
-                <p class="hero-desc">
-                    Дивіться вільні та заброньовані столики в реальному часі, змінюйте масштаб карти залу та замовляйте гарячі страви прямо до хвилини вашого приходу.
-                </p>
-                <div class="hero-ctas">
-                    <a href="#seating" class="pill-btn pill-signal">🪑 Карта вільних столів</a>
-                    <a href="#menu" class="pill-btn pill-ghost">Дивитись меню</a>
-                </div>
+    <!-- ВКЛАДКА 1: ЖИВИЙ ЗАЛ & КАСА -->
+    <main class="view-pane active" id="paneHall">
+        <div class="pos-toolbar">
+            <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:13px; font-weight:700;">
+                <span>🟢 Вільні: <b id="stFree" style="color:var(--free);">0</b></span>
+                <span>🟠 Бронь: <b id="stRes" style="color:var(--reserved);">0</b></span>
+                <span>🔴 Зайняті: <b id="stOcc" style="color:var(--occupied);">0</b></span>
+                <button type="button" class="btn btn-amber role-admin" id="jumpToEditorBtn" style="padding:6px 13px;">
+                    📐 Додати / Видалити / Розставити столи
+                </button>
             </div>
-
-            <div class="showcase-strip">
-                <a href="#seating" class="sc-card">
-                    <div class="sc-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Жива карта посадок"></div>
-                    <div class="sc-meta"><strong>Жива карта посадок</strong><span>Вільні / Бронь онлайн →</span></div>
-                </a>
-                <a href="#menu" class="sc-card">
-                    <div class="sc-img"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80" alt="Мангал та стейки"></div>
-                    <div class="sc-meta"><strong>Мангал & Стейки</strong><span>Шашлик, Нью-Йорк, Люля →</span></div>
-                </a>
-                <a href="#menu" class="sc-card">
-                    <div class="sc-img"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=80" alt="Суші-шаурма та роли"></div>
-                    <div class="sc-meta"><strong>Суші-шаурма, Роли & Піца</strong><span>Передзамовлення / Доставка →</span></div>
-                </a>
+            <div class="zoom-bar">
+                <span style="font-size:12px; color:var(--muted);">Масштаб:</span>
+                <button type="button" class="btn btn-ghost" id="posZoomOut" style="padding:4px 10px;">−</button>
+                <strong id="posZoomVal" style="color:var(--signal); min-width:42px; text-align:center;">100%</strong>
+                <button type="button" class="btn btn-ghost" id="posZoomIn" style="padding:4px 10px;">+</button>
+                <button type="button" class="btn btn-ghost" id="posZoomFit" style="padding:4px 10px;">⛶ Вмістити</button>
             </div>
         </div>
-    </section>
 
-    <!-- КАРТА ПОСАДОК З ЖИВИМИ СТАТУСАМИ ТА ЗМІНОЮ РОЗМІРУ -->
-    <section id="seating" class="sec">
-        <div class="wrap">
-            <div class="sec-head">
-                <div>
-                    <span class="sec-tag">01 / Онлайн-хостес у реальному часі</span>
-                    <h2 class="sec-title">Карта посадок «Доміно»</h2>
-                </div>
-                <p class="sec-sub">Зелені столики — вільні для бронювання. Помаранчеві та червоні — вже заброньовані або зайняті гостями.</p>
-            </div>
-
-            <div class="frame-box">
-                <div class="frame-top">
-                    <div class="dots"><i></i><i></i><i></i></div>
-
-                    <div class="status-legend">
-                        <span class="leg-item"><i class="leg-dot" style="background:var(--free);"></i> Вільний (<b id="cntFree">0</b>)</span>
-                        <span class="leg-item"><i class="leg-dot" style="background:var(--reserved);"></i> Заброньовано (<b id="cntRes">0</b>)</span>
-                        <span class="leg-item"><i class="leg-dot" style="background:var(--occupied);"></i> Зайнято зараз (<b id="cntOcc">0</b>)</span>
-                    </div>
-
-                    <div class="zoom-controls">
-                        <button type="button" class="z-btn" id="zoomOutBtn">−</button>
-                        <span class="z-val" id="zoomLabel">100%</span>
-                        <button type="button" class="z-btn" id="zoomInBtn">+</button>
-                        <button type="button" class="z-btn" id="zoomFitBtn">⛶ Весь зал</button>
-                    </div>
-                </div>
-
-                <div class="map-filters-bar">
-                    <div class="f-group" id="mapFilters">
-                        <button type="button" class="f-chip active" data-f="all">Увесь зал</button>
-                        <button type="button" class="f-chip" data-f="free_only">🟢 Тільки вільні</button>
-                        <button type="button" class="f-chip" data-f="bar">Під баром</button>
-                        <button type="button" class="f-chip" data-f="6">Великі (6–7 ос.)</button>
-                        <button type="button" class="f-chip" data-f="kabinka">Зала «Кабінка»</button>
-                    </div>
-                    <span style="font-size:12px; color:var(--muted);">👆 Натисніть на зелений столик для 3D-огляду</span>
-                </div>
-
-                <div class="busy-toast" id="busyToast"></div>
-
-                <div class="plan-scroll" id="planScroll">
-                    <div class="zoom-holder" id="zoomHolder" style="width:1120px; height:610px;">
-                        <div class="cad-stage" id="cadStage">
-                            <svg class="cad-walls" viewBox="0 0 1120 610" fill="none">
-                                <path d="M 24 598 L 12 598 L 12 12 L 1108 12 L 1108 598 L 480 598" stroke="#34343d" stroke-width="3"/>
-                                <line x1="94" y1="598" x2="402" y2="598" stroke="#34343d" stroke-width="3"/>
-                                <line x1="406" y1="12" x2="406" y2="108" stroke="#454552" stroke-width="3"/>
-                                <line x1="714" y1="200" x2="714" y2="342" stroke="#454552" stroke-width="3.5"/>
-                                <path d="M 714 448 L 714 584 L 1092 584" stroke="#454552" stroke-width="3.5"/>
-                            </svg>
-
-                            <div class="z-bar">БАР</div>
-                            <div class="z-staff">Службове</div>
-                            <div class="z-kab-title">Кабінка</div>
-                            <div class="z-door z-door-main">🚪<br>Вхід</div>
-                            <div class="z-door z-door-terrace">🌿 Вхід<br>на терасу</div>
-
-                            <div id="tablesLayer"></div>
-                        </div>
-                    </div>
+        <div class="plan-wrap" id="posPlanWrap">
+            <div class="zoom-holder" id="posZoomHolder" style="width:1120px; height:610px;">
+                <div class="cad-stage" id="posStage">
+                    <svg class="cad-walls" viewBox="0 0 1120 610" fill="none">
+                        <path d="M 24 598 L 12 598 L 12 12 L 1108 12 L 1108 598 L 480 598" stroke="#34343d" stroke-width="3"/>
+                        <line x1="94" y1="598" x2="402" y2="598" stroke="#34343d" stroke-width="3"/>
+                        <line x1="406" y1="12" x2="406" y2="108" stroke="#454552" stroke-width="3"/>
+                        <line x1="714" y1="200" x2="714" y2="342" stroke="#454552" stroke-width="3.5"/>
+                        <path d="M 714 448 L 714 584 L 1092 584" stroke="#454552" stroke-width="3.5"/>
+                    </svg>
+                    <div class="z-bar">БАР</div>
+                    <div class="z-staff">Службове</div>
+                    <div class="z-kab-title">Кабінка</div>
+                    <div class="z-door z-door-main">🚪<br>Вхід</div>
+                    <div class="z-door z-door-terrace">🌿 Тераса</div>
+                    <div id="posTablesLayer"></div>
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- МЕНЮ -->
-    <section id="menu" class="sec">
-        <div class="wrap">
-            <div class="sec-head">
-                <div>
-                    <span class="sec-tag">02 / Гастрономія & Poster POS</span>
-                    <h2 class="sec-title">Меню з фото та цінами</h2>
-                </div>
-                <p class="sec-sub">Додавайте страви для попереднього сервірування вашого столика на точний час або замовляйте доставку додому.</p>
-            </div>
-
-            <div class="active-preorder-bar" id="preorderBanner">
-                <div>
-                    <strong style="color:#fde68a; font-size:15px;" id="preorderBannerTitle">🪑 Ви формуєте передзамовлення на Стіл №1</strong>
-                    <span style="display:block; font-size:13px; color:var(--muted);">Оберіть страви нижче — ми приготуємо й подамо їх гарячими до вашого приходу!</span>
-                </div>
-                <button type="button" class="pill-btn pill-signal" id="finishPreorderBtn" style="padding:9px 18px; font-size:13px;">Перейти до підтвердження →</button>
-            </div>
-
-            <div class="menu-bar">
-                <div class="m-cats" id="menuCats">
-                    <button type="button" class="m-cat active" data-c="all">Усі страви</button>
-                    <button type="button" class="m-cat" data-c="grill">🔥 Мангал & Стейки</button>
-                    <button type="button" class="m-cat" data-c="sushi">🍣 Суші & Суші-шаурма</button>
-                    <button type="button" class="m-cat" data-c="sets">🍱 Великі Сети</button>
-                    <button type="button" class="m-cat" data-c="pizza">🍕 Піца & Пінерлі</button>
-                </div>
-                <input type="search" id="dishSearch" class="m-search" placeholder="🔍 Пошук у меню...">
-            </div>
-
-            <div class="dishes-grid" id="dishesGrid"></div>
+    <!-- ВКЛАДКА 2: СТРІЧКА БІГУНКІВ КУХНІ -->
+    <section class="view-pane" id="paneRunners">
+        <div style="margin-bottom:16px;">
+            <h2 class="display" style="font-size:20px;">🖨️ Активні бігунки по цехах (Кухня / Мангал / Суші / Бар)</h2>
+            <p style="color:var(--muted); font-size:13px;">Кожне пробите офіціантом замовлення автоматично летить у Poster POS та ділиться на зустрічки по цехах.</p>
         </div>
+        <div class="card-grid" id="runnersGrid"></div>
     </section>
 
-    <section id="contacts" class="sec">
-        <div class="wrap split-2">
+    <!-- ВКЛАДКА 3: ОНЛАЙН-БРОНІ З САЙТУ -->
+    <section class="view-pane" id="paneBookings">
+        <h2 class="display" style="font-size:20px; margin-bottom:14px;">📅 Замовлення та бронювання з клієнтського сайту</h2>
+        <div class="card-grid" id="bookingsGrid"></div>
+    </section>
+
+    <!-- ВКЛАДКА 4: ПОВНИЙ КОНСТРУКТОР СТОЛІВ (АДМІН + ВЛАСНИК) -->
+    <section class="view-pane" id="paneEditor">
+        <div class="pos-toolbar">
             <div>
-                <span class="sec-tag">03 / Локація та Часті питання</span>
-                <h2 class="sec-title" style="margin-bottom:14px;">Чекаємо в «Доміно»</h2>
-                <p style="color:var(--muted); margin-bottom:8px;">м. Кодима, вул. Юзефа Любомирського, 74 • Щодня 09:00–21:45</p>
-                <a href="tel:+380680744225" class="big-phone">068 074-42-25</a>
-
-                <div>
-                    <details class="faq-row" open>
-                        <summary>Як працює жива бронь та передзамовлення? <span>+</span></summary>
-                        <p>Зелені столи на карті вільні прямо зараз. Щойно ви бронюєте стіл, він стає помаранчевим із позначкою часу, а ваше замовлення надходить адміністратору та на касу Poster.</p>
-                    </details>
-                    <details class="faq-row">
-                        <summary>Чи можна замовити доставку додому? <span>+</span></summary>
-                        <p>Так, додайте страви у кошик і перемкніть вкладку на «🛵 Доставка» або «🥡 Самовивіз».</p>
-                    </details>
-                </div>
+                <strong class="display" style="font-size:15px; color:var(--signal);">📐 Конструктор залу (Додавання, видалення та розстановка столів)</strong>
+                <span style="display:block; font-size:12px; color:var(--muted);">Перетягуйте будь-який стіл мишкою або пальцем • Тягніть за кутик <b>↘</b> щоб змінити розмір • Натисніть <b>✕</b> на столі щоб видалити.</span>
             </div>
-            <div>
-                <div class="map-frame">
-                    <iframe src="https://maps.google.com/maps?q=%D0%9A%D0%BE%D0%B4%D0%B8%D0%BC%D0%B0,+%D0%B2%D1%83%D0%BB.+%D0%AE%D0%B7%D0%B5%D1%84%D0%B0+%D0%9B%D1%8E%D0%B1%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE,+74&z=16&output=embed" loading="lazy" title="Карта Кафе Доміно Кодима"></iframe>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span class="save-indicator" id="saveStatusBadge">✓ Синхронізовано з сайтом</span>
+                <button type="button" class="btn btn-ghost" id="undoDeleteBtn" style="display:none;">↩ Скасувати видалення</button>
+                <button type="button" class="btn btn-ghost" id="resetDefaultBtn">↺ Скинути до 15 столів</button>
+                <button type="button" class="btn btn-amber" id="saveLayoutBtn">💾 Зберегти посадку</button>
+            </div>
+        </div>
+
+        <!-- Панель миттєвого додавання нових столів -->
+        <div class="add-templates-bar">
+            <div class="tpl-btns">
+                <strong style="font-size:12px; color:var(--signal); margin-right:4px;">➕ Додати новий стіл:</strong>
+                <button type="button" class="btn btn-ghost" data-addtpl="2">+ На 2 ос.</button>
+                <button type="button" class="btn btn-ghost" data-addtpl="4">+ На 4 ос.</button>
+                <button type="button" class="btn btn-ghost" data-addtpl="5">+ На 4–5 ос.</button>
+                <button type="button" class="btn btn-ghost" data-addtpl="7">+ Великий 6–7 ос.</button>
+                <button type="button" class="btn btn-ghost" data-addtpl="9">+ Банкет 8–10 ос.</button>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <label style="font-size:12px; color:var(--muted); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                    <input type="checkbox" id="snapGridChk" checked> 🧲 Рівна сітка
+                </label>
+                <button type="button" class="btn btn-ghost" id="dupTableBtn">⧉ Дублювати стіл</button>
+                <button type="button" class="btn btn-red" id="delTableBtn">🗑 Видалити вибраний</button>
+            </div>
+        </div>
+
+        <!-- Точне налаштування вибраного столу -->
+        <div class="editor-panel" id="editorControls">
+            <div class="ed-field">
+                <label>Назва столу</label>
+                <input type="text" id="edNum">
+            </div>
+            <div class="ed-field">
+                <label>Зона залу</label>
+                <select id="edZoneGroup">
+                    <option value="bar|Під баром">Під баром</option>
+                    <option value="main45|Основний зал">Основний зал / Тераса</option>
+                    <option value="6|Центр залу">Центр залу (Великі)</option>
+                    <option value="kabinka|Зала «Кабінка»">Зала «Кабінка»</option>
+                </select>
+            </div>
+            <div class="ed-field">
+                <label>Ширина (px): <b id="edWVal">52</b></label>
+                <input type="range" id="edSurfW" min="36" max="150" value="52">
+            </div>
+            <div class="ed-field">
+                <label>Висота (px): <b id="edHVal">72</b></label>
+                <input type="range" id="edSurfH" min="42" max="180" value="72">
+            </div>
+            <div class="ed-field">
+                <label>Посадочних місць</label>
+                <select id="edSeats">
+                    <option value="2|2 ос.">2 ос.</option>
+                    <option value="4|4 ос.">4 ос.</option>
+                    <option value="5|4–5 ос.">4–5 ос.</option>
+                    <option value="7|6–7 ос.">6–7 ос.</option>
+                    <option value="9|8–10 ос.">8–10 ос. (Банкет)</option>
+                </select>
+            </div>
+            <div class="ed-field">
+                <label>Орієнтація</label>
+                <select id="edOrient">
+                    <option value="vert">↕ Вертикально</option>
+                    <option value="horiz">↔ Горизонтально</option>
+                </select>
+            </div>
+            <div class="ed-field">
+                <label>Крайній стілець</label>
+                <select id="edEndPos">
+                    <option value="">Немає (парні)</option>
+                    <option value="top">Зверху (до центру)</option>
+                    <option value="bottom">Знизу (до центру)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="pos-toolbar" style="padding:8px 14px; margin-bottom:10px;">
+            <span style="font-size:12px; color:var(--muted);">Усього столів у залі: <b id="edTotalCount" style="color:var(--ink);">15</b></span>
+            <div class="zoom-bar">
+                <span style="font-size:12px; color:var(--muted);">Масштаб редактора:</span>
+                <button type="button" class="btn btn-ghost" id="edZoomOut" style="padding:3px 9px;">−</button>
+                <strong id="edZoomVal" style="color:var(--signal); min-width:42px; text-align:center;">100%</strong>
+                <button type="button" class="btn btn-ghost" id="edZoomIn" style="padding:3px 9px;">+</button>
+                <button type="button" class="btn btn-ghost" id="edZoomFit" style="padding:3px 9px;">⛶ Вмістити</button>
+            </div>
+        </div>
+
+        <div class="plan-wrap" id="edPlanWrap">
+            <div class="zoom-holder" id="edZoomHolder" style="width:1120px; height:610px;">
+                <div class="cad-stage" id="editorStage">
+                    <svg class="cad-walls" viewBox="0 0 1120 610" fill="none">
+                        <path d="M 24 598 L 12 598 L 12 12 L 1108 12 L 1108 598 L 480 598" stroke="#34343d" stroke-width="3"/>
+                        <line x1="94" y1="598" x2="402" y2="598" stroke="#34343d" stroke-width="3"/>
+                        <line x1="406" y1="12" x2="406" y2="108" stroke="#454552" stroke-width="3"/>
+                        <line x1="714" y1="200" x2="714" y2="342" stroke="#454552" stroke-width="3.5"/>
+                        <path d="M 714 448 L 714 584 L 1092 584" stroke="#454552" stroke-width="3.5"/>
+                    </svg>
+                    <div class="z-bar">БАР</div>
+                    <div class="z-staff">Службове</div>
+                    <div class="z-kab-title">Кабінка</div>
+                    <div class="z-door z-door-main">🚪<br>Вхід</div>
+                    <div class="z-door z-door-terrace">🌿 Тераса</div>
+                    <div id="editorTablesLayer"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="wrap footer">
-        <span>© 2026 Кафе «ДОМІНО» • м. Кодима</span>
-        <div style="display:flex; gap:14px; align-items:center;">
-            <a href="staff.html" class="staff-link">👨‍🍳 Вхід для персоналу (POS / Адмін / Власник)</a>
-            <a href="#top" style="color:var(--ink); text-decoration:none;">Наверх ↑</a>
+    <!-- ВКЛАДКА 5: КАБІНЕТ ВЛАСНИКА -->
+    <section class="view-pane" id="paneOwner">
+        <div class="kpi-grid">
+            <div class="kpi-card"><span>💰 Закрита каса за сьогодні</span><strong id="kpiClosed">0 ₴</strong></div>
+            <div class="kpi-card"><span>🔥 Відкриті столи в залі зараз</span><strong id="kpiOpen">0 ₴</strong></div>
+            <div class="kpi-card"><span>🧾 Кількість закритих чеків</span><strong id="kpiCount">0</strong></div>
+            <div class="kpi-card"><span>📊 Середній чек</span><strong id="kpiAvg">0 ₴</strong></div>
         </div>
-    </footer>
 
-    <div class="float-cart" id="floatCart">
-        <div>
-            <strong id="floatCartText" style="color:var(--ink); font-size:15px;">0 страв • 0 грн</strong>
-            <span id="floatCartSub" style="display:block; font-size:12px; color:var(--signal);">Передзамовлення на стіл або доставка</span>
-        </div>
-        <button type="button" class="pill-btn pill-signal" id="floatCheckoutBtn" style="padding:10px 20px;">Оформити →</button>
-    </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:18px;">
+            <div>
+                <h3 class="display" style="font-size:16px; margin-bottom:10px;">👨‍🍳 Виручка по офіціантах (Фіциках)</h3>
+                <table class="data-tbl">
+                    <thead><tr><th>Офіціант</th><th>Закрито чеків</th><th>Активні столи</th><th>Сума каси</th></tr></thead>
+                    <tbody id="waiterStatsBody"></tbody>
+                </table>
 
-    <!-- МОДАЛКА 3D-ОГЛЯДУ МІСЦЯ -->
-    <div class="overlay" id="seatPreviewModal">
-        <div class="seat-preview-card">
-            <div class="sp-visual">
-                <img id="spPhoto" class="sp-photo" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Зона посадки">
-                <div class="sp-gradient"></div>
-                <span class="sp-zone-pill" id="spZonePill">Основний зал</span>
-                <button type="button" class="sp-close" id="spCloseBtn">✕</button>
-                <div class="sp-3d-stage" id="sp3dStage"></div>
-            </div>
-            <div class="sp-body">
-                <h3 class="sp-title" id="spTitle">Стіл №1</h3>
-                <p class="sp-desc" id="spDesc"></p>
-                <div class="sp-perks" id="spPerks"></div>
-                <div class="preorder-offer-box">
-                    <strong>🍽️ Бажаєте зробити передзамовлення страв на цей столик?</strong>
-                    <p>Оберіть шашлик, піцу або роли зараз — і ми накриємо ваш стіл гарячими стравами точно до хвилини вашого приходу!</p>
-                </div>
-                <div class="sp-actions">
-                    <button type="button" class="pill-btn pill-signal" id="spGoPreorderBtn">🍣 Так, обрати страви на стіл</button>
-                    <button type="button" class="pill-btn pill-ghost" id="spBookOnlyBtn">🪑 Тільки бронь столу</button>
+                <div class="info-card" style="margin-top:16px; border-color:rgba(245,158,11,0.4);">
+                    <strong style="color:var(--signal); display:block; margin-bottom:6px;">🔌 Зв'язок із Poster POS та принтерами бігунків</strong>
+                    <p style="font-size:12.5px; color:var(--muted); line-height:1.55;">
+                        Статус токена Poster: <b id="posterTokenStatus" style="color:#fde68a;">Перевірка...</b><br>
+                        Щоб бігунки автоматично вилітали з термопринтерів на кухні «Доміно»: додайте <code>POSTER_API_TOKEN</code> у Vercel та увімкніть у Poster <i>«Автоприйом онлайн-замовлень»</i>.
+                    </p>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- МОДАЛКА ОФОРМЛЕННЯ -->
-    <div class="overlay" id="checkoutModal">
-        <div class="checkout-card">
-            <button type="button" class="sp-close" id="closeCheckoutBtn" style="top:16px; right:16px;">✕</button>
-            <span class="sec-tag" style="margin-bottom:4px;">Підтвердження</span>
-            <h3 class="display" style="font-size:22px;">Ваше замовлення</h3>
+            <div>
+                <h3 class="display" style="font-size:16px; margin-bottom:10px;">🔑 Акаунти та PIN-коди персоналу</h3>
+                <table class="data-tbl" style="margin-bottom:12px;">
+                    <thead><tr><th>Ім'я</th><th>Роль</th><th>PIN</th><th></th></tr></thead>
+                    <tbody id="staffListBody"></tbody>
+                </table>
 
-            <div class="mode-tabs">
-                <button type="button" class="m-mode active" data-m="table">🪑 За столик</button>
-                <button type="button" class="m-mode" data-m="delivery">🛵 Доставка</button>
-                <button type="button" class="m-mode" data-m="pickup">🥡 Самовивіз</button>
-            </div>
-
-            <div class="cart-box" id="checkoutCartBox" style="display:none;">
-                <div id="checkoutLines"></div>
-                <div class="c-sum"><span>Разом:</span><span id="checkoutTotal">0 грн</span></div>
-            </div>
-
-            <form id="finalOrderForm">
-                <div id="fieldsTable">
-                    <div style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.4); border-radius:12px; padding:10px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; font-size:13px;">
-                        <strong id="finalTableLabel" style="color:#fde68a;">🪑 Стіл №1</strong>
-                        <a href="#seating" id="rePickTable" style="color:var(--ink); font-size:12px;">Змінити</a>
-                    </div>
-                    <div class="row-2">
-                        <input type="date" id="oDate">
-                        <input type="time" id="oTime" value="19:00">
-                    </div>
-                    <select id="oGuests">
-                        <option value="2–4 гості">👥 2–4 гості</option>
-                        <option value="4–5 гостей">👥 4–5 гостей</option>
-                        <option value="6–7 гостей">👥 6–7 гостей</option>
-                        <option value="Компанія 8+ гостей">🎉 Компанія 8+ гостей</option>
+                <form id="addStaffForm" class="info-card" style="display:grid; grid-template-columns: 1fr 1fr 90px auto; gap:8px; align-items:center;">
+                    <input type="text" id="newStaffName" placeholder="Ім'я" required style="padding:8px; border-radius:8px; border:1px solid var(--line); background:#050507; color:#fff;">
+                    <select id="newStaffRole" style="padding:8px; border-radius:8px; border:1px solid var(--line); background:#050507; color:#fff;">
+                        <option value="waiter">Офіціант (Фіцик)</option>
+                        <option value="admin">Адміністратор</option>
+                        <option value="owner">Власник</option>
                     </select>
+                    <input type="text" id="newStaffPin" placeholder="PIN 4 цифри" maxlength="4" required style="padding:8px; border-radius:8px; border:1px solid var(--line); background:#050507; color:#fff;">
+                    <button type="submit" class="btn btn-amber">+ Додати</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- МОДАЛКА ТЕРМІНАЛУ СТОЛУ -->
+    <div class="pos-modal" id="tableTerminalModal">
+        <div class="pos-window">
+            <div class="pos-menu-side">
+                <div class="nav-tabs" id="posMenuCats">
+                    <button type="button" class="n-tab active" data-c="all">Усе</button>
+                    <button type="button" class="n-tab" data-c="grill">🔥 Мангал</button>
+                    <button type="button" class="n-tab" data-c="sushi">🍣 Суші</button>
+                    <button type="button" class="n-tab" data-c="sets">🍱 Сети</button>
+                    <button type="button" class="n-tab" data-c="pizza">🍕 Піца</button>
+                    <button type="button" class="n-tab" data-c="bar">🍸 Бар</button>
+                </div>
+                <div class="pos-dishes" id="posDishesGrid"></div>
+            </div>
+
+            <div class="pos-check-side">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <div>
+                            <h3 class="display" style="font-size:18px;" id="termTableTitle">Стіл №1</h3>
+                            <span style="font-size:12px; color:var(--muted);" id="termTableMeta">Під баром • 4 ос.</span>
+                        </div>
+                        <button type="button" class="btn btn-ghost" id="closeTermBtn">✕</button>
+                    </div>
+
+                    <div style="background:#13131a; border:1px solid var(--line); border-radius:12px; padding:9px 12px; margin-bottom:10px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                        <span style="font-size:11.5px; color:var(--muted);">Бронь:</span>
+                        <input type="time" id="resTimeInput" value="19:00" style="background:#060608; color:#fff; border:1px solid #2e2e38; border-radius:8px; padding:4px 8px; font-size:12px;">
+                        <input type="text" id="resNameInput" placeholder="Ім'я гостя" style="background:#060608; color:#fff; border:1px solid #2e2e38; border-radius:8px; padding:4px 8px; font-size:12px; width:110px;">
+                        <button type="button" class="btn btn-ghost" id="setResBtn" style="padding:5px 10px; font-size:11.5px; color:#fdba74;">🔒 Бронь</button>
+                        <button type="button" class="btn btn-ghost" id="setFreeBtn" style="padding:5px 10px; font-size:11.5px; color:var(--free);">🟢 Звільнити</button>
+                    </div>
+
+                    <div class="check-list" id="termCheckList"></div>
+
+                    <div style="margin-top:10px;">
+                        <span style="font-size:11px; color:var(--muted);">Коментар на бігунок кухні:</span>
+                        <div class="note-chips">
+                            <span class="n-chip" data-note="Без цибулі">Без цибулі</span>
+                            <span class="n-chip" data-note="Прожарка Medium">Medium</span>
+                            <span class="n-chip" data-note="Подати все разом">Подати разом</span>
+                            <span class="n-chip" data-note="Напої одразу">Напої одразу</span>
+                        </div>
+                        <input type="text" id="termNoteInput" placeholder="Коментар для кухаря / бармена..." style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#050507; color:#fff; font-size:13px;">
+                    </div>
                 </div>
 
-                <div id="fieldsDelivery" style="display:none;">
-                    <input type="text" id="oAddress" placeholder="Адреса доставки у м. Кодима (вулиця, будинок)">
-                    <input type="time" id="oDelTime" value="19:00">
-                </div>
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px dashed #2e2e38; margin-bottom:8px;">
+                        <span style="color:var(--muted);">Сума по столу:</span>
+                        <strong class="display" style="font-size:20px; color:var(--signal);" id="termTotalSum">0 ₴</strong>
+                    </div>
 
-                <input type="text" id="oName" placeholder="Ваше ім'я" required>
-                <input type="tel" id="oPhone" placeholder="Телефон (+380...)" required>
-                <input type="text" id="oComment" placeholder="Побажання до замовлення (необов'язково)">
+                    <button type="button" class="btn btn-amber" id="punchPosterBtn" style="width:100%; padding:13px; font-size:14px; margin-bottom:8px;">
+                        🔥 ПРОБИТИ В POSTER → БІГУНОК НА КУХНЮ
+                    </button>
 
-                <button type="submit" class="pill-btn pill-signal" id="finalSubmitBtn" style="width:100%; margin-top:4px;">Підтвердити та відправити</button>
-                <div class="ok-banner" id="finalOkBanner">
-                    ✅ Готово! Столик закріплено за вами на карті, замовлення передано в «Доміно»!
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+                        <button type="button" class="btn btn-green" id="payCardBtn">💳 Оплата Картка</button>
+                        <button type="button" class="btn btn-ghost" id="payCashBtn" style="border-color:var(--free); color:var(--free);">💵 Оплата Готівка</button>
+                    </div>
                 </div>
-            </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА БІГУНКА КУХНІ -->
+    <div class="pos-modal" id="runnerModal">
+        <div>
+            <div class="runner-modal-box" id="runnerPrintArea"></div>
+            <div class="no-print" style="display:flex; gap:8px; margin-top:12px; justify-content:center;">
+                <button type="button" class="btn btn-amber" onclick="window.print()">🖨️ Друкувати бігунок (80мм)</button>
+                <button type="button" class="btn btn-ghost" id="closeRunnerModal">Готово</button>
+            </div>
         </div>
     </div>
 
     <script>
-        /* PRELOADER */
-        (function () {
-            const pre = document.getElementById("pre"), bar = document.getElementById("preBar"), pct = document.getElementById("prePct");
-            let p = 0;
-            const iv = setInterval(() => {
-                p = Math.min(100, p + Math.floor(Math.random() * 20) + 10);
-                bar.style.width = p + "%"; pct.textContent = p + "%";
-                if (p >= 100) { clearInterval(iv); setTimeout(() => pre.classList.add("done"), 160); }
-            }, 40);
-            setTimeout(() => pre.classList.add("done"), 1400);
-        })();
-
-        /* CANVAS GLOW */
-        (function () {
-            const c = document.getElementById("bgCanvas"), ctx = c.getContext("2d");
-            let w, h;
-            function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
-            resize(); window.addEventListener("resize", resize);
-            const orbs = Array.from({ length: 4 }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h, r: 130 + i * 35, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3 }));
-            (function tick() {
-                ctx.clearRect(0, 0, w, h);
-                orbs.forEach((o) => {
-                    o.x += o.vx; o.y += o.vy;
-                    if (o.x < 0 || o.x > w) o.vx *= -1;
-                    if (o.y < 0 || o.y > h) o.vy *= -1;
-                    const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
-                    g.addColorStop(0, "rgba(245, 158, 11, 0.08)"); g.addColorStop(1, "rgba(245, 158, 11, 0)");
-                    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
-                });
-                requestAnimationFrame(tick);
-            })();
-        })();
-
-        /* GOOEY NAV */
-        const navEl = document.getElementById("gooeyNav"), pillEl = document.getElementById("gooeyPill"), navLinks = navEl.querySelectorAll("a");
-        function movePill(el) { pillEl.style.width = el.offsetWidth + "px"; pillEl.style.transform = `translateX(${el.offsetLeft - 5}px)`; }
-        window.addEventListener("load", () => movePill(navEl.querySelector("a.active")));
-        window.addEventListener("resize", () => movePill(navEl.querySelector("a.active")));
-        navLinks.forEach((link) => {
-            link.addEventListener("mouseenter", () => movePill(link));
-            link.addEventListener("click", () => { navLinks.forEach((l) => l.classList.remove("active")); link.classList.add("active"); movePill(link); });
-        });
-        navEl.addEventListener("mouseleave", () => movePill(navEl.querySelector("a.active")));
-        document.getElementById("oDate").valueAsDate = new Date();
-
-        /* === МАСШТАБУВАННЯ (ЗМІНА РОЗМІРУ КАРТИ ЗАЛУ) === */
-        let currentZoom = 1;
-        function applyZoom(z) {
-            currentZoom = Math.min(1.35, Math.max(0.32, Number(z.toFixed(2))));
-            document.getElementById("cadStage").style.transform = `scale(${currentZoom})`;
-            document.getElementById("zoomHolder").style.width = Math.round(1120 * currentZoom) + "px";
-            document.getElementById("zoomHolder").style.height = Math.round(610 * currentZoom) + "px";
-            document.getElementById("zoomLabel").textContent = Math.round(currentZoom * 100) + "%";
-        }
-        document.getElementById("zoomInBtn").addEventListener("click", () => applyZoom(currentZoom + 0.12));
-        document.getElementById("zoomOutBtn").addEventListener("click", () => applyZoom(currentZoom - 0.12));
-        document.getElementById("zoomFitBtn").addEventListener("click", () => {
-            const avail = document.getElementById("planScroll").clientWidth - 36;
-            applyZoom(avail < 1120 ? avail / 1120 : 1);
-        });
-
-        /* === ЖИВІ ДАНІ СТОЛІВ (СИНХРОНІЗАЦІЯ З ДОДАТКОМ ОФІЦІАНТІВ ТА АДМІНА) === */
         const STORAGE_KEY = "domino_erp_state_v5";
         const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("domino_erp_sync") : null;
 
-        const ZONE_INFO = {
-            bar: { photo: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80", desc: "Зручне місце поруч із барною стійкою в основному залі. Швидка подача коктейлів, кави та гарячих страв.", perks: ["🍸 Поруч із баром", "⚡ Швидка подача"] },
-            main45: { photo: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80", desc: "Простора лінія основного залу поруч із виходом на літню терасу. Крайній стілець повернений до центру залу.", perks: ["🌿 Поруч із терасою", "✨ Просторий прохід"] },
-            "6": { photo: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80", desc: "Великий центральний стіл для компанії друзів, сімейної вечері або святкування Дня народження.", perks: ["🥂 Для великої компанії", "🎂 Ідеально для свята"] },
-            kabinka: { photo: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80", desc: "Відокремлена затишна зала «Кабінка» за перегородкою. Тиха приватна атмосфера.", perks: ["🛋️ Відокремлена «Кабінка»", "🤫 Затишно та приватно"] }
-        };
-
-        let TABLES = [
-            { id: "t1", num: "Стіл №1", zone: "Під баром", cap: "4 ос.", seatsCount: 4, orient: "vert", endPos: null, group: "bar", x: 54, y: 112, w: 120, h: 108, surfW: 52, surfH: 72, status: "free", resTime: "" },
-            { id: "t2", num: "Стіл №2", zone: "Під баром", cap: "4 ос.", seatsCount: 4, orient: "vert", endPos: null, group: "bar", x: 218, y: 112, w: 120, h: 108, surfW: 52, surfH: 72, status: "reserved", resTime: "19:00" },
-            { id: "t3", num: "Стіл №3", zone: "Біля входу", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 102, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "" },
-            { id: "t4", num: "Стіл №4", zone: "Основний зал", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 202, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "" },
-            { id: "t5", num: "Стіл №5", zone: "Біля тераси", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 302, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "" },
-            { id: "t6", num: "Стіл №6", zone: "Центр залу (верх)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "bottom", group: "6", x: 444, y: 26, w: 112, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "" },
-            { id: "t7", num: "Стіл №7", zone: "Центр залу (верх)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "bottom", group: "6", x: 576, y: 26, w: 112, h: 164, surfW: 54, surfH: 100, status: "occupied", resTime: "" },
-            { id: "t8", num: "Стіл №8", zone: "Центр (біля тераси)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "top", group: "6", x: 490, y: 418, w: 104, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "" },
-            { id: "t9", num: "Стіл №9", zone: "Центр (біля Кабінки)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "top", group: "6", x: 602, y: 418, w: 104, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "" },
-            { id: "t10", num: "Стіл №10", zone: "Зала «Кабінка» (верх)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 738, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "" },
-            { id: "t11", num: "Стіл №11", zone: "Зала «Кабінка» (верх)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 858, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "reserved", resTime: "20:00" },
-            { id: "t12", num: "Стіл №12", zone: "Зала «Кабінка» (верх)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 978, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "" },
-            { id: "t13", num: "Стіл №13", zone: "Зала «Кабінка» (низ)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 738, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "" },
-            { id: "t14", num: "Стіл №14", zone: "Зала «Кабінка» (низ)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 858, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "" },
-            { id: "t15", num: "Стіл №15", zone: "Зала «Кабінка» (низ)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 978, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "" }
+        const BASE_15_TABLES = [
+            { id: "t1", num: "Стіл №1", zone: "Під баром", cap: "4 ос.", seatsCount: 4, orient: "vert", endPos: null, group: "bar", x: 54, y: 112, w: 120, h: 108, surfW: 52, surfH: 72, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t2", num: "Стіл №2", zone: "Під баром", cap: "4 ос.", seatsCount: 4, orient: "vert", endPos: null, group: "bar", x: 218, y: 112, w: 120, h: 108, surfW: 52, surfH: 72, status: "reserved", resTime: "19:00", resName: "Олександр", waiter: "", orderItems: [] },
+            { id: "t3", num: "Стіл №3", zone: "Біля входу", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 102, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t4", num: "Стіл №4", zone: "Основний зал", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 202, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t5", num: "Стіл №5", zone: "Біля входу на терасу", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 302, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t6", num: "Стіл №6", zone: "Центр залу (верх)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "bottom", group: "6", x: 444, y: 26, w: 112, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t7", num: "Стіл №7", zone: "Центр залу (верх)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "bottom", group: "6", x: 576, y: 26, w: 112, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t8", num: "Стіл №8", zone: "Центр (біля тераси)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "top", group: "6", x: 490, y: 418, w: 104, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t9", num: "Стіл №9", zone: "Центр (біля Кабінки)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "top", group: "6", x: 602, y: 418, w: 104, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t10", num: "Стіл №10", zone: "Зала «Кабінка» (верх)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 738, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t11", num: "Стіл №11", zone: "Зала «Кабінка» (верх)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 858, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "reserved", resTime: "20:00", resName: "Марина", waiter: "", orderItems: [] },
+            { id: "t12", num: "Стіл №12", zone: "Зала «Кабінка» (верх)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 978, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t13", num: "Стіл №13", zone: "Зала «Кабінка» (низ)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 738, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t14", num: "Стіл №14", zone: "Зала «Кабінка» (низ)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 858, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
+            { id: "t15", num: "Стіл №15", zone: "Зала «Кабінка» (низ)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 978, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] }
         ];
 
-        let selectedTable = TABLES[0];
-        let mapFilter = "all";
+        const POS_MENU = [
+            { id: "d1", cat: "grill", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Шашлик свинячий", price: 380 },
+            { id: "d2", cat: "grill", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Шашлик курячий (270г)", price: 300 },
+            { id: "d3", cat: "grill", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Стейк «Нью-Йорк»", price: 680 },
+            { id: "d4", cat: "grill", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Люля-кебаб фірмовий", price: 260 },
+            { id: "d5", cat: "grill", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Шашлик із лосося", price: 700 },
+            { id: "d6", cat: "sets", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Великий Гриль-Сет", price: 1300 },
+            { id: "d7", cat: "sushi", station: "🍣 СУШІ-ЦЕХ", title: "Суші-шаурма з лососем", price: 260 },
+            { id: "d8", cat: "sushi", station: "🍣 СУШІ-ЦЕХ", title: "Суші-шаурма «Чікен»", price: 250 },
+            { id: "d9", cat: "sushi", station: "🍣 СУШІ-ЦЕХ", title: "Філадельфія Темпура", price: 270 },
+            { id: "d10", cat: "sushi", station: "🍣 СУШІ-ЦЕХ", title: "Рол Чеддер з креветкою", price: 240 },
+            { id: "d11", cat: "sets", station: "🍣 СУШІ-ЦЕХ", title: "Сет «Дубайський»", price: 1050 },
+            { id: "d12", cat: "sets", station: "🍣 СУШІ-ЦЕХ", title: "Сет «Сирний»", price: 1030 },
+            { id: "d13", cat: "pizza", station: "🍕 ПІЦЕРІЯ", title: "Піца «Чотири м'яса»", price: 260 },
+            { id: "d14", cat: "pizza", station: "🍕 ПІЦЕРІЯ", title: "Піца «Бургер»", price: 250 },
+            { id: "d15", cat: "pizza", station: "🍕 ПІЦЕРІЯ", title: "Пінерлі курка-гриби", price: 170 },
+            { id: "d16", cat: "pizza", station: "🍕 ПІЦЕРІЯ", title: "Пінерлі Грецька", price: 150 },
+            { id: "b1", cat: "bar", station: "🍸 БАР", title: "Лимонад фірмовий 0.4л", price: 85 },
+            { id: "b2", cat: "bar", station: "🍸 БАР", title: "Мохіто б/а 0.4л", price: 95 },
+            { id: "b3", cat: "bar", station: "🍸 БАР", title: "Капучино / Лате", price: 65 },
+            { id: "b4", cat: "bar", station: "🍸 БАР", title: "Coca-Cola 0.5л", price: 50 }
+        ];
 
-        function applyIncomingState(st) {
-            if (!st || !Array.isArray(st.tables)) return;
-            TABLES = st.tables;
-            const cur = TABLES.find((x) => x.id === selectedTable.id && x.status === "free") || TABLES.find((x) => x.status === "free") || TABLES[0];
-            if (cur) selectedTable = cur;
-            renderPlan();
+        let state = {
+            updatedAt: 0,
+            tables: JSON.parse(JSON.stringify(BASE_15_TABLES)),
+            staff: [
+                { id: "s1", name: "Назар", role: "waiter", roleLabel: "Офіціант (Фіцик)", pin: "1111" },
+                { id: "s2", name: "Аліна", role: "waiter", roleLabel: "Офіціант (Фіцик)", pin: "2222" },
+                { id: "s3", name: "Адмін Залу", role: "admin", roleLabel: "Адміністратор", pin: "3333" },
+                { id: "s4", name: "Власник", role: "owner", roleLabel: "Власник «Доміно»", pin: "7777" }
+            ],
+            runners: [],
+            onlineBookings: [],
+            closedChecks: []
+        };
+
+        let currentUser = null;
+        let activePaneId = "paneHall";
+        let activeTable = null;
+        let workingItems = [];
+        let posMenuCat = "all";
+        let editSelectedId = "t1";
+        let lastDeletedTable = null;
+        let isDraggingOrEditing = false;
+        let saveTimer = null;
+        let posZoom = 1;
+        let edZoom = 1;
+
+        function broadcastLocal(st) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+            if (bc) bc.postMessage(st);
         }
 
-        async function syncFromServer() {
+        async function loadServerState() {
+            // Не перезаписувати карту, поки Адмін або Власник редагує розстановку столів!
+            if (activePaneId === "paneEditor" || isDraggingOrEditing) return;
+
             let localSt = null;
             try { localSt = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (_) {}
-            if (localSt && Array.isArray(localSt.tables)) applyIncomingState(localSt);
-
+            if (localSt && Array.isArray(localSt.tables) && localSt.tables.length && localSt.updatedAt > state.updatedAt) {
+                state = localSt;
+                renderAll();
+            }
             try {
                 const r = await fetch("/api/poster");
                 const d = await r.json();
                 if (d && d.ok && d.state) {
+                    document.getElementById("posterTokenStatus").textContent = d.livePoster
+                        ? "✅ Підключено (прямий автодрук у Poster POS)"
+                        : "⚡ Демо-режим (Web-бігунки + Telegram; додайте POSTER_API_TOKEN у Vercel для каси)";
                     if (localSt && localSt.updatedAt > d.state.updatedAt) {
-                        fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "hydrate_state", clientState: localSt }) }).catch(() => {});
-                    } else {
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(d.state));
-                        applyIncomingState(d.state);
+                        await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "hydrate_state", clientState: localSt }) });
+                    } else if (d.state.updatedAt >= state.updatedAt) {
+                        state = d.state;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        renderAll();
                     }
                 }
             } catch (_) {}
         }
-        syncFromServer();
-        setInterval(syncFromServer, 6000);
-        if (bc) bc.onmessage = (ev) => { if (ev.data) applyIncomingState(ev.data); };
-        window.addEventListener("storage", (e) => { if (e.key === STORAGE_KEY && e.newValue) applyIncomingState(JSON.parse(e.newValue)); });
+        loadServerState();
+        setInterval(loadServerState, 6000);
+        if (bc) bc.onmessage = (e) => { if (e.data && !isDraggingOrEditing) { state = e.data; renderAll(); } };
 
-        function tablePlanSVG(t) {
+        /* АВТОРИЗАЦІЯ */
+        function renderQuickRoles() {
+            const box = document.getElementById("quickRolesBox");
+            box.innerHTML = (state.staff || []).map((u) => `
+                <button type="button" class="q-role" data-pin="${u.pin}">
+                    <strong>${u.role === "owner" ? "👑" : (u.role === "admin" ? "🛎️" : "👨‍🍳")} ${u.name}</strong>
+                    <span>${u.roleLabel} • PIN: ${u.pin}</span>
+                </button>
+            `).join("");
+            box.querySelectorAll("[data-pin]").forEach((b) => b.addEventListener("click", () => loginWithPin(b.dataset.pin)));
+        }
+
+        function loginWithPin(pin) {
+            const user = (state.staff || []).find((u) => u.pin === String(pin).trim());
+            if (!user) { document.getElementById("pinErr").style.display = "block"; return; }
+            currentUser = user;
+            document.getElementById("pinErr").style.display = "none";
+            document.getElementById("loginScreen").classList.add("hidden");
+            document.getElementById("currentUserBadge").textContent = `${user.name} • ${user.roleLabel}`;
+
+            const isAdmin = user.role === "admin" || user.role === "owner";
+            const isOwner = user.role === "owner";
+            document.querySelectorAll(".role-admin").forEach((el) => el.style.display = isAdmin ? "inline-flex" : "none");
+            document.querySelectorAll(".role-owner").forEach((el) => el.style.display = isOwner ? "inline-flex" : "none");
+            switchPane("paneHall");
+            renderAll();
+        }
+
+        document.getElementById("pinLoginBtn").addEventListener("click", () => loginWithPin(document.getElementById("pinInput").value));
+        document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") loginWithPin(e.target.value); });
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            currentUser = null;
+            document.getElementById("pinInput").value = "";
+            document.getElementById("loginScreen").classList.remove("hidden");
+        });
+
+        function switchPane(id) {
+            activePaneId = id;
+            document.querySelectorAll(".view-pane").forEach((p) => p.classList.toggle("active", p.id === id));
+            document.querySelectorAll("#navTabs .n-tab").forEach((t) => t.classList.toggle("active", t.dataset.pane === id));
+            if (id === "paneEditor") { syncEditorFields(); renderEditor(); }
+            if (id === "paneHall") renderHall();
+        }
+        document.querySelectorAll("#navTabs .n-tab").forEach((t) => t.addEventListener("click", () => switchPane(t.dataset.pane)));
+        document.getElementById("jumpToEditorBtn").addEventListener("click", () => switchPane("paneEditor"));
+
+        /* МАСШТАБ ЗАЛУ КАСИ ТА РЕДАКТОРА */
+        function setPosZoom(z) {
+            posZoom = Math.min(1.35, Math.max(0.32, Number(z.toFixed(2))));
+            document.getElementById("posStage").style.transform = `scale(${posZoom})`;
+            document.getElementById("posZoomHolder").style.width = Math.round(1120 * posZoom) + "px";
+            document.getElementById("posZoomHolder").style.height = Math.round(610 * posZoom) + "px";
+            document.getElementById("posZoomVal").textContent = Math.round(posZoom * 100) + "%";
+        }
+        document.getElementById("posZoomIn").addEventListener("click", () => setPosZoom(posZoom + 0.12));
+        document.getElementById("posZoomOut").addEventListener("click", () => setPosZoom(posZoom - 0.12));
+        document.getElementById("posZoomFit").addEventListener("click", () => {
+            const avail = document.getElementById("posPlanWrap").clientWidth - 28;
+            setPosZoom(avail < 1120 ? avail / 1120 : 1);
+        });
+
+        function setEdZoom(z) {
+            edZoom = Math.min(1.35, Math.max(0.32, Number(z.toFixed(2))));
+            document.getElementById("editorStage").style.transform = `scale(${edZoom})`;
+            document.getElementById("edZoomHolder").style.width = Math.round(1120 * edZoom) + "px";
+            document.getElementById("edZoomHolder").style.height = Math.round(610 * edZoom) + "px";
+            document.getElementById("edZoomVal").textContent = Math.round(edZoom * 100) + "%";
+        }
+        document.getElementById("edZoomIn").addEventListener("click", () => setEdZoom(edZoom + 0.12));
+        document.getElementById("edZoomOut").addEventListener("click", () => setEdZoom(edZoom - 0.12));
+        document.getElementById("edZoomFit").addEventListener("click", () => {
+            const avail = document.getElementById("edPlanWrap").clientWidth - 28;
+            setEdZoom(avail < 1120 ? avail / 1120 : 1);
+        });
+
+        function drawTableInner(t) {
             const label = t.num.replace("Стіл ", "");
             const pairs = Math.max(1, Math.min(5, Math.floor((t.seatsCount || 4) / 2)));
-            const sw = t.surfW || 50;
-            const sh = t.surfH || 72;
-            const st = t.status || "free";
+            const sw = t.surfW || 50, sh = t.surfH || 72, st = t.status || "free";
+            const sum = (t.orderItems || []).reduce((s, i) => s + i.price * i.qty, 0);
 
-            let badgeHtml = `<span class="tbl-badge b-free">Вільний</span>`;
-            if (st === "reserved") badgeHtml = `<span class="tbl-badge b-res">🔒 Бронь ${t.resTime || ""}</span>`;
-            if (st === "occupied") badgeHtml = `<span class="tbl-badge b-occ">🔴 Зайнято</span>`;
+            let badge = `<span class="tbl-badge b-free">Вільний</span>`;
+            if (st === "reserved") badge = `<span class="tbl-badge b-res">🔒 ${t.resTime || "Бронь"} ${t.resName ? "• " + t.resName : ""}</span>`;
+            if (st === "occupied") badge = `<span class="tbl-badge b-occ">${sum} ₴ • ${t.waiter || "Зал"}</span>`;
 
             if (t.orient === "horiz") {
-                const topRow = `<span class="seat"></span>`.repeat(pairs);
-                const botRow = `<span class="seat bot"></span>`.repeat(pairs);
-                return `${badgeHtml}<div class="furn">
-                    <div class="c-row">${topRow}</div>
+                return `${badge}<div class="furn">
+                    <div class="c-row">${`<span class="seat"></span>`.repeat(pairs)}</div>
                     <div class="furn-mid">
                         ${t.endPos === "top" ? `<span class="seat lft"></span>` : ""}
                         <div class="top-surf" style="width:${sh}px;height:${sw}px;"><strong>${label}</strong><small>${t.cap}</small></div>
                         ${t.endPos === "bottom" ? `<span class="seat rgt"></span>` : ""}
                     </div>
-                    <div class="c-row">${botRow}</div>
+                    <div class="c-row">${`<span class="seat"></span>`.repeat(pairs)}</div>
                 </div>`;
             }
-
-            const lft = `<span class="seat lft"></span>`.repeat(pairs);
-            const rgt = `<span class="seat rgt"></span>`.repeat(pairs);
-            return `${badgeHtml}<div class="furn">
+            return `${badge}<div class="furn">
                 ${t.endPos === "top" ? `<span class="seat"></span>` : ""}
                 <div class="furn-mid">
-                    <div class="c-col">${lft}</div>
+                    <div class="c-col">${`<span class="seat lft"></span>`.repeat(pairs)}</div>
                     <div class="top-surf" style="width:${sw}px;height:${sh}px;"><strong>${label}</strong><small>${t.cap}</small></div>
-                    <div class="c-col">${rgt}</div>
+                    <div class="c-col">${`<span class="seat rgt"></span>`.repeat(pairs)}</div>
                 </div>
-                ${t.endPos === "bottom" ? `<span class="seat bot"></span>` : ""}
+                ${t.endPos === "bottom" ? `<span class="seat"></span>` : ""}
             </div>`;
         }
 
-        function build3DSeatPreview(t) {
-            const pairs = Math.max(1, Math.min(4, Math.floor((t.seatsCount || 4) / 2)));
-            const hasExtra = (t.seatsCount || 4) % 2 === 1;
-            let leftCol = "", rightCol = "";
-            for (let i = 1; i <= pairs; i++) leftCol += `<span class="t3d-chair-pill">Місце ${i}</span>`;
-            for (let i = pairs + 1; i <= pairs * 2; i++) rightCol += `<span class="t3d-chair-pill">Місце ${i}</span>`;
-            const extraNum = pairs * 2 + 1;
-            const topExtra = hasExtra && t.endPos === "top" ? `<span class="t3d-chair-pill end-seat">Місце ${extraNum} (до центру)</span>` : "";
-            const botExtra = hasExtra && t.endPos !== "top" ? `<span class="t3d-chair-pill end-seat">Місце ${extraNum} (до центру)</span>` : "";
-            return `<div class="table-3d-scene">
-                ${topExtra}
-                <div class="t3d-mid">
-                    <div class="t3d-col">${leftCol}</div>
-                    <div class="t3d-board-vert ${pairs >= 3 ? "tall" : ""}"><span class="t3d-plate"></span><span class="t3d-candle"></span><span class="t3d-plate"></span></div>
-                    <div class="t3d-col">${rightCol}</div>
-                </div>
-                ${botExtra}
-            </div>`;
-        }
-
-        const spModal = document.getElementById("seatPreviewModal");
-        const busyToast = document.getElementById("busyToast");
-
-        function renderPlan() {
-            const layer = document.getElementById("tablesLayer");
+        function renderHall() {
+            const layer = document.getElementById("posTablesLayer");
             layer.innerHTML = "";
-            let cFree = 0, cRes = 0, cOcc = 0;
-
-            TABLES.forEach((t) => {
-                const st = t.status || "free";
-                if (st === "free") cFree++; else if (st === "reserved") cRes++; else cOcc++;
-
-                const isSel = selectedTable && selectedTable.id === t.id && st === "free";
-                const match = mapFilter === "all" || (mapFilter === "free_only" ? st === "free" : mapFilter === t.group);
-
+            let f = 0, r = 0, o = 0;
+            (state.tables || []).forEach((t) => {
+                if (t.status === "reserved") r++; else if (t.status === "occupied") o++; else f++;
                 const b = document.createElement("button");
                 b.type = "button";
-                b.className = `cad-table st-${st} ${isSel ? "selected" : ""} ${!match ? "dimmed" : ""}`;
+                b.className = `cad-table st-${t.status || "free"}`;
                 b.style.left = t.x + "px"; b.style.top = t.y + "px";
                 b.style.width = t.w + "px"; b.style.height = t.h + "px";
-                b.innerHTML = tablePlanSVG(t);
-
-                b.addEventListener("click", () => {
-                    if (st === "occupied") {
-                        busyToast.textContent = `🔴 ${t.num} зараз зайнятий гостями в залі. Будь ласка, оберіть будь-який зелений вільний столик!`;
-                        busyToast.classList.add("show");
-                        return;
-                    }
-                    if (st === "reserved") {
-                        busyToast.textContent = `🔒 ${t.num} вже заброньовано на ${t.resTime || "вечір"}. Оберіть інший вільний зелений столик на схемі!`;
-                        busyToast.classList.add("show");
-                        return;
-                    }
-                    busyToast.classList.remove("show");
-                    selectedTable = t;
-                    renderPlan();
-                    const z = ZONE_INFO[t.group] || ZONE_INFO.main45;
-                    document.getElementById("spPhoto").src = z.photo;
-                    document.getElementById("spZonePill").textContent = `${t.zone} • ${t.cap} • Вільний`;
-                    document.getElementById("spTitle").textContent = `${t.num} — де ви сидітимете`;
-                    document.getElementById("spDesc").textContent = z.desc;
-                    document.getElementById("spPerks").innerHTML = z.perks.map((p) => `<span class="sp-perk">${p}</span>`).join("");
-                    document.getElementById("sp3dStage").innerHTML = build3DSeatPreview(t);
-                    document.getElementById("finalTableLabel").textContent = `🪑 ${t.num} (${t.zone} • ${t.cap})`;
-                    spModal.classList.add("open");
-                });
+                b.innerHTML = drawTableInner(t);
+                b.addEventListener("click", () => openTableTerminal(t));
                 layer.appendChild(b);
             });
-
-            document.getElementById("cntFree").textContent = cFree;
-            document.getElementById("cntRes").textContent = cRes;
-            document.getElementById("cntOcc").textContent = cOcc;
+            document.getElementById("stFree").textContent = f;
+            document.getElementById("stRes").textContent = r;
+            document.getElementById("stOcc").textContent = o;
         }
-        renderPlan();
 
-        document.querySelectorAll("#mapFilters .f-chip").forEach((c) => {
-            c.addEventListener("click", () => {
-                document.querySelectorAll("#mapFilters .f-chip").forEach((x) => x.classList.remove("active"));
-                c.classList.add("active"); mapFilter = c.dataset.f; renderPlan();
-            });
-        });
-
-        document.getElementById("spCloseBtn").addEventListener("click", () => spModal.classList.remove("open"));
-        spModal.addEventListener("click", (e) => { if (e.target === spModal) spModal.classList.remove("open"); });
-
-        document.getElementById("spGoPreorderBtn").addEventListener("click", () => {
-            spModal.classList.remove("open");
-            document.getElementById("preorderBannerTitle").textContent = `🪑 Передзамовлення для: ${selectedTable.num} (${selectedTable.zone} • ${selectedTable.cap})`;
-            document.getElementById("preorderBanner").classList.add("show");
-            document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
-        });
-        document.getElementById("spBookOnlyBtn").addEventListener("click", () => { spModal.classList.remove("open"); openCheckout("table"); });
-
-        /* === МЕНЮ ТА КОШИК === */
-        let DISHES = [
-            { id: "d1", cat: "grill", badge: "Мангал", title: "Шашлик свинячий з мангалу", desc: "Соковитий ошийок на вугіллі з маринованою цибулею, лавашом та соусом.", price: 380, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" },
-            { id: "d2", cat: "grill", badge: "270 г", title: "Шашлик курячий", desc: "Ніжне куряче філе на відкритому вогні з лавашом та фірмовим соусом.", price: 300, img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80" },
-            { id: "d3", cat: "grill", badge: "Стейк", title: "Стейк «Нью-Йорк» з овочами", desc: "Добірна яловичина (250 г) ідеального прожарювання з овочами гриль.", price: 680, img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=80" },
-            { id: "d4", cat: "grill", badge: "Вугілля", title: "Люля-кебаб фірмовий", desc: "Ароматний рублений люля-кебаб із зеленню, цибулею та соусом.", price: 260, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80" },
-            { id: "d5", cat: "grill", badge: "Риба гриль", title: "Шашлик із лосося", desc: "Філе лосося на грилі з золотистою скоринкою та свіжим лимоном.", price: 700, img: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80" },
-            { id: "d6", cat: "sets", badge: "На компанію", title: "Великий Гриль-Сет «Доміно»", desc: "Свинячий і курячий шашлик, люля-кебаб, крильця BBQ, картопля по-селянськи, соуси.", price: 1300, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" },
-            { id: "d7", cat: "sushi", badge: "Бестселер", title: "Суші-шаурма з лососем та ікрою", desc: "Фірмовий хіт Доміно: багато лосося, вершковий сир, ікра та хрустка подача.", price: 260, img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80" },
-            { id: "d8", cat: "sushi", badge: "Гаряча", title: "Гаряча суші-шаурма «Чікен»", desc: "Соковита курка, сир, овочі та японські соуси у хрусткій скоринці.", price: 250, img: "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=600&q=80" },
-            { id: "d9", cat: "sushi", badge: "Темпура", title: "Рол Філадельфія Темпура", desc: "Теплий хрусткий рол із ніжним лососем, крем-сиром та соусом унагі.", price: 270, img: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&q=80" },
-            { id: "d10", cat: "sushi", badge: "Хіт", title: "Рол Чеддер із креветкою", desc: "Ніжний рол під сиром чеддер із тигровою креветкою та соусом.", price: 240, img: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&q=80" },
-            { id: "d11", cat: "sets", badge: "Топ Сет", title: "Сет «Дубайський»", desc: "Рол Мозаїка, подвійна Філадельфія та преміум-рол із сусальним золотом.", price: 1050, img: "https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=600&q=80" },
-            { id: "d12", cat: "sets", badge: "4 роли", title: "Сет «Сирний»", desc: "Запечений чеддер-рол, Груша з дорблю, Чеддер з креветкою та Мадагаскар.", price: 1030, img: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&q=80" },
-            { id: "d13", cat: "pizza", badge: "З печі", title: "Піца «Чотири м'яса» (30 см)", desc: "Щедра м'ясна начинка, тягуча моцарела та томатний соус на крафтовому тісті.", price: 260, img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" },
-            { id: "d14", cat: "pizza", badge: "Ситно", title: "Піца «Бургер» (30 см)", desc: "Соковита яловичина, мариновані огірочки, чеддер, моцарела та бургер-соус.", price: 250, img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" },
-            { id: "d15", cat: "pizza", badge: "Випічка", title: "Пінерлі з куркою та грибами", desc: "Фірмовий човник із печі з курячим філе, печерицями та вершковим сиром.", price: 170, img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" },
-            { id: "d16", cat: "pizza", badge: "Грецька", title: "Пінерлі Грецька", desc: "Хрустке тісто, сир фета, моцарела, соковиті томати, маслини та орегано.", price: 150, img: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80" }
-        ];
-
-        const cart = {};
-        let curCat = "all", query = "";
-        function cartItems() {
-            return Object.entries(cart).filter(([, q]) => q > 0).map(([id, qty]) => {
-                const item = DISHES.find((x) => x.id === id);
-                return item ? { ...item, qty } : null;
-            }).filter(Boolean);
+        /* ТЕРМІНАЛ ОФІЦІАНТА */
+        const termModal = document.getElementById("tableTerminalModal");
+        function openTableTerminal(t) {
+            activeTable = t;
+            workingItems = JSON.parse(JSON.stringify(t.orderItems || []));
+            document.getElementById("termTableTitle").textContent = `${t.num} ${t.waiter ? "• Фіцик: " + t.waiter : ""}`;
+            document.getElementById("termTableMeta").textContent = `${t.zone} • ${t.cap}`;
+            document.getElementById("termNoteInput").value = t.orderNote || "";
+            document.getElementById("resTimeInput").value = t.resTime || "19:00";
+            document.getElementById("resNameInput").value = t.resName || "";
+            renderPosDishes();
+            renderWorkingCheck();
+            termModal.classList.add("open");
         }
-        function syncCartUI() {
-            const list = cartItems();
-            const count = list.reduce((s, i) => s + i.qty, 0);
-            const sum = list.reduce((s, i) => s + i.price * i.qty, 0);
-            document.getElementById("topCartLabel").textContent = count > 0 ? `${count} шт. • ${sum} грн` : "Кошик / Бронь";
-            const fc = document.getElementById("floatCart");
-            if (count > 0) {
-                fc.classList.add("show"); document.body.classList.add("has-cart");
-                document.getElementById("floatCartText").textContent = `${count} страв • ${sum} грн`;
-                document.getElementById("floatCartSub").textContent = `До ${selectedTable.num} або на доставку`;
-            } else {
-                fc.classList.remove("show"); document.body.classList.remove("has-cart");
-            }
-            const box = document.getElementById("checkoutCartBox");
-            if (count > 0) {
-                box.style.display = "block";
-                document.getElementById("checkoutLines").innerHTML = list.map((i) => `<div class="c-line"><span>${i.title} <b>× ${i.qty}</b></span><span>${i.price * i.qty} грн</span></div>`).join("");
-                document.getElementById("checkoutTotal").textContent = `${sum} грн`;
-            } else box.style.display = "none";
-        }
-        function addQty(id, d) {
-            cart[id] = Math.max(0, (cart[id] || 0) + d);
-            if (!cart[id]) delete cart[id];
-            renderMenu(); syncCartUI();
-        }
-        function renderMenu() {
-            const grid = document.getElementById("dishesGrid");
-            const items = DISHES.filter((d) => (curCat === "all" || d.cat === curCat) && (!query || d.title.toLowerCase().includes(query) || d.desc.toLowerCase().includes(query)));
-            grid.innerHTML = items.map((d) => {
-                const q = cart[d.id] || 0;
-                const btn = q === 0 ? `<button type="button" class="d-add" data-add="${d.id}">+ До замовлення</button>` : `<div class="qty-ctrl"><button type="button" data-dec="${d.id}">−</button><span>${q}</span><button type="button" data-inc="${d.id}">+</button></div>`;
-                return `<div class="d-card"><div><div class="d-img"><img src="${d.img}" alt="${d.title}" loading="lazy"><span class="d-tag">${d.badge}</span></div><div class="d-body"><h3>${d.title}</h3><p>${d.desc}</p></div></div><div class="d-foot"><span class="d-price">${d.price} ₴</span>${btn}</div></div>`;
-            }).join("");
-            grid.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => addQty(b.dataset.add, 1)));
-            grid.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => addQty(b.dataset.inc, 1)));
-            grid.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => addQty(b.dataset.dec, -1)));
-        }
-        renderMenu();
+        document.getElementById("closeTermBtn").addEventListener("click", () => termModal.classList.remove("open"));
 
-        document.querySelectorAll("#menuCats .m-cat").forEach((b) => b.addEventListener("click", () => {
-            document.querySelectorAll("#menuCats .m-cat").forEach((x) => x.classList.remove("active"));
-            b.classList.add("active"); curCat = b.dataset.c; renderMenu();
+        function renderPosDishes() {
+            const grid = document.getElementById("posDishesGrid");
+            const list = POS_MENU.filter((d) => posMenuCat === "all" || d.cat === posMenuCat);
+            grid.innerHTML = list.map((d) => `
+                <button type="button" class="p-dish" data-id="${d.id}">
+                    <small>${d.station.replace(/^[^\s]+\s/, "")}</small>
+                    <strong>${d.title}</strong>
+                    <span>${d.price} ₴</span>
+                </button>
+            `).join("");
+            grid.querySelectorAll("[data-id]").forEach((b) => b.addEventListener("click", () => {
+                const dish = POS_MENU.find((x) => x.id === b.dataset.id);
+                const ex = workingItems.find((x) => x.id === dish.id);
+                if (ex) ex.qty++; else workingItems.push({ ...dish, qty: 1, sentQty: 0 });
+                renderWorkingCheck();
+            }));
+        }
+
+        document.querySelectorAll("#posMenuCats .n-tab").forEach((b) => b.addEventListener("click", () => {
+            document.querySelectorAll("#posMenuCats .n-tab").forEach((x) => x.classList.remove("active"));
+            b.classList.add("active"); posMenuCat = b.dataset.c; renderPosDishes();
         }));
-        document.getElementById("dishSearch").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); renderMenu(); });
+        document.querySelectorAll(".n-chip").forEach((c) => c.addEventListener("click", () => {
+            const inp = document.getElementById("termNoteInput");
+            inp.value = inp.value ? `${inp.value}, ${c.dataset.note}` : c.dataset.note;
+        }));
 
-        /* CHECKOUT */
-        let mode = "table";
-        const coModal = document.getElementById("checkoutModal");
-        function setMode(m) {
-            mode = m;
-            document.querySelectorAll(".m-mode").forEach((b) => b.classList.toggle("active", b.dataset.m === m));
-            document.getElementById("fieldsTable").style.display = m === "table" ? "block" : "none";
-            document.getElementById("fieldsDelivery").style.display = m !== "table" ? "block" : "none";
-            document.getElementById("oAddress").style.display = m === "delivery" ? "block" : "none";
+        function renderWorkingCheck() {
+            const box = document.getElementById("termCheckList");
+            if (workingItems.length === 0) {
+                box.innerHTML = `<p style="color:var(--muted); text-align:center; padding:34px 10px; font-size:13px;">Натискайте на страви ліворуч, щоб набрати чек для столу</p>`;
+                document.getElementById("termTotalSum").textContent = "0 ₴";
+                return;
+            }
+            box.innerHTML = workingItems.map((i) => {
+                const unsent = i.qty - (i.sentQty || 0);
+                const tag = unsent > 0 ? `<span style="color:var(--signal); font-size:11px; font-weight:700;">+${unsent} на кухню</span>` : `<span style="color:var(--free); font-size:11px;">✓ пробито</span>`;
+                return `<div class="chk-row">
+                    <div><strong>${i.title}</strong><br>${tag}</div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span>${i.price * i.qty} ₴</span>
+                        <div class="chk-qty">
+                            <button type="button" data-dec="${i.id}">−</button><b>${i.qty}</b><button type="button" data-inc="${i.id}">+</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+            box.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => { const it = workingItems.find((x) => x.id === b.dataset.inc); if (it) it.qty++; renderWorkingCheck(); }));
+            box.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => {
+                const idx = workingItems.findIndex((x) => x.id === b.dataset.dec);
+                if (idx > -1) { workingItems[idx].qty--; if (workingItems[idx].qty <= 0) workingItems.splice(idx, 1); }
+                renderWorkingCheck();
+            }));
+            document.getElementById("termTotalSum").textContent = workingItems.reduce((s, i) => s + i.price * i.qty, 0) + " ₴";
         }
-        function openCheckout(m) {
-            if (m) setMode(m);
-            document.getElementById("finalTableLabel").textContent = `🪑 ${selectedTable.num} (${selectedTable.zone} • ${selectedTable.cap})`;
-            document.getElementById("finalOkBanner").style.display = "none";
-            coModal.classList.add("open");
-        }
-        document.querySelectorAll(".m-mode").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
-        document.getElementById("topOrderBtn").addEventListener("click", () => openCheckout());
-        document.getElementById("floatCheckoutBtn").addEventListener("click", () => openCheckout());
-        document.getElementById("finishPreorderBtn").addEventListener("click", () => openCheckout("table"));
-        document.getElementById("closeCheckoutBtn").addEventListener("click", () => coModal.classList.remove("open"));
-        document.getElementById("rePickTable").addEventListener("click", () => coModal.classList.remove("open"));
-        coModal.addEventListener("click", (e) => { if (e.target === coModal) coModal.classList.remove("open"); });
 
-        document.getElementById("finalOrderForm").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById("finalSubmitBtn");
-            const items = cartItems();
-            const total = items.reduce((s, i) => s + i.price * i.qty, 0);
-            btn.disabled = true; btn.textContent = "Відправляємо...";
-
+        document.getElementById("punchPosterBtn").addEventListener("click", async () => {
+            if (!activeTable || workingItems.length === 0) return alert("Додайте хоча б одну страву в чек!");
+            const btn = document.getElementById("punchPosterBtn");
+            btn.disabled = true; btn.textContent = "Відправка в Poster & на кухню...";
             try {
                 const res = await fetch("/api/poster", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        action: "guest_order",
-                        mode,
-                        tableId: selectedTable.id,
-                        tableInfo: `${selectedTable.num} (${selectedTable.zone} • ${selectedTable.cap})`,
-                        name: document.getElementById("oName").value,
-                        phone: document.getElementById("oPhone").value,
-                        date: document.getElementById("oDate").value,
-                        time: mode === "table" ? document.getElementById("oTime").value : document.getElementById("oDelTime").value,
-                        guests: document.getElementById("oGuests").value,
-                        address: document.getElementById("oAddress").value,
-                        comment: document.getElementById("oComment").value,
-                        items, total
+                        action: "waiter_punch", tableId: activeTable.id,
+                        waiterName: currentUser ? currentUser.name : "Офіціант",
+                        items: workingItems, note: document.getElementById("termNoteInput").value
                     })
                 });
-                const data = await res.json();
-                if (data.ok) {
-                    if (data.state) {
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(data.state));
-                        if (bc) bc.postMessage(data.state);
-                        applyIncomingState(data.state);
-                    }
-                    document.getElementById("finalOkBanner").style.display = "block";
-                    Object.keys(cart).forEach((k) => delete cart[k]);
-                    renderMenu(); syncCartUI(); e.target.reset();
-                    document.getElementById("oDate").valueAsDate = new Date();
-                }
-            } catch (_) {
-                alert("Перевірте відправку на живому посиланні Vercel.");
-            } finally {
-                btn.disabled = false; btn.textContent = "Підтвердити та відправити";
-            }
+                const d = await res.json();
+                if (d.ok) { state = d.state; broadcastLocal(state); termModal.classList.remove("open"); renderAll(); showRunnerReceipt(d.runner); }
+            } catch (_) { alert("Помилка зв'язку"); }
+            finally { btn.disabled = false; btn.textContent = "🔥 ПРОБИТИ В POSTER → БІГУНОК НА КУХНЮ"; }
         });
+
+        function showRunnerReceipt(r) {
+            if (!r) return;
+            const stHtml = Object.entries(r.stations || {}).map(([stName, items]) => `
+                <div class="runner-station">
+                    <h4>${stName}</h4>
+                    ${items.map((x) => `<div class="runner-line"><span>${x.title}</span><span>x${x.qty}</span></div>`).join("")}
+                </div>
+            `).join("");
+            document.getElementById("runnerPrintArea").innerHTML = `
+                <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:8px;">
+                    <strong style="font-size:18px;">КАФЕ «ДОМІНО» • БІГУНОК</strong><br>
+                    <span>#${r.id} • Час: ${r.time}</span>
+                </div>
+                <div style="margin-top:8px; font-size:14px;">
+                    <div><b>СТІЛ:</b> ${r.tableNum} (${r.zone})</div>
+                    <div><b>ОФІЦІАНТ:</b> ${r.waiter}</div>
+                    ${r.note ? `<div style="background:#000;color:#fff;padding:4px 6px;margin-top:5px;font-weight:700;">КОМЕНТАР: ${r.note}</div>` : ""}
+                </div>
+                ${stHtml}
+                <div style="border-top:2px dashed #000; margin-top:12px; padding-top:6px; font-size:11px; text-align:center;">
+                    ${r.posterSynced ? "✓ АВТОДРУК POSTER POS ВИКОНАНО" : "✓ ВІДПРАВЛЕНО НА КУХНЮ ТА В TELEGRAM"}
+                </div>
+            `;
+            document.getElementById("runnerModal").classList.add("open");
+        }
+        document.getElementById("closeRunnerModal").addEventListener("click", () => document.getElementById("runnerModal").classList.remove("open"));
+
+        async function closeTablePay(payMethod) {
+            if (!activeTable) return;
+            const r = await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "close_table", tableId: activeTable.id, payMethod, waiterName: currentUser ? currentUser.name : "Офіціант" }) });
+            const d = await r.json();
+            if (d.ok) { state = d.state; broadcastLocal(state); termModal.classList.remove("open"); renderAll(); }
+        }
+        document.getElementById("payCardBtn").addEventListener("click", () => closeTablePay("Картка"));
+        document.getElementById("payCashBtn").addEventListener("click", () => closeTablePay("Готівка"));
+
+        async function changeStatus(st) {
+            if (!activeTable) return;
+            const r = await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "set_table_status", tableId: activeTable.id, status: st, resTime: document.getElementById("resTimeInput").value, resName: document.getElementById("resNameInput").value }) });
+            const d = await r.json();
+            if (d.ok) { state = d.state; broadcastLocal(state); termModal.classList.remove("open"); renderAll(); }
+        }
+        document.getElementById("setResBtn").addEventListener("click", () => changeStatus("reserved"));
+        document.getElementById("setFreeBtn").addEventListener("click", () => changeStatus("free"));
+
+        /* =========================================================================
+           КОНСТРУКТОР СТОЛІВ (ДОДАВАННЯ, ВИДАЛЕННЯ, РОЗСТАНОВКА, ЗМІНА РОЗМІРІВ)
+           ========================================================================= */
+        async function persistLayoutNow() {
+            const badge = document.getElementById("saveStatusBadge");
+            badge.textContent = "⏳ Збереження...";
+            state.updatedAt = Date.now();
+            broadcastLocal(state);
+            try {
+                const r = await fetch("/api/poster", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "save_layout", tables: state.tables })
+                });
+                const d = await r.json();
+                if (d && d.ok && d.state) {
+                    state = d.state;
+                    broadcastLocal(state);
+                }
+                badge.textContent = "✅ Збережено на сайті гостей!";
+            } catch (_) {
+                badge.textContent = "✅ Збережено локально";
+            }
+            renderHall();
+        }
+
+        function scheduleAutoSave() {
+            document.getElementById("saveStatusBadge").textContent = "● Є зміни...";
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(persistLayoutNow, 450);
+        }
+
+        function syncEditorFields() {
+            const list = state.tables || [];
+            document.getElementById("edTotalCount").textContent = list.length;
+            const t = list.find((x) => x.id === editSelectedId) || list[0];
+            if (!t) return;
+            editSelectedId = t.id;
+            document.getElementById("edNum").value = t.num;
+            document.getElementById("edSurfW").value = t.surfW || 50;
+            document.getElementById("edSurfH").value = t.surfH || 72;
+            document.getElementById("edWVal").textContent = t.surfW || 50;
+            document.getElementById("edHVal").textContent = t.surfH || 72;
+            document.getElementById("edOrient").value = t.orient || "vert";
+            document.getElementById("edEndPos").value = t.endPos || "";
+
+            const seatKey = `${t.seatsCount || 4}|${t.cap || "4 ос."}`;
+            const seatSel = document.getElementById("edSeats");
+            if ([...seatSel.options].some((o) => o.value === seatKey)) seatSel.value = seatKey;
+
+            const zgSel = document.getElementById("edZoneGroup");
+            const matchOpt = [...zgSel.options].find((o) => o.value.startsWith((t.group || "main45") + "|"));
+            if (matchOpt) zgSel.value = matchOpt.value;
+        }
+
+        function deleteTableById(id) {
+            if ((state.tables || []).length <= 1) {
+                alert("У залі має залишатися хоча б 1 стіл!");
+                return;
+            }
+            const idx = state.tables.findIndex((x) => x.id === id);
+            if (idx === -1) return;
+            lastDeletedTable = state.tables[idx];
+            state.tables.splice(idx, 1);
+            editSelectedId = state.tables[Math.max(0, idx - 1)].id;
+            document.getElementById("undoDeleteBtn").style.display = "inline-flex";
+            syncEditorFields();
+            renderEditor();
+            persistLayoutNow();
+        }
+
+        document.getElementById("undoDeleteBtn").addEventListener("click", () => {
+            if (!lastDeletedTable) return;
+            state.tables.push(lastDeletedTable);
+            editSelectedId = lastDeletedTable.id;
+            lastDeletedTable = null;
+            document.getElementById("undoDeleteBtn").style.display = "none";
+            syncEditorFields();
+            renderEditor();
+            persistLayoutNow();
+        });
+
+        function renderEditor() {
+            const layer = document.getElementById("editorTablesLayer");
+            layer.innerHTML = "";
+            document.getElementById("edTotalCount").textContent = (state.tables || []).length;
+
+            (state.tables || []).forEach((t) => {
+                const isSel = t.id === editSelectedId;
+                const div = document.createElement("div");
+                div.className = `cad-table draggable-tbl st-${t.status || "free"} ${isSel ? "edit-sel" : ""}`;
+                div.style.left = t.x + "px"; div.style.top = t.y + "px";
+                div.style.width = t.w + "px"; div.style.height = t.h + "px";
+                div.innerHTML = drawTableInner(t) + (isSel
+                    ? `<button type="button" class="tbl-quick-del" title="Видалити цей стіл">✕</button>
+                       <div class="tbl-resize-grip" title="Потягніть щоб змінити розмір">↘</div>`
+                    : "");
+
+                // Кнопка миттєвого видалення ✕ прямо на столі
+                const delBtn = div.querySelector(".tbl-quick-del");
+                if (delBtn) {
+                    delBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+                    delBtn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        deleteTableById(t.id);
+                    });
+                }
+
+                // Кутик розтягування розміру столу ↘
+                const grip = div.querySelector(".tbl-resize-grip");
+                if (grip) {
+                    grip.addEventListener("pointerdown", (e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        isDraggingOrEditing = true;
+                        const startX = e.clientX, startY = e.clientY;
+                        const startVisW = t.orient === "horiz" ? (t.surfH || 72) : (t.surfW || 52);
+                        const startVisH = t.orient === "horiz" ? (t.surfW || 52) : (t.surfH || 72);
+
+                        function onResizeMove(ev) {
+                            const nw = Math.max(36, Math.min(165, Math.round(startVisW + (ev.clientX - startX) / edZoom)));
+                            const nh = Math.max(40, Math.min(190, Math.round(startVisH + (ev.clientY - startY) / edZoom)));
+                            if (t.orient === "horiz") { t.surfH = nw; t.surfW = nh; }
+                            else { t.surfW = nw; t.surfH = nh; }
+                            t.w = nw + 46;
+                            t.h = nh + 44;
+                            syncEditorFields();
+                            renderEditor();
+                        }
+                        function onResizeUp() {
+                            window.removeEventListener("pointermove", onResizeMove);
+                            window.removeEventListener("pointerup", onResizeUp);
+                            isDraggingOrEditing = false;
+                            persistLayoutNow();
+                        }
+                        window.addEventListener("pointermove", onResizeMove);
+                        window.addEventListener("pointerup", onResizeUp);
+                    });
+                }
+
+                // Перетягування (розстановка) столу по залу
+                div.addEventListener("pointerdown", (e) => {
+                    e.preventDefault();
+                    isDraggingOrEditing = true;
+                    const wasSelected = editSelectedId === t.id;
+                    editSelectedId = t.id;
+                    syncEditorFields();
+                    if (!wasSelected) renderEditor();
+
+                    const startX = e.clientX, startY = e.clientY, origX = t.x, origY = t.y;
+                    let moved = false;
+                    const snap = document.getElementById("snapGridChk").checked;
+
+                    function onMove(ev) {
+                        const dx = (ev.clientX - startX) / edZoom;
+                        const dy = (ev.clientY - startY) / edZoom;
+                        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+                        let nx = origX + dx;
+                        let ny = origY + dy;
+                        if (snap) {
+                            nx = Math.round(nx / 6) * 6;
+                            ny = Math.round(ny / 6) * 6;
+                        } else {
+                            nx = Math.round(nx);
+                            ny = Math.round(ny);
+                        }
+                        t.x = Math.max(14, Math.min(1106 - t.w, nx));
+                        t.y = Math.max(14, Math.min(596 - t.h, ny));
+                        renderEditor();
+                    }
+                    function onUp() {
+                        window.removeEventListener("pointermove", onMove);
+                        window.removeEventListener("pointerup", onUp);
+                        isDraggingOrEditing = false;
+                        if (moved) persistLayoutNow();
+                    }
+                    window.addEventListener("pointermove", onMove);
+                    window.addEventListener("pointerup", onUp);
+                });
+
+                layer.appendChild(div);
+            });
+        }
+
+        // Шаблони швидкого додавання нових столів
+        const ADD_PRESETS = {
+            "2": { seatsCount: 2, cap: "2 ос.", surfW: 44, surfH: 50, endPos: null },
+            "4": { seatsCount: 4, cap: "4 ос.", surfW: 52, surfH: 72, endPos: null },
+            "5": { seatsCount: 5, cap: "4–5 ос.", surfW: 48, surfH: 68, endPos: "top" },
+            "7": { seatsCount: 7, cap: "6–7 ос.", surfW: 54, surfH: 100, endPos: "bottom" },
+            "9": { seatsCount: 9, cap: "8–10 ос.", surfW: 60, surfH: 132, endPos: "top" }
+        };
+
+        document.querySelectorAll("[data-addtpl]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const p = ADD_PRESETS[btn.dataset.addtpl] || ADD_PRESETS["4"];
+                const nextNum = (state.tables || []).length + 1;
+                const offset = (nextNum % 5) * 26;
+                const newTbl = {
+                    id: "t" + Date.now(),
+                    num: `Стіл №${nextNum}`,
+                    zone: "Основний зал",
+                    group: p.seatsCount >= 7 ? "6" : "main45",
+                    cap: p.cap,
+                    seatsCount: p.seatsCount,
+                    orient: "vert",
+                    endPos: p.endPos,
+                    surfW: p.surfW,
+                    surfH: p.surfH,
+                    w: p.surfW + 46,
+                    h: p.surfH + 44,
+                    x: 200 + offset,
+                    y: 235 + offset,
+                    status: "free",
+                    resTime: "",
+                    resName: "",
+                    waiter: "",
+                    orderItems: []
+                };
+                state.tables.push(newTbl);
+                editSelectedId = newTbl.id;
+                syncEditorFields();
+                renderEditor();
+                persistLayoutNow();
+            });
+        });
+
+        // Дублювання вибраного столу поруч
+        document.getElementById("dupTableBtn").addEventListener("click", () => {
+            const src = (state.tables || []).find((x) => x.id === editSelectedId);
+            if (!src) return;
+            const nextNum = state.tables.length + 1;
+            const copy = JSON.parse(JSON.stringify(src));
+            copy.id = "t" + Date.now();
+            copy.num = `Стіл №${nextNum}`;
+            copy.x = Math.min(1100 - copy.w, src.x + 36);
+            copy.y = Math.min(590 - copy.h, src.y + 24);
+            copy.status = "free";
+            copy.orderItems = [];
+            copy.waiter = "";
+            state.tables.push(copy);
+            editSelectedId = copy.id;
+            syncEditorFields();
+            renderEditor();
+            persistLayoutNow();
+        });
+
+        // Видалення вибраного столу кнопкою на панелі
+        document.getElementById("delTableBtn").addEventListener("click", () => deleteTableById(editSelectedId));
+
+        // Скидання до базової схеми 15 столів Доміно
+        document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+            if (!confirm("Повернути стандартну схему Кафе «Доміно» на 15 столів?")) return;
+            state.tables = JSON.parse(JSON.stringify(BASE_15_TABLES));
+            editSelectedId = "t1";
+            syncEditorFields();
+            renderEditor();
+            persistLayoutNow();
+        });
+
+        function updateSelectedTableFromInputs() {
+            const t = (state.tables || []).find((x) => x.id === editSelectedId);
+            if (!t) return;
+            t.num = document.getElementById("edNum").value || t.num;
+            t.surfW = Number(document.getElementById("edSurfW").value);
+            t.surfH = Number(document.getElementById("edSurfH").value);
+            document.getElementById("edWVal").textContent = t.surfW;
+            document.getElementById("edHVal").textContent = t.surfH;
+            t.orient = document.getElementById("edOrient").value;
+            t.endPos = document.getElementById("edEndPos").value || null;
+            t.w = (t.orient === "horiz" ? t.surfH : t.surfW) + 46;
+            t.h = (t.orient === "horiz" ? t.surfW : t.surfH) + 44;
+            renderEditor();
+            scheduleAutoSave();
+        }
+        ["edNum", "edSurfW", "edSurfH", "edOrient", "edEndPos"].forEach((id) => {
+            document.getElementById(id).addEventListener("input", updateSelectedTableFromInputs);
+        });
+        document.getElementById("edSeats").addEventListener("change", (e) => {
+            const t = (state.tables || []).find((x) => x.id === editSelectedId);
+            if (!t) return;
+            const [cnt, label] = e.target.value.split("|");
+            t.seatsCount = Number(cnt); t.cap = label;
+            renderEditor();
+            scheduleAutoSave();
+        });
+        document.getElementById("edZoneGroup").addEventListener("change", (e) => {
+            const t = (state.tables || []).find((x) => x.id === editSelectedId);
+            if (!t) return;
+            const [grp, zName] = e.target.value.split("|");
+            t.group = grp; t.zone = zName;
+            renderEditor();
+            scheduleAutoSave();
+        });
+
+        document.getElementById("saveLayoutBtn").addEventListener("click", persistLayoutNow);
+
+        /* БІГУНКИ, ОНЛАЙН-БРОНІ ТА КАБІНЕТ ВЛАСНИКА */
+        function renderRunnersAndBookings() {
+            document.getElementById("runnersCount").textContent = (state.runners || []).length;
+            document.getElementById("runnersGrid").innerHTML = (state.runners || []).length === 0
+                ? `<p style="color:var(--muted);">Поки немає пробитих бігунків за поточну зміну.</p>`
+                : state.runners.map((r) => `
+                    <div class="info-card">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                            <strong style="color:var(--signal);">${r.tableNum} • #${r.id}</strong>
+                            <span style="font-size:12px; color:var(--muted);">${r.time} • Фіцик: ${r.waiter}</span>
+                        </div>
+                        ${r.note ? `<div style="background:rgba(245,158,11,0.15); color:#fde68a; padding:5px 8px; border-radius:8px; font-size:12px; margin-bottom:8px;">⚠️ ${r.note}</div>` : ""}
+                        ${Object.entries(r.stations || {}).map(([st, list]) => `
+                            <div style="margin-top:6px; font-size:12.5px;">
+                                <b style="color:#a1a1aa;">${st}:</b>
+                                ${list.map((i) => `<div>• ${i.title} × <b>${i.qty}</b></div>`).join("")}
+                            </div>
+                        `).join("")}
+                    </div>
+                `).join("");
+
+            document.getElementById("bookingsGrid").innerHTML = (state.onlineBookings || []).length === 0
+                ? `<p style="color:var(--muted);">Нових онлайн-замовлень із сайту поки немає.</p>`
+                : state.onlineBookings.map((b) => `
+                    <div class="info-card">
+                        <strong style="color:var(--signal);">${b.tableInfo}</strong>
+                        <div style="font-size:13px; margin:4px 0;">👤 ${b.name} • <a href="tel:${b.phone}" style="color:var(--free);">${b.phone}</a></div>
+                        <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Отримано о ${b.time} • Сума: <b>${b.total} ₴</b></div>
+                        ${(b.items || []).map((i) => `<div style="font-size:12.5px;">• ${i.title} × ${i.qty}</div>`).join("")}
+                    </div>
+                `).join("");
+        }
+
+        function renderOwnerDashboard() {
+            const closed = state.closedChecks || [];
+            const closedSum = closed.reduce((s, c) => s + c.total, 0);
+            const openSum = (state.tables || []).reduce((s, t) => s + (t.orderItems || []).reduce((a, i) => a + i.price * i.qty, 0), 0);
+            document.getElementById("kpiClosed").textContent = closedSum + " ₴";
+            document.getElementById("kpiOpen").textContent = openSum + " ₴";
+            document.getElementById("kpiCount").textContent = closed.length;
+            document.getElementById("kpiAvg").textContent = (closed.length ? Math.round(closedSum / closed.length) : 0) + " ₴";
+
+            const waiters = (state.staff || []).filter((s) => s.role === "waiter" || closed.some((c) => c.waiter === s.name));
+            document.getElementById("waiterStatsBody").innerHTML = waiters.map((w) => {
+                const wChecks = closed.filter((c) => c.waiter === w.name);
+                const wSum = wChecks.reduce((s, c) => s + c.total, 0);
+                const wOpen = (state.tables || []).filter((t) => t.status === "occupied" && t.waiter === w.name).length;
+                return `<tr><td><b>${w.name}</b></td><td>${wChecks.length}</td><td>${wOpen}</td><td style="color:var(--signal); font-weight:700;">${wSum} ₴</td></tr>`;
+            }).join("");
+
+            document.getElementById("staffListBody").innerHTML = (state.staff || []).map((u) => `
+                <tr>
+                    <td><b>${u.name}</b></td>
+                    <td>${u.roleLabel}</td>
+                    <td><code>${u.pin}</code></td>
+                    <td>${u.role !== "owner" ? `<button type="button" class="btn btn-red" data-delstaff="${u.id}" style="padding:3px 8px; font-size:11px;">✕</button>` : ""}</td>
+                </tr>
+            `).join("");
+
+            document.querySelectorAll("[data-delstaff]").forEach((b) => b.addEventListener("click", async () => {
+                const updated = state.staff.filter((s) => s.id !== b.dataset.delstaff);
+                const r = await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "save_staff", staff: updated }) });
+                const d = await r.json();
+                if (d.ok) { state = d.state; broadcastLocal(state); renderAll(); }
+            }));
+        }
+
+        document.getElementById("addStaffForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const role = document.getElementById("newStaffRole").value;
+            const roleMap = { waiter: "Офіціант (Фіцик)", admin: "Адміністратор", owner: "Власник" };
+            const updated = [...(state.staff || []), {
+                id: "st-" + Date.now(),
+                name: document.getElementById("newStaffName").value.trim(),
+                role,
+                roleLabel: roleMap[role],
+                pin: document.getElementById("newStaffPin").value.trim()
+            }];
+            const r = await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "save_staff", staff: updated }) });
+            const d = await r.json();
+            if (d.ok) { state = d.state; broadcastLocal(state); e.target.reset(); renderAll(); }
+        });
+
+        function renderAll() {
+            renderQuickRoles();
+            renderHall();
+            if (activePaneId === "paneEditor") {
+                syncEditorFields();
+                renderEditor();
+            }
+            renderRunnersAndBookings();
+            renderOwnerDashboard();
+        }
+        renderAll();
     </script>
 </body>
 </html>
