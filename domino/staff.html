@@ -17,6 +17,7 @@
             --muted: #8e8e9a;
             --signal: #f59e0b;
             --win-blue: #38bdf8;
+            --mono: #a855f7;
             --free: #34d399;
             --reserved: #f97316;
             --occupied: #ef4444;
@@ -25,77 +26,43 @@
         body { background: var(--bg); color: var(--ink); font-family: "Onest", sans-serif; font-size: 14px; min-height: 100vh; }
         .display { font-family: "Unbounded", sans-serif; letter-spacing: -0.02em; }
 
-        /* ЕКРАН ВХОДУ */
-        .login-screen {
-            position: fixed; inset: 0; z-index: 500; background: #000;
-            display: flex; align-items: center; justify-content: center; padding: 20px;
-        }
+        .login-screen { position: fixed; inset: 0; z-index: 500; background: #000; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .login-screen.hidden { display: none; }
-        .login-box {
-            background: var(--panel); border: 1px solid var(--line); border-radius: 24px;
-            padding: 28px; width: 100%; max-width: 440px; text-align: center;
-        }
-        .pin-input {
-            width: 100%; padding: 14px; font-size: 24px; text-align: center; letter-spacing: 0.35em;
-            font-family: "Unbounded", sans-serif; background: #050507; border: 1px solid #32323e;
-            color: var(--signal); border-radius: 14px; margin: 16px 0 12px;
-        }
+        .login-box { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 28px; width: 100%; max-width: 440px; text-align: center; }
+        .pin-input { width: 100%; padding: 14px; font-size: 24px; text-align: center; letter-spacing: 0.35em; font-family: "Unbounded", sans-serif; background: #050507; border: 1px solid #32323e; color: var(--signal); border-radius: 14px; margin: 16px 0 12px; }
         .quick-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; text-align: left; }
-        .q-role {
-            background: #14141a; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
-            cursor: pointer; color: var(--ink); font-family: inherit; transition: 0.18s;
-        }
+        .q-role { background: #14141a; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; color: var(--ink); font-family: inherit; }
         .q-role:hover { border-color: var(--signal); background: rgba(245,158,11,0.08); }
         .q-role strong { display: block; font-size: 13px; }
         .q-role span { font-size: 11px; color: var(--muted); }
 
-        /* ВЕРХНЯ ПАНЕЛЬ */
-        .topbar {
-            position: sticky; top: 0; z-index: 100; background: rgba(10,10,14,0.94); backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--line); padding: 10px 18px;
-            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-        }
-        .tb-left { display: flex; align-items: center; gap: 12px; }
+        .topbar { position: sticky; top: 0; z-index: 100; background: rgba(10,10,14,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .tb-left { display: flex; align-items: center; gap: 10px; }
         .role-badge { background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.45); color: #fde68a; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
         .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-        .n-tab {
-            padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
-            background: var(--panel); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
-        }
+        .n-tab { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
         .n-tab.active { background: var(--signal); color: #000; border-color: var(--signal); }
 
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 8px 14px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
-            cursor: pointer; border: 1px solid transparent; font-family: inherit; transition: 0.18s; white-space: nowrap;
-        }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid transparent; font-family: inherit; transition: 0.16s; white-space: nowrap; }
         .btn-amber { background: var(--signal); color: #000; }
-        .btn-amber:hover { background: #fbbf24; }
         .btn-green { background: var(--free); color: #000; }
+        .btn-mono { background: linear-gradient(135deg, #1f1f26, #2d1b4e); color: #f3e8ff; border-color: var(--mono); }
+        .btn-mono:hover { background: var(--mono); color: #fff; }
         .btn-red { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.45); }
-        .btn-red:hover { background: #ef4444; color: #fff; }
         .btn-ghost { background: #15151c; color: var(--ink); border-color: #2e2e38; }
         .btn-ghost:hover { border-color: var(--signal); color: var(--signal); }
 
         .view-pane { display: none; padding: 16px; max-width: 1420px; margin: 0 auto; }
         .view-pane.active { display: block; }
 
-        /* КАРТА ЗАЛУ В POS + WINDOWS-КОНСТРУКТОР */
-        .pos-toolbar {
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-            background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px;
-        }
+        .pos-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px; }
         .zoom-bar { display: inline-flex; align-items: center; gap: 6px; }
         .plan-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px; overflow: auto; }
         .zoom-holder { position: relative; margin: 0 auto; }
         .cad-stage {
             position: relative; width: 1120px; height: 610px; transform-origin: top left;
-            background:
-                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
-                #07070a;
-            background-size: 24px 24px, 24px 24px, 100% 100%;
-            border-radius: 14px; user-select: none; overflow: hidden;
+            background: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px), #07070a;
+            background-size: 24px 24px, 24px 24px, 100% 100%; border-radius: 14px; user-select: none; overflow: hidden;
         }
         .cad-walls { position: absolute; inset: 0; width: 1120px; height: 610px; pointer-events: none; z-index: 2; }
         .z-bar { position: absolute; left: 26px; top: 24px; width: 368px; height: 68px; background: #121216; border: 1.5px solid #383842; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: "Unbounded", sans-serif; font-size: 17px; color: var(--signal); letter-spacing: 0.2em; pointer-events: none; z-index: 2; }
@@ -105,148 +72,52 @@
         .z-door-main { left: 24px; top: 504px; width: 70px; height: 94px; border-left: 2px solid #52525e; border-right: 2px solid #52525e; }
         .z-door-terrace { left: 402px; top: 510px; width: 78px; height: 88px; color: var(--free); border-left: 2px solid #285e48; border-right: 2px solid #285e48; }
 
-        /* ХІТБОКСИ СТІН */
         .wall-hitboxes-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; display: none; }
         .show-hitboxes .wall-hitboxes-layer { display: block; }
-        .wall-hb {
-            position: absolute; border: 1px dashed rgba(239, 68, 68, 0.25);
-            background: rgba(239, 68, 68, 0.035); border-radius: 6px;
-            transition: background 0.12s, border-color 0.12s;
-        }
-        .wall-hb.hb-hit {
-            border: 2px solid #ef4444; background: rgba(239, 68, 68, 0.24);
-            box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
-        }
+        .wall-hb { position: absolute; border: 1px dashed rgba(239,68,68,0.25); background: rgba(239,68,68,0.035); border-radius: 6px; }
+        .wall-hb.hb-hit { border: 2px solid #ef4444; background: rgba(239,68,68,0.24); }
 
-        /* === WINDOWS 11 AERO SNAP СКЛЯНИЙ КОНТУР ПРИЛИПАННЯ === */
         .drop-target-ghost {
             display: none; position: absolute; z-index: 16; pointer-events: none;
-            background: rgba(56, 189, 248, 0.16);
-            backdrop-filter: blur(6px);
-            border: 2px solid rgba(125, 211, 252, 0.92);
-            border-radius: 10px;
-            box-shadow: 0 10px 32px rgba(14, 165, 233, 0.32), inset 0 0 18px rgba(125, 211, 252, 0.18);
-            transition: left 0.08s cubic-bezier(.2, .9, .3, 1), top 0.08s cubic-bezier(.2, .9, .3, 1), width 0.08s, height 0.08s;
+            background: rgba(56,189,248,0.16); backdrop-filter: blur(6px);
+            border: 2px solid rgba(125,211,252,0.92); border-radius: 10px;
+            transition: left 0.08s cubic-bezier(.2,.9,.3,1), top 0.08s cubic-bezier(.2,.9,.3,1);
         }
-        .drop-target-tag {
-            position: absolute; bottom: -23px; left: 50%; transform: translateX(-50%);
-            background: rgba(8, 47, 73, 0.95); color: #bae6fd; border: 1px solid #38bdf8;
-            font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
-            white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.8);
-        }
+        .drop-target-tag { position: absolute; bottom: -23px; left: 50%; transform: translateX(-50%); background: rgba(8,47,73,0.95); color: #bae6fd; border: 1px solid #38bdf8; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
 
-        .align-guide-x, .align-guide-y {
-            display: none; position: absolute; z-index: 15; pointer-events: none;
-            background: rgba(56, 189, 248, 0.75);
-            box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
-        }
-        .align-guide-x { height: 1px; left: 12px; right: 12px; }
-        .align-guide-y { width: 1px; top: 12px; bottom: 12px; }
-
-        /* БАЗОВІ СТОЛИ (КАСА) */
-        .cad-table {
-            position: absolute; background: rgba(255,255,255,0.025); border: 1.5px solid #2c2c36;
-            border-radius: 12px; cursor: pointer; color: var(--ink); font-family: inherit;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            z-index: 10;
-        }
+        .cad-table { position: absolute; background: rgba(255,255,255,0.025); border: 1.5px solid #2c2c36; border-radius: 12px; cursor: pointer; color: var(--ink); font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; }
         .cad-table:hover { border-color: var(--signal); z-index: 14; }
+        .tbl-comment-pill { position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); background: #1e1b4b; color: #c4b5fd; border: 1px solid #6366f1; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 999px; max-width: 96%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; z-index: 6; pointer-events: none; }
 
-        /* === ВІКНА WINDOWS У РЕЖИМІ КОНСТРУКТОРА === */
+        /* WINDOWS 11 ВІКНА В КОНСТРУКТОРІ (БЕЗ СКИДАННЯ РОЗМІРІВ!) */
         .cad-table.win-box {
-            background: rgba(22, 24, 32, 0.86);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 8px;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
-            padding-top: 20px;
-            touch-action: none;
-            cursor: move;
-            transition: left 0.14s cubic-bezier(.2, .9, .3, 1), top 0.14s cubic-bezier(.2, .9, .3, 1), box-shadow 0.15s, border-color 0.15s;
+            background: rgba(22,24,32,0.88); backdrop-filter: blur(8px);
+            border: 1px solid rgba(56,189,248,0.42); border-radius: 8px;
+            padding-top: 20px; touch-action: none; cursor: move;
+            transition: left 0.12s cubic-bezier(.2,.9,.3,1), top 0.12s cubic-bezier(.2,.9,.3,1);
         }
-        .show-hitboxes .cad-table.win-box {
-            border-color: rgba(56, 189, 248, 0.42);
-        }
-        .cad-table.win-box:hover {
-            border-color: rgba(125, 211, 252, 0.85);
-            z-index: 20;
-        }
-        .cad-table.win-box.edit-sel {
-            border: 1.5px solid var(--win-blue) !important;
-            background: rgba(24, 33, 48, 0.92) !important;
-            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 14px 32px rgba(0, 0, 0, 0.8);
-            z-index: 25;
-        }
-        /* Під час руху мишкою — 0 затримки (1:1 з курсором як у Windows!) */
-        .cad-table.win-box.is-dragging,
-        .cad-table.win-box.is-resizing {
-            transition: none !important;
-            z-index: 50 !important;
-            box-shadow: 0 26px 56px rgba(0, 0, 0, 0.92), 0 0 0 1.5px #7dd3fc !important;
-            opacity: 0.93;
-        }
-        .cad-table.win-box.drag-blocked {
-            box-shadow: 0 26px 56px rgba(0, 0, 0, 0.92), 0 0 0 2px #ef4444 !important;
-        }
-        /* Чуже вікно, в чий хітбокс вперлися */
-        .cad-table.hb-conflict {
-            border: 2px solid #ef4444 !important;
-            background: rgba(127, 29, 29, 0.45) !important;
-            box-shadow: 0 0 20px rgba(239, 68, 68, 0.55) !important;
-            z-index: 22;
-        }
+        .cad-table.win-box.edit-sel { border: 2px solid var(--win-blue) !important; background: rgba(24,33,48,0.94) !important; z-index: 25; }
+        .cad-table.win-box.is-dragging, .cad-table.win-box.is-resizing { transition: none !important; z-index: 50 !important; box-shadow: 0 24px 50px rgba(0,0,0,0.92), 0 0 0 1.5px #7dd3fc !important; }
+        .cad-table.hb-conflict { border: 2px solid #ef4444 !important; background: rgba(127,29,29,0.45) !important; }
 
-        /* Верхня шапка вікна Windows (Title Bar) */
-        .win-titlebar {
-            position: absolute; top: 0; left: 0; right: 0; height: 20px;
-            background: rgba(255, 255, 255, 0.06);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 7px 7px 0 0;
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 2px 0 6px;
-            font-size: 9.5px; font-weight: 700; color: #cbd5e1;
-            cursor: move;
-        }
-        .cad-table.edit-sel .win-titlebar {
-            background: rgba(56, 189, 248, 0.2);
-            color: #f0f9ff;
-        }
-        .win-title-txt {
-            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none;
-        }
-        .win-ctrls { display: flex; align-items: center; height: 100%; }
-        .win-btn {
-            width: 19px; height: 18px; border: none; background: transparent;
-            color: #cbd5e1; font-size: 10px; font-weight: 700; cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center;
-            border-radius: 4px; transition: background 0.12s, color 0.12s;
-        }
-        .win-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+        .win-titlebar { position: absolute; top: 0; left: 0; right: 0; height: 20px; background: rgba(255,255,255,0.07); border-bottom: 1px solid rgba(255,255,255,0.1); border-radius: 7px 7px 0 0; display: flex; align-items: center; justify-content: space-between; padding: 0 2px 0 6px; font-size: 9.5px; font-weight: 700; color: #e2e8f0; }
+        .win-ctrls { display: flex; align-items: center; }
+        .win-btn { width: 19px; height: 18px; border: none; background: transparent; color: #cbd5e1; font-size: 10px; font-weight: 700; cursor: pointer; border-radius: 4px; }
+        .win-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
         .win-btn.win-close:hover { background: #e81123; color: #fff; }
 
-        /* === 8 ГРАНЕЙ ТА КУТІВ РОЗТЯГУВАННЯ ЯК У ВІКНАХ WINDOWS === */
         .rz-handle { position: absolute; z-index: 32; touch-action: none; }
-        .rz-n { top: -4px; left: 7px; right: 7px; height: 8px; cursor: ns-resize; }
-        .rz-s { bottom: -4px; left: 7px; right: 7px; height: 8px; cursor: ns-resize; }
-        .rz-w { left: -4px; top: 7px; bottom: 7px; width: 8px; cursor: ew-resize; }
-        .rz-e { right: -4px; top: 7px; bottom: 7px; width: 8px; cursor: ew-resize; }
-
-        .rz-nw { top: -5px; left: -5px; width: 11px; height: 11px; cursor: nwse-resize; }
-        .rz-ne { top: -5px; right: -5px; width: 11px; height: 11px; cursor: nesw-resize; }
-        .rz-sw { bottom: -5px; left: -5px; width: 11px; height: 11px; cursor: nesw-resize; }
-        .rz-se { bottom: -5px; right: -5px; width: 11px; height: 11px; cursor: nwse-resize; }
-
-        /* Кутові маркери на активному вікні */
-        .cad-table.edit-sel .rz-nw::after,
-        .cad-table.edit-sel .rz-ne::after,
-        .cad-table.edit-sel .rz-sw::after,
-        .cad-table.edit-sel .rz-se::after {
-            content: ""; display: block; width: 7px; height: 7px; margin: 2px;
-            background: #fff; border: 1.5px solid #0284c7; border-radius: 2px;
-        }
+        .rz-n { top: -4px; left: 8px; right: 8px; height: 8px; cursor: ns-resize; }
+        .rz-s { bottom: -4px; left: 8px; right: 8px; height: 8px; cursor: ns-resize; }
+        .rz-w { left: -4px; top: 8px; bottom: 8px; width: 8px; cursor: ew-resize; }
+        .rz-e { right: -4px; top: 8px; bottom: 8px; width: 8px; cursor: ew-resize; }
+        .rz-nw { top: -5px; left: -5px; width: 12px; height: 12px; cursor: nwse-resize; }
+        .rz-ne { top: -5px; right: -5px; width: 12px; height: 12px; cursor: nesw-resize; }
+        .rz-sw { bottom: -5px; left: -5px; width: 12px; height: 12px; cursor: nesw-resize; }
+        .rz-se { bottom: -5px; right: -5px; width: 12px; height: 12px; cursor: nwse-resize; }
 
         .tbl-badge { position: absolute; top: -9px; right: -4px; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; z-index: 5; pointer-events: none; }
-        .win-box .tbl-badge { display: none; }
+        .win-box .tbl-badge, .win-box .tbl-comment-pill { display: none; }
         .b-free { background: #063322; color: #6ee7b7; border: 1px solid var(--free); }
         .b-res { background: #431a04; color: #fdba74; border: 1px solid var(--reserved); }
         .b-occ { background: #450a0a; color: #fca5a5; border: 1px solid var(--occupied); }
@@ -260,88 +131,61 @@
         .top-surf { background: #141418; border: 2px solid var(--free); border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; text-align: center; padding: 3px; }
         .top-surf strong { font-family: "Unbounded", sans-serif; font-size: 10.5px; }
         .top-surf small { font-size: 9px; color: #86efac; }
-
         .st-reserved .top-surf { background: #271306; border-color: var(--reserved); }
         .st-reserved .seat { background: #3b1906; border-color: var(--reserved); }
         .st-occupied .top-surf { background: #280a0a; border-color: var(--occupied); }
         .st-occupied .seat { background: #3f0d0d; border-color: var(--occupied); }
 
-        .add-templates-bar {
-            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-            background: #111117; border: 1px solid #2b2b36; border-radius: 14px; padding: 10px 14px; margin-bottom: 10px;
-        }
-        .tpl-btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-
-        .editor-panel {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px;
-            background: #121218; border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px;
-        }
+        .editor-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: #121218; border: 1px solid rgba(56,189,248,0.45); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px; }
         .ed-field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
-        .ed-field input, .ed-field select {
-            width: 100%; padding: 7px 10px; border-radius: 9px; border: 1px solid #2e2e38;
-            background: #07070a; color: var(--ink); font-size: 12.5px; font-family: inherit;
-        }
-        .save-indicator {
-            font-size: 12px; font-weight: 700; color: var(--free);
-            padding: 5px 12px; border-radius: 999px; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.35);
-        }
+        .ed-field input, .ed-field select { width: 100%; padding: 7px 10px; border-radius: 9px; border: 1px solid #2e2e38; background: #07070a; color: var(--ink); font-size: 12.5px; font-family: inherit; }
 
-        /* МОДАЛКА ТЕРМІНАЛУ СТОЛУ */
-        .pos-modal {
-            display: none; position: fixed; inset: 0; z-index: 300;
-            background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); padding: 14px; overflow-y: auto;
-        }
+        /* МОДАЛКА ТЕРМІНАЛУ СТОЛУ ТА "З СОБОЮ" */
+        .pos-modal { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); padding: 12px; overflow-y: auto; }
         .pos-modal.open { display: flex; align-items: center; justify-content: center; }
-        .pos-window {
-            background: var(--panel); border: 1px solid #2e2e38; border-radius: 22px;
-            width: 100%; max-width: 1100px; min-height: 580px; max-height: 94vh;
-            display: grid; grid-template-columns: 1.35fr 0.95fr; overflow: hidden;
-        }
-        .pos-menu-side { padding: 18px; border-right: 1px solid var(--line); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-        .pos-check-side { padding: 18px; background: #09090c; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+        .pos-window { background: var(--panel); border: 1px solid #2e2e38; border-radius: 22px; width: 100%; max-width: 1180px; height: 92vh; display: grid; grid-template-columns: 1.38fr 1fr; overflow: hidden; }
+        .pos-menu-side { padding: 16px; border-right: 1px solid var(--line); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .pos-check-side { padding: 16px; background: #09090c; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
 
-        .pos-dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 9px; }
-        .p-dish {
-            background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
-            text-align: left; color: var(--ink); cursor: pointer; font-family: inherit; transition: 0.15s;
-        }
-        .p-dish:hover { border-color: var(--signal); transform: translateY(-2px); }
-        .p-dish strong { display: block; font-size: 13px; line-height: 1.25; margin-bottom: 6px; }
+        .cats-scroll-pos { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; flex-shrink: 0; }
+        .pos-dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 8px; overflow-y: auto; padding-right: 4px; }
+        .p-dish { background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 11px; text-align: left; color: var(--ink); cursor: pointer; font-family: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; }
+        .p-dish:hover { border-color: var(--signal); }
+        .p-dish strong { font-size: 12.5px; line-height: 1.25; }
         .p-dish span { font-family: "Unbounded", sans-serif; font-size: 12px; color: var(--signal); }
-        .p-dish small { display: block; font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+        .p-dish small { font-size: 10px; color: var(--muted); }
 
-        .check-list { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 10px 12px; min-height: 180px; max-height: 270px; overflow-y: auto; }
-        .chk-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid #1c1c24; font-size: 13px; }
-        .chk-row:last-child { border-bottom: none; }
+        .check-list { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 8px 11px; min-height: 150px; max-height: 230px; overflow-y: auto; }
+        .chk-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #1c1c24; font-size: 12.5px; }
         .chk-qty { display: inline-flex; align-items: center; gap: 7px; background: #191922; border-radius: 999px; padding: 2px 8px; }
         .chk-qty button { background: none; border: none; color: var(--signal); font-size: 15px; font-weight: 800; cursor: pointer; }
 
-        .note-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
-        .n-chip { background: #16161e; border: 1px solid #2b2b36; color: #d4d4dc; padding: 4px 10px; border-radius: 999px; font-size: 11px; cursor: pointer; }
-        .n-chip:hover { border-color: var(--signal); color: var(--signal); }
-
-        .runner-modal-box {
-            background: #fff; color: #000; border-radius: 16px; padding: 22px; width: 100%; max-width: 380px;
-            font-family: "Courier New", monospace; box-shadow: 0 25px 70px rgba(0,0,0,0.95);
+        .service-toggle {
+            width: 100%; padding: 9px 12px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
+            cursor: pointer; font-family: inherit; border: 1px dashed #3f3f4e; background: #13131a; color: var(--muted);
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
         }
-        .runner-station { border-top: 2px dashed #000; padding-top: 8px; margin-top: 10px; }
-        .runner-station h4 { font-size: 14px; background: #000; color: #fff; padding: 3px 8px; margin-bottom: 6px; }
-        .runner-line { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; padding: 3px 0; }
+        .service-toggle.on { background: rgba(52,211,153,0.14); border: 1.5px solid var(--free); color: #6ee7b7; }
 
-        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
-        .kpi-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+        .runner-modal-box { background: #fff; color: #000; border-radius: 16px; padding: 20px; width: 100%; max-width: 380px; font-family: "Courier New", monospace; }
+        .runner-station { border-top: 2px dashed #000; padding-top: 8px; margin-top: 10px; }
+        .runner-station h4 { font-size: 13px; background: #000; color: #fff; padding: 3px 8px; margin-bottom: 6px; }
+        .runner-line { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; padding: 2px 0; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .kpi-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
         .kpi-card span { color: var(--muted); font-size: 12px; display: block; margin-bottom: 6px; }
-        .kpi-card strong { font-family: "Unbounded", sans-serif; font-size: 24px; color: var(--signal); }
+        .kpi-card strong { font-family: "Unbounded", sans-serif; font-size: 22px; color: var(--signal); }
 
         .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
         .info-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
         table.data-tbl { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
-        table.data-tbl th, table.data-tbl td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13px; }
+        table.data-tbl th, table.data-tbl td { padding: 10px 13px; text-align: left; border-bottom: 1px solid var(--line); font-size: 12.5px; }
         table.data-tbl th { color: var(--muted); font-size: 11px; text-transform: uppercase; background: #09090c; }
 
-        @media (max-width: 860px) {
-            .pos-window { grid-template-columns: 1fr; max-height: 95vh; overflow-y: auto; }
-            .pos-menu-side { border-right: none; border-bottom: 1px solid var(--line); }
+        @media (max-width: 900px) {
+            .pos-window { grid-template-columns: 1fr; height: auto; max-height: 95vh; overflow-y: auto; }
+            .pos-menu-side { max-height: 46vh; border-right: none; border-bottom: 1px solid var(--line); }
         }
         @media print {
             body * { visibility: hidden; }
@@ -353,56 +197,52 @@
 </head>
 <body>
 
-    <!-- 1. ВХІД ЗА PIN-КОДОМ -->
+    <!-- ВХІД ЗА PIN-КОДОМ -->
     <div class="login-screen" id="loginScreen">
         <div class="login-box">
             <span style="color:var(--signal); font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;">Кафе «Доміно» • Кодима</span>
             <h1 class="display" style="font-size:24px; margin-top:6px;">Вхід у Staff POS</h1>
-            <p style="color:var(--muted); font-size:13px; margin-top:6px;">Введіть особистий PIN-код або оберіть акаунт нижче:</p>
-
+            <p style="color:var(--muted); font-size:13px; margin-top:6px;">Введіть особистий PIN-код або оберіть акаунт:</p>
             <input type="password" id="pinInput" class="pin-input" maxlength="4" placeholder="••••" inputmode="numeric">
             <button type="button" class="btn btn-amber" id="pinLoginBtn" style="width:100%; padding:12px;">Увійти в зміну →</button>
             <p id="pinErr" style="color:#ef4444; font-size:12px; margin-top:8px; display:none;">Невірний PIN-код</p>
-
             <div class="quick-roles" id="quickRolesBox"></div>
-            <a href="index.html" style="display:inline-block; margin-top:16px; color:var(--muted); font-size:12px; text-decoration:none;">← Повернутись на сайт для гостей</a>
+            <a href="index.html" style="display:inline-block; margin-top:16px; color:var(--muted); font-size:12px; text-decoration:none;">← На сайт для гостей</a>
         </div>
     </div>
 
-    <!-- 2. ШАПКА СИСТЕМИ -->
+    <!-- ШАПКА СИСТЕМИ -->
     <header class="topbar">
         <div class="tb-left">
-            <strong class="display" style="font-size:16px;">DOMINO <span style="color:var(--signal);">POS</span></strong>
+            <strong class="display" style="font-size:15px;">DOMINO <span style="color:var(--signal);">POS</span></strong>
             <span class="role-badge" id="currentUserBadge">Назар • Офіціант</span>
         </div>
 
         <div class="nav-tabs" id="navTabs">
-            <button type="button" class="n-tab active" data-pane="paneHall">🗺️ Зал & Каса</button>
-            <button type="button" class="n-tab" data-pane="paneRunners">🖨️ Бігунки кухні (<span id="runnersCount">0</span>)</button>
-            <button type="button" class="n-tab role-admin" data-pane="paneBookings">📅 Онлайн-броні</button>
-            <button type="button" class="n-tab role-admin" data-pane="paneEditor">🪟 Вікна столів (Конструктор)</button>
-            <button type="button" class="n-tab role-owner" data-pane="paneOwner">👑 Власник & Персонал</button>
+            <button type="button" class="n-tab active" data-pane="paneHall">🗺️ Карта залу</button>
+            <button type="button" class="n-tab" data-pane="paneTakeaway">🥡 Замовлення з собою (<span id="twCount">0</span>)</button>
+            <button type="button" class="n-tab" data-pane="paneReport">📊 Звіт офіціанта</button>
+            <button type="button" class="n-tab" data-pane="paneRunners">🖨️ Бігунки (<span id="runnersCount">0</span>)</button>
+            <button type="button" class="n-tab role-admin" data-pane="paneEditor">🪟 Вікна столів</button>
+            <button type="button" class="n-tab role-owner" data-pane="paneOwner">👑 Власник</button>
         </div>
 
-        <div style="display:flex; gap:8px;">
-            <a href="index.html" target="_blank" class="btn btn-ghost" style="text-decoration:none; font-size:12px;">🌐 Сайт гостей</a>
+        <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-amber" id="quickNewTakeawayBtn" style="padding:7px 12px; font-size:12px;">🥡 + З собою</button>
             <button type="button" class="btn btn-ghost" id="logoutBtn" style="font-size:12px;">Вийти</button>
         </div>
     </header>
 
-    <!-- ВКЛАДКА 1: ЖИВИЙ ЗАЛ & КАСА -->
+    <!-- ВКЛАДКА 1: ЖИВА КАРТА ЗАЛУ -->
     <main class="view-pane active" id="paneHall">
         <div class="pos-toolbar">
             <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:13px; font-weight:700;">
                 <span>🟢 Вільні: <b id="stFree" style="color:var(--free);">0</b></span>
                 <span>🟠 Бронь: <b id="stRes" style="color:var(--reserved);">0</b></span>
                 <span>🔴 Зайняті: <b id="stOcc" style="color:var(--occupied);">0</b></span>
-                <button type="button" class="btn btn-amber role-admin" id="jumpToEditorBtn" style="padding:6px 13px;">
-                    🪟 Керувати вікнами столів (Додати / Розставити)
-                </button>
+                <button type="button" class="btn btn-ghost role-admin" id="jumpToEditorBtn" style="padding:5px 12px;">🪟 Редагувати посадку</button>
             </div>
             <div class="zoom-bar">
-                <span style="font-size:12px; color:var(--muted);">Масштаб:</span>
                 <button type="button" class="btn btn-ghost" id="posZoomOut" style="padding:4px 10px;">−</button>
                 <strong id="posZoomVal" style="color:var(--signal); min-width:42px; text-align:center;">100%</strong>
                 <button type="button" class="btn btn-ghost" id="posZoomIn" style="padding:4px 10px;">+</button>
@@ -431,88 +271,134 @@
         </div>
     </main>
 
-    <!-- ВКЛАДКА 2: СТРІЧКА БІГУНКІВ КУХНІ -->
-    <section class="view-pane" id="paneRunners">
-        <div style="margin-bottom:16px;">
-            <h2 class="display" style="font-size:20px;">🖨️ Активні бігунки по цехах (Кухня / Мангал / Суші / Бар)</h2>
-            <p style="color:var(--muted); font-size:13px;">Кожне пробите офіціантом замовлення автоматично летить у Poster POS та ділиться на зустрічки по цехах.</p>
+    <!-- ВКЛАДКА 2: ЗАМОВЛЕННЯ "З СОБОЮ / ДОСТАВКА" (БЕЗ КАРТИ ЗАЛУ, ЯК У POSTER!) -->
+    <section class="view-pane" id="paneTakeaway">
+        <div class="pos-toolbar">
+            <div>
+                <h2 class="display" style="font-size:18px;">🥡 Замовлення «З собою» та Доставка (поза картою залу)</h2>
+                <span style="font-size:12.5px; color:var(--muted);">Ці замовлення не займають столики на схемі залу, одразу друкують бігунки на кухню і закриваються Готівкою або Монобанком.</span>
+            </div>
+            <button type="button" class="btn btn-amber" id="newTakeawayBtn">➕ Створити замовлення «З собою»</button>
         </div>
-        <div class="card-grid" id="runnersGrid"></div>
-    </section>
 
-    <!-- ВКЛАДКА 3: ОНЛАЙН-БРОНІ З САЙТУ -->
-    <section class="view-pane" id="paneBookings">
-        <h2 class="display" style="font-size:20px; margin-bottom:14px;">📅 Замовлення та бронювання з клієнтського сайту</h2>
+        <div class="card-grid" id="takeawayGrid" style="margin-bottom:24px;"></div>
+
+        <h3 class="display" style="font-size:15px; margin-bottom:10px; color:var(--muted);">🌐 Історія онлайн-заявок із клієнтського сайту</h3>
         <div class="card-grid" id="bookingsGrid"></div>
     </section>
 
-    <!-- ВКЛАДКА 4: WINDOWS-КОНСТРУКТОР СТОЛІВ -->
+    <!-- ВКЛАДКА 3: ЗВІТ КОЖНОГО ОФІЦІАНТА (КОКТЕЙЛІ / КАСА / ГОТІВКА / МОНОБАНК / ОБСЛУГОВУВАННЯ 5%) -->
+    <section class="view-pane" id="paneReport">
+        <div class="pos-toolbar">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <h2 class="display" style="font-size:18px;">📊 Звіт за зміну:</h2>
+                <select id="reportWaiterFilter" style="padding:8px 14px; border-radius:10px; background:#07070a; color:var(--signal); border:1px solid var(--signal); font-weight:700; font-family:inherit;"></select>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost" id="printShiftReportBtn">🖨️ Друк звіту (80мм)</button>
+                <button type="button" class="btn btn-amber" id="tgShiftReportBtn">📤 Відправити звіт у Telegram</button>
+            </div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card" style="border-color:rgba(245,158,11,0.5);">
+                <span>🍸 Продано коктейлів</span>
+                <strong id="repCocktails">0 шт.</strong>
+                <small id="repCocktailsSum" style="display:block; color:var(--muted); margin-top:4px;">на 0 ₴</small>
+            </div>
+            <div class="kpi-card">
+                <span>💰 Загальна каса</span>
+                <strong id="repTotalKas">0 ₴</strong>
+                <small id="repChecksCount" style="display:block; color:var(--muted); margin-top:4px;">0 закритих чеків</small>
+            </div>
+            <div class="kpi-card">
+                <span>💵 Готівка</span>
+                <strong id="repCash" style="color:var(--free);">0 ₴</strong>
+            </div>
+            <div class="kpi-card" style="border-color:rgba(168,85,247,0.45);">
+                <span>🐾 Монобанк</span>
+                <strong id="repMono" style="color:#d8b4fe;">0 ₴</strong>
+            </div>
+            <div class="kpi-card">
+                <span>🛎️ Сума обслуговування (5%)</span>
+                <strong id="repService" style="color:#38bdf8;">0 ₴</strong>
+            </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 0.9fr 1.4fr; gap:16px;" class="rep-split">
+            <div class="info-card">
+                <h3 class="display" style="font-size:14px; margin-bottom:10px;">🍹 Деталізація проданих коктейлів</h3>
+                <div id="repCocktailList" style="font-size:13px; color:var(--muted);"></div>
+            </div>
+            <div>
+                <h3 class="display" style="font-size:14px; margin-bottom:10px;">🧾 Закриті столи та замовлення</h3>
+                <table class="data-tbl">
+                    <thead><tr><th>Час</th><th>Стіл / Замовлення</th><th>Фіцик</th><th>Оплата</th><th>Коктейлі</th><th>5% Обсл.</th><th>Сума</th></tr></thead>
+                    <tbody id="repChecksBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: БІГУНКИ КУХНІ -->
+    <section class="view-pane" id="paneRunners">
+        <h2 class="display" style="font-size:19px; margin-bottom:12px;">🖨️ Активні бігунки по цехах</h2>
+        <div class="card-grid" id="runnersGrid"></div>
+    </section>
+
+    <!-- ВКЛАДКА 5: КОНСТРУКТОР ВІКОН СТОЛІВ (ХІТБОКСИ БЕЗ СКИДАННЯ РОЗМІРУ!) -->
     <section class="view-pane" id="paneEditor">
         <div class="pos-toolbar">
             <div>
-                <strong class="display" style="font-size:15px; color:var(--win-blue);">🪟 Віконний конструктор залу (як у Windows 11)</strong>
-                <span style="display:block; font-size:12px; color:var(--muted);">Тягніть вікно столу за шапку або центр • Розтягуйте за <b>будь-яку з 4 сторін чи 4 кутів (↔ ↕ ↖↘)</b> • Синій скляний контур показує прилипання без перетину хітбоксів.</span>
+                <strong class="display" style="font-size:15px; color:var(--win-blue);">🪟 Віконний конструктор залу (Хітбокси + Фіксація розміру)</strong>
+                <span style="display:block; font-size:12px; color:var(--muted);">Розтягуйте будь-який стіл за 4 сторони чи 4 кути — розмір надійно фіксується і ніколи не скидається!</span>
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                <span class="save-indicator" id="saveStatusBadge">✓ Синхронізовано з сайтом</span>
-                <button type="button" class="btn btn-ghost" id="undoDeleteBtn" style="display:none;">↩ Повернути видалений</button>
-                <button type="button" class="btn btn-ghost" id="resetDefaultBtn">↺ Скинути до 15 столів</button>
-                <button type="button" class="btn btn-amber" id="saveLayoutBtn">💾 Зберегти посадку</button>
+                <span id="saveStatusBadge" style="font-size:12px; color:var(--free); font-weight:700;">✓ Збережено</span>
+                <button type="button" class="btn btn-ghost" id="undoDeleteBtn" style="display:none;">↩ Повернути</button>
+                <button type="button" class="btn btn-ghost" id="resetDefaultBtn">↺ Скинути 15 столів</button>
+                <button type="button" class="btn btn-amber" id="saveLayoutBtn">💾 Зберегти</button>
             </div>
         </div>
 
-        <div class="add-templates-bar">
-            <div class="tpl-btns">
-                <strong style="font-size:12px; color:var(--win-blue); margin-right:4px;">➕ Нове вікно столу:</strong>
-                <button type="button" class="btn btn-ghost" data-addtpl="2">+ На 2 ос.</button>
-                <button type="button" class="btn btn-ghost" data-addtpl="4">+ На 4 ос.</button>
-                <button type="button" class="btn btn-ghost" data-addtpl="5">+ На 4–5 ос.</button>
-                <button type="button" class="btn btn-ghost" data-addtpl="7">+ Великий 6–7 ос.</button>
-                <button type="button" class="btn btn-ghost" data-addtpl="9">+ Банкет 8–10 ос.</button>
+        <div class="pos-toolbar" style="padding:10px 14px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <strong style="font-size:12px; color:var(--win-blue);">➕ Додати стіл:</strong>
+                <button type="button" class="btn btn-ghost" data-addtpl="2">+ 2 ос.</button>
+                <button type="button" class="btn btn-ghost" data-addtpl="4">+ 4 ос.</button>
+                <button type="button" class="btn btn-ghost" data-addtpl="5">+ 4–5 ос.</button>
+                <button type="button" class="btn btn-ghost" data-addtpl="7">+ 6–7 ос.</button>
+                <button type="button" class="btn btn-ghost" data-addtpl="9">+ Банкет 10 ос.</button>
             </div>
-
-            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                <label style="font-size:12px; color:var(--ink); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
-                    <input type="checkbox" id="showHitboxesChk" checked> 📦 Межі хітбоксів
-                </label>
-                <label style="font-size:12px; color:var(--ink); display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
-                    <input type="checkbox" id="snapGridChk" checked> 🧲 Прилипання (Snap)
-                </label>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <label style="font-size:12px; cursor:pointer;"><input type="checkbox" id="showHitboxesChk" checked> 📦 Хітбокси</label>
+                <label style="font-size:12px; cursor:pointer;"><input type="checkbox" id="snapGridChk" checked> 🧲 Прилипання</label>
                 <button type="button" class="btn btn-ghost" id="dupTableBtn">⧉ Дублювати</button>
-                <button type="button" class="btn btn-red" id="delTableBtn">✕ Закрити (Видалити)</button>
+                <button type="button" class="btn btn-red" id="delTableBtn">✕ Видалити</button>
             </div>
         </div>
 
-        <div class="editor-panel" id="editorControls">
-            <div class="ed-field">
-                <label>Назва столу</label>
-                <input type="text" id="edNum">
-            </div>
+        <div class="editor-panel">
+            <div class="ed-field"><label>Назва столу</label><input type="text" id="edNum"></div>
             <div class="ed-field">
                 <label>Зона залу</label>
                 <select id="edZoneGroup">
                     <option value="bar|Під баром">Під баром</option>
                     <option value="main45|Основний зал">Основний зал / Тераса</option>
-                    <option value="6|Центр залу">Центр залу (Великі)</option>
+                    <option value="6|Центр залу">Центр залу</option>
                     <option value="kabinka|Зала «Кабінка»">Зала «Кабінка»</option>
                 </select>
             </div>
+            <div class="ed-field"><label>Ширина вікна: <b id="edWVal">104</b>px</label><input type="range" id="edWinW" min="76" max="340" value="104"></div>
+            <div class="ed-field"><label>Висота вікна: <b id="edHVal">112</b>px</label><input type="range" id="edWinH" min="84" max="340" value="112"></div>
             <div class="ed-field">
-                <label>Ширина стільниці: <b id="edWVal">52</b>px</label>
-                <input type="range" id="edSurfW" min="36" max="150" value="52">
-            </div>
-            <div class="ed-field">
-                <label>Висота стільниці: <b id="edHVal">72</b>px</label>
-                <input type="range" id="edSurfH" min="42" max="180" value="72">
-            </div>
-            <div class="ed-field">
-                <label>Посадочних місць</label>
+                <label>Місць</label>
                 <select id="edSeats">
                     <option value="2|2 ос.">2 ос.</option>
                     <option value="4|4 ос.">4 ос.</option>
                     <option value="5|4–5 ос.">4–5 ос.</option>
                     <option value="7|6–7 ос.">6–7 ос.</option>
-                    <option value="9|8–10 ос.">8–10 ос. (Банкет)</option>
+                    <option value="9|8–10 ос.">8–10 ос.</option>
                 </select>
             </div>
             <div class="ed-field">
@@ -525,21 +411,10 @@
             <div class="ed-field">
                 <label>Крайній стілець</label>
                 <select id="edEndPos">
-                    <option value="">Немає (парні)</option>
-                    <option value="top">Зверху (до центру)</option>
-                    <option value="bottom">Знизу (до центру)</option>
+                    <option value="">Немає</option>
+                    <option value="top">Зверху</option>
+                    <option value="bottom">Знизу</option>
                 </select>
-            </div>
-        </div>
-
-        <div class="pos-toolbar" style="padding:8px 14px; margin-bottom:10px;">
-            <span style="font-size:12px; color:var(--muted);">Вікон столів у залі: <b id="edTotalCount" style="color:var(--ink);">15</b></span>
-            <div class="zoom-bar">
-                <span style="font-size:12px; color:var(--muted);">Масштаб:</span>
-                <button type="button" class="btn btn-ghost" id="edZoomOut" style="padding:3px 9px;">−</button>
-                <strong id="edZoomVal" style="color:var(--win-blue); min-width:42px; text-align:center;">100%</strong>
-                <button type="button" class="btn btn-ghost" id="edZoomIn" style="padding:3px 9px;">+</button>
-                <button type="button" class="btn btn-ghost" id="edZoomFit" style="padding:3px 9px;">⛶ Вмістити</button>
             </div>
         </div>
 
@@ -558,207 +433,203 @@
                     <div class="z-kab-title">Кабінка</div>
                     <div class="z-door z-door-main">🚪<br>Вхід</div>
                     <div class="z-door z-door-terrace">🌿 Тераса</div>
-
                     <div class="wall-hitboxes-layer" id="wallHitboxesLayer"></div>
-
-                    <div class="align-guide-x" id="alignGuideX"></div>
-                    <div class="align-guide-y" id="alignGuideY"></div>
-
-                    <!-- Скляний контур прилипання Windows Aero Snap -->
-                    <div class="drop-target-ghost" id="dropTargetGhost">
-                        <span class="drop-target-tag" id="dropTargetTag">🪟 Стане сюди</span>
-                    </div>
-
+                    <div class="drop-target-ghost" id="dropTargetGhost"><span class="drop-target-tag" id="dropTargetTag">🪟 Стане сюди</span></div>
                     <div id="editorTablesLayer"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ВКЛАДКА 5: КАБІНЕТ ВЛАСНИКА -->
+    <!-- ВКЛАДКА 6: КАБІНЕТ ВЛАСНИКА -->
     <section class="view-pane" id="paneOwner">
-        <div class="kpi-grid">
-            <div class="kpi-card"><span>💰 Закрита каса за сьогодні</span><strong id="kpiClosed">0 ₴</strong></div>
-            <div class="kpi-card"><span>🔥 Відкриті столи в залі зараз</span><strong id="kpiOpen">0 ₴</strong></div>
-            <div class="kpi-card"><span>🧾 Кількість закритих чеків</span><strong id="kpiCount">0</strong></div>
-            <div class="kpi-card"><span>📊 Середній чек</span><strong id="kpiAvg">0 ₴</strong></div>
+        <div class="pos-toolbar">
+            <h2 class="display" style="font-size:18px;">👑 Панель Власника «Доміно»</h2>
+            <button type="button" class="btn btn-red" id="resetShiftBtn">🔄 Закрити день (Обнулити зміну)</button>
         </div>
-
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:18px;">
             <div>
-                <h3 class="display" style="font-size:16px; margin-bottom:10px;">👨‍🍳 Виручка по офіціантах (Фіциках)</h3>
+                <h3 class="display" style="font-size:15px; margin-bottom:10px;">👨‍🍳 Зведена таблиця по всіх офіціантах</h3>
                 <table class="data-tbl">
-                    <thead><tr><th>Офіціант</th><th>Закрито чеків</th><th>Активні столи</th><th>Сума каси</th></tr></thead>
+                    <thead><tr><th>Фіцик</th><th>Чеків</th><th>Коктейлів</th><th>5% Обсл.</th><th>Готівка</th><th>Монобанк</th><th>Всього</th></tr></thead>
                     <tbody id="waiterStatsBody"></tbody>
                 </table>
-
-                <div class="info-card" style="margin-top:16px; border-color:rgba(245,158,11,0.4);">
-                    <strong style="color:var(--signal); display:block; margin-bottom:6px;">🔌 Зв'язок із Poster POS та принтерами бігунків</strong>
-                    <p style="font-size:12.5px; color:var(--muted); line-height:1.55;">
-                        Статус токена Poster: <b id="posterTokenStatus" style="color:#fde68a;">Перевірка...</b><br>
-                        Щоб бігунки автоматично вилітали з термопринтерів на кухні «Доміно»: додайте <code>POSTER_API_TOKEN</code> у Vercel та увімкніть у Poster <i>«Автоприйом онлайн-замовлень»</i>.
-                    </p>
-                </div>
             </div>
-
             <div>
-                <h3 class="display" style="font-size:16px; margin-bottom:10px;">🔑 Акаунти та PIN-коди персоналу</h3>
+                <h3 class="display" style="font-size:15px; margin-bottom:10px;">🔑 Акаунти та PIN-коди персоналу</h3>
                 <table class="data-tbl" style="margin-bottom:12px;">
                     <thead><tr><th>Ім'я</th><th>Роль</th><th>PIN</th><th></th></tr></thead>
                     <tbody id="staffListBody"></tbody>
                 </table>
-
-                <form id="addStaffForm" class="info-card" style="display:grid; grid-template-columns: 1fr 1fr 90px auto; gap:8px; align-items:center;">
+                <form id="addStaffForm" class="info-card" style="display:grid; grid-template-columns: 1fr 1fr 86px auto; gap:8px;">
                     <input type="text" id="newStaffName" placeholder="Ім'я" required style="padding:8px; border-radius:8px; border:1px solid var(--line); background:#050507; color:#fff;">
                     <select id="newStaffRole" style="padding:8px; border-radius:8px; border:1px solid var(--line); background:#050507; color:#fff;">
                         <option value="waiter">Офіціант (Фіцик)</option>
                         <option value="admin">Адміністратор</option>
                         <option value="owner">Власник</option>
                     </select>
-                    <input type="text" id="newStaffPin" placeholder="PIN 4 цифри" maxlength="4" required style="padding:8px; border-radius:8px; border:1px solid var(--line); background:#050507; color:#fff;">
+                    <input type="text" id="newStaffPin" placeholder="PIN" maxlength="4" required style="padding:8px; border-radius:8px; border:1px solid var(--line); background:#050507; color:#fff;">
                     <button type="submit" class="btn btn-amber">+ Додати</button>
                 </form>
             </div>
         </div>
     </section>
 
-    <!-- МОДАЛКА ТЕРМІНАЛУ СТОЛУ -->
+    <!-- МОДАЛКА ТЕРМІНАЛУ СТОЛУ / ЗАМОВЛЕННЯ "З СОБОЮ" -->
     <div class="pos-modal" id="tableTerminalModal">
         <div class="pos-window">
             <div class="pos-menu-side">
-                <div class="nav-tabs" id="posMenuCats">
-                    <button type="button" class="n-tab active" data-c="all">Усе</button>
-                    <button type="button" class="n-tab" data-c="grill">🔥 Мангал</button>
-                    <button type="button" class="n-tab" data-c="sushi">🍣 Суші</button>
-                    <button type="button" class="n-tab" data-c="sets">🍱 Сети</button>
-                    <button type="button" class="n-tab" data-c="pizza">🍕 Піца</button>
-                    <button type="button" class="n-tab" data-c="bar">🍸 Бар</button>
-                </div>
+                <input type="search" id="posSearchInput" placeholder="🔍 Швидкий пошук у повному меню (531 поз.)..." style="width:100%; padding:10px 14px; border-radius:11px; border:1px solid #32323e; background:#060608; color:#fff; font-size:13.5px; font-family:inherit;">
+                <div class="cats-scroll-pos" id="posMenuCats"></div>
                 <div class="pos-dishes" id="posDishesGrid"></div>
             </div>
 
             <div class="pos-check-side">
                 <div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
                         <div>
-                            <h3 class="display" style="font-size:18px;" id="termTableTitle">Стіл №1</h3>
-                            <span style="font-size:12px; color:var(--muted);" id="termTableMeta">Під баром • 4 ос.</span>
+                            <h3 class="display" style="font-size:17px;" id="termTableTitle">Стіл №1</h3>
+                            <span style="font-size:11.5px; color:var(--muted);" id="termTableMeta">Під баром • 4 ос.</span>
                         </div>
                         <button type="button" class="btn btn-ghost" id="closeTermBtn">✕</button>
                     </div>
 
-                    <div style="background:#13131a; border:1px solid var(--line); border-radius:12px; padding:9px 12px; margin-bottom:10px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                        <span style="font-size:11.5px; color:var(--muted);">Бронь:</span>
-                        <input type="time" id="resTimeInput" value="19:00" style="background:#060608; color:#fff; border:1px solid #2e2e38; border-radius:8px; padding:4px 8px; font-size:12px;">
-                        <input type="text" id="resNameInput" placeholder="Ім'я гостя" style="background:#060608; color:#fff; border:1px solid #2e2e38; border-radius:8px; padding:4px 8px; font-size:12px; width:110px;">
-                        <button type="button" class="btn btn-ghost" id="setResBtn" style="padding:5px 10px; font-size:11.5px; color:#fdba74;">🔒 Бронь</button>
-                        <button type="button" class="btn btn-ghost" id="setFreeBtn" style="padding:5px 10px; font-size:11.5px; color:var(--free);">🟢 Звільнити</button>
+                    <!-- ЗМІНА ОФІЦІАНТА (ПЕРЕКИДАННЯ СТОЛИКА) -->
+                    <div style="background:#13131a; border:1px solid var(--line); border-radius:11px; padding:7px 10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <span style="font-size:12px; color:var(--muted);">👨‍🍳 Офіціант:</span>
+                        <select id="termWaiterSelect" style="flex:1; padding:5px 8px; border-radius:8px; background:#060608; color:#fde68a; border:1px solid #343442; font-weight:700; font-family:inherit;"></select>
+                        <button type="button" class="btn btn-ghost" id="transferWaiterBtn" style="padding:5px 10px; font-size:11.5px;">⇄ Перекинути</button>
+                    </div>
+
+                    <!-- ПОЛЕ ІМЕНІ КЛІЄНТА (ДЛЯ "З СОБОЮ") АБО БРОНІ (ДЛЯ СТОЛУ) -->
+                    <div id="boxForTakeawayClient" style="display:none; margin-bottom:8px;">
+                        <input type="text" id="twClientInput" placeholder="🥡 Ім'я гостя / Час самовивозу (напр. Ігор на 19:20)" style="width:100%; padding:8px 11px; border-radius:10px; border:1px solid var(--signal); background:#050507; color:#fff; font-size:12.5px;">
+                    </div>
+
+                    <div id="boxForTableRes" style="background:#13131a; border:1px solid var(--line); border-radius:11px; padding:7px 10px; margin-bottom:8px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                        <span style="font-size:11px; color:var(--muted);">Бронь:</span>
+                        <input type="time" id="resTimeInput" value="19:00" style="background:#060608; color:#fff; border:1px solid #2e2e38; border-radius:7px; padding:3px 7px; font-size:12px;">
+                        <input type="text" id="resNameInput" placeholder="Ім'я" style="background:#060608; color:#fff; border:1px solid #2e2e38; border-radius:7px; padding:3px 7px; font-size:12px; width:95px;">
+                        <button type="button" class="btn btn-ghost" id="setResBtn" style="padding:4px 9px; font-size:11px; color:#fdba74;">🔒 Бронь</button>
+                        <button type="button" class="btn btn-ghost" id="setFreeBtn" style="padding:4px 9px; font-size:11px; color:var(--free);">🟢 Вільний</button>
+                    </div>
+
+                    <!-- КОМЕНТАР ДО СТОЛУ -->
+                    <div style="display:flex; gap:6px; margin-bottom:8px;">
+                        <input type="text" id="tableCommentInput" placeholder="💬 Коментар до столу (напр. Іменинник, дитяче крісло...)" style="flex:1; padding:7px 10px; border-radius:10px; border:1px solid #323242; background:#050507; color:#c4b5fd; font-size:12.5px;">
+                        <button type="button" class="btn btn-ghost" id="saveTableCommentBtn" style="padding:6px 10px; font-size:11.5px;">💾</button>
                     </div>
 
                     <div class="check-list" id="termCheckList"></div>
 
-                    <div style="margin-top:10px;">
-                        <span style="font-size:11px; color:var(--muted);">Коментар на бігунок кухні:</span>
-                        <div class="note-chips">
-                            <span class="n-chip" data-note="Без цибулі">Без цибулі</span>
-                            <span class="n-chip" data-note="Прожарка Medium">Medium</span>
-                            <span class="n-chip" data-note="Подати все разом">Подати разом</span>
-                            <span class="n-chip" data-note="Напої одразу">Напої одразу</span>
-                        </div>
-                        <input type="text" id="termNoteInput" placeholder="Коментар для кухаря / бармена..." style="width:100%; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#050507; color:#fff; font-size:13px;">
-                    </div>
+                    <input type="text" id="termNoteInput" placeholder="🍳 Коментар на бігунок кухні (без цибулі, подати разом...)" style="width:100%; margin-top:8px; padding:8px 11px; border-radius:10px; border:1px solid var(--line); background:#050507; color:#fff; font-size:12.5px;">
                 </div>
 
                 <div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px dashed #2e2e38; margin-bottom:8px;">
-                        <span style="color:var(--muted);">Сума по столу:</span>
-                        <strong class="display" style="font-size:20px; color:var(--signal);" id="termTotalSum">0 ₴</strong>
+                    <!-- КНОПКА ПРОБИТИ ОБСЛУГОВУВАННЯ 5% -->
+                    <button type="button" class="service-toggle" id="serviceFeeBtn">
+                        <span id="serviceFeeLabel">🛎️ + Пробити обслуговування (5%)</span>
+                        <strong id="serviceFeeAmount">0 ₴</strong>
+                    </button>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-top:1px dashed #2e2e38; margin-bottom:8px;">
+                        <span style="color:var(--muted); font-size:12.5px;" id="termSubInfo">Страви: 0 ₴</span>
+                        <strong class="display" style="font-size:19px; color:var(--signal);" id="termTotalSum">0 ₴</strong>
                     </div>
 
-                    <button type="button" class="btn btn-amber" id="punchPosterBtn" style="width:100%; padding:13px; font-size:14px; margin-bottom:8px;">
+                    <button type="button" class="btn btn-amber" id="punchPosterBtn" style="width:100%; padding:12px; font-size:13.5px; margin-bottom:8px;">
                         🔥 ПРОБИТИ В POSTER → БІГУНОК НА КУХНЮ
                     </button>
 
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
-                        <button type="button" class="btn btn-green" id="payCardBtn">💳 Оплата Картка</button>
-                        <button type="button" class="btn btn-ghost" id="payCashBtn" style="border-color:var(--free); color:var(--free);">💵 Оплата Готівка</button>
+                        <button type="button" class="btn btn-green" id="payCashBtn" style="padding:10px;">💵 Закрити Готівка</button>
+                        <button type="button" class="btn btn-mono" id="payMonoBtn" style="padding:10px;">🐾 Закрити Монобанк</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- МОДАЛКА БІГУНКА КУХНІ -->
+    <!-- МОДАЛКА ТЕРМОЧЕКУ / БІГУНКА / ЗВІТУ 80ММ -->
     <div class="pos-modal" id="runnerModal">
         <div>
             <div class="runner-modal-box" id="runnerPrintArea"></div>
             <div class="no-print" style="display:flex; gap:8px; margin-top:12px; justify-content:center;">
-                <button type="button" class="btn btn-amber" onclick="window.print()">🖨️ Друкувати бігунок (80мм)</button>
-                <button type="button" class="btn btn-ghost" id="closeRunnerModal">Готово</button>
+                <button type="button" class="btn btn-amber" onclick="window.print()">🖨️ Друкувати (80мм)</button>
+                <button type="button" class="btn btn-ghost" id="closeRunnerModal">Закрити</button>
             </div>
         </div>
     </div>
 
     <script>
-        const STORAGE_KEY = "domino_erp_state_v5";
+        const STORAGE_KEY = "domino_erp_state_v6";
         const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("domino_erp_sync") : null;
 
         const WALL_OBSTACLES = [
-            { id: "w_bar", name: "Бар", x: 26, y: 24, w: 368, h: 68 },
-            { id: "w_bardiv", name: "Перегородка бару", x: 403, y: 12, w: 6, h: 96 },
-            { id: "w_staff", name: "Службове", x: 716, y: 24, w: 380, h: 176 },
-            { id: "w_kab1", name: "Стіна Кабінки", x: 711, y: 200, w: 6, h: 142 },
-            { id: "w_kab2", name: "Стіна Кабінки", x: 711, y: 448, w: 6, h: 138 },
-            { id: "w_kab3", name: "Стіна Кабінки (низ)", x: 711, y: 582, w: 381, h: 6 },
-            { id: "w_door1", name: "Прохід Вхід", x: 24, y: 504, w: 70, h: 94 },
-            { id: "w_door2", name: "Вихід на терасу", x: 402, y: 510, w: 78, h: 88 }
+            { id: "w_bar", x: 26, y: 24, w: 368, h: 68 },
+            { id: "w_bardiv", x: 403, y: 12, w: 6, h: 96 },
+            { id: "w_staff", x: 716, y: 24, w: 380, h: 176 },
+            { id: "w_kab1", x: 711, y: 200, w: 6, h: 142 },
+            { id: "w_kab2", x: 711, y: 448, w: 6, h: 138 },
+            { id: "w_kab3", x: 711, y: 582, w: 381, h: 6 },
+            { id: "w_door1", x: 24, y: 504, w: 70, h: 94 },
+            { id: "w_door2", x: 402, y: 510, w: 78, h: 88 }
         ];
 
-        const TABLE_GAP = 4;
-        const WALL_GAP = 2;
+        const TABLE_GAP = 4, WALL_GAP = 2;
         const STAGE_MIN_X = 16, STAGE_MIN_Y = 16, STAGE_MAX_X = 1104, STAGE_MAX_Y = 594;
-        const MIN_WIN_W = 82, MIN_WIN_H = 88, MAX_WIN_W = 240, MAX_WIN_H = 260;
+        const MIN_WIN_W = 76, MIN_WIN_H = 84, MAX_WIN_W = 340, MAX_WIN_H = 340;
 
         const BASE_15_TABLES = [
-            { id: "t1", num: "Стіл №1", zone: "Під баром", cap: "4 ос.", seatsCount: 4, orient: "vert", endPos: null, group: "bar", x: 54, y: 112, w: 120, h: 108, surfW: 52, surfH: 72, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t2", num: "Стіл №2", zone: "Під баром", cap: "4 ос.", seatsCount: 4, orient: "vert", endPos: null, group: "bar", x: 218, y: 112, w: 120, h: 108, surfW: 52, surfH: 72, status: "reserved", resTime: "19:00", resName: "Олександр", waiter: "", orderItems: [] },
-            { id: "t3", num: "Стіл №3", zone: "Біля входу", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 102, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t4", num: "Стіл №4", zone: "Основний зал", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 202, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t5", num: "Стіл №5", zone: "Біля входу на терасу", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 302, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t6", num: "Стіл №6", zone: "Центр залу (верх)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "bottom", group: "6", x: 444, y: 26, w: 112, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t7", num: "Стіл №7", zone: "Центр залу (верх)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "bottom", group: "6", x: 576, y: 26, w: 112, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t8", num: "Стіл №8", zone: "Центр (біля тераси)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "top", group: "6", x: 490, y: 418, w: 104, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t9", num: "Стіл №9", zone: "Центр (біля Кабінки)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "top", group: "6", x: 602, y: 418, w: 104, h: 164, surfW: 54, surfH: 100, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t10", num: "Стіл №10", zone: "Зала «Кабінка» (верх)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 738, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t11", num: "Стіл №11", zone: "Зала «Кабінка» (верх)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 858, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "reserved", resTime: "20:00", resName: "Марина", waiter: "", orderItems: [] },
-            { id: "t12", num: "Стіл №12", zone: "Зала «Кабінка» (верх)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 978, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t13", num: "Стіл №13", zone: "Зала «Кабінка» (низ)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 738, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t14", num: "Стіл №14", zone: "Зала «Кабінка» (низ)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 858, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] },
-            { id: "t15", num: "Стіл №15", zone: "Зала «Кабінка» (низ)", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 978, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", resTime: "", resName: "", waiter: "", orderItems: [] }
+            { id: "t1", num: "Стіл №1", zone: "Під баром", cap: "4 ос.", seatsCount: 4, orient: "vert", endPos: null, group: "bar", x: 54, y: 112, w: 120, h: 108, surfW: 52, surfH: 72, status: "free", orderItems: [] },
+            { id: "t2", num: "Стіл №2", zone: "Під баром", cap: "4 ос.", seatsCount: 4, orient: "vert", endPos: null, group: "bar", x: 218, y: 112, w: 120, h: 108, surfW: 52, surfH: 72, status: "reserved", resTime: "19:00", resName: "Олександр", orderItems: [] },
+            { id: "t3", num: "Стіл №3", zone: "Біля входу", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 102, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", orderItems: [] },
+            { id: "t4", num: "Стіл №4", zone: "Основний зал", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 202, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", orderItems: [] },
+            { id: "t5", num: "Стіл №5", zone: "Біля тераси", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "main45", x: 302, y: 468, w: 92, h: 112, surfW: 48, surfH: 68, status: "free", orderItems: [] },
+            { id: "t6", num: "Стіл №6", zone: "Центр залу", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "bottom", group: "6", x: 444, y: 26, w: 112, h: 164, surfW: 54, surfH: 100, status: "free", orderItems: [] },
+            { id: "t7", num: "Стіл №7", zone: "Центр залу", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "bottom", group: "6", x: 576, y: 26, w: 112, h: 164, surfW: 54, surfH: 100, status: "free", orderItems: [] },
+            { id: "t8", num: "Стіл №8", zone: "Центр (тераса)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "top", group: "6", x: 490, y: 418, w: 104, h: 164, surfW: 54, surfH: 100, status: "free", orderItems: [] },
+            { id: "t9", num: "Стіл №9", zone: "Центр (Кабінка)", cap: "6–7 ос.", seatsCount: 7, orient: "vert", endPos: "top", group: "6", x: 602, y: 418, w: 104, h: 164, surfW: 54, surfH: 100, status: "free", orderItems: [] },
+            { id: "t10", num: "Стіл №10", zone: "Зала «Кабінка»", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 738, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", orderItems: [] },
+            { id: "t11", num: "Стіл №11", zone: "Зала «Кабінка»", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 858, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "reserved", resTime: "20:00", resName: "Марина", orderItems: [] },
+            { id: "t12", num: "Стіл №12", zone: "Зала «Кабінка»", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "bottom", group: "kabinka", x: 978, y: 218, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", orderItems: [] },
+            { id: "t13", num: "Стіл №13", zone: "Зала «Кабінка»", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 738, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", orderItems: [] },
+            { id: "t14", num: "Стіл №14", zone: "Зала «Кабінка»", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 858, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", orderItems: [] },
+            { id: "t15", num: "Стіл №15", zone: "Зала «Кабінка»", cap: "4–5 ос.", seatsCount: 5, orient: "vert", endPos: "top", group: "kabinka", x: 978, y: 458, w: 104, h: 112, surfW: 48, surfH: 68, status: "free", orderItems: [] }
         ];
 
-        const POS_MENU = [
-            { id: "d1", cat: "grill", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Шашлик свинячий", price: 380 },
-            { id: "d2", cat: "grill", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Шашлик курячий (270г)", price: 300 },
-            { id: "d3", cat: "grill", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Стейк «Нью-Йорк»", price: 680 },
-            { id: "d4", cat: "grill", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Люля-кебаб фірмовий", price: 260 },
-            { id: "d5", cat: "grill", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Шашлик із лосося", price: 700 },
-            { id: "d6", cat: "sets", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Великий Гриль-Сет", price: 1300 },
-            { id: "d7", cat: "sushi", station: "🍣 СУШІ-ЦЕХ", title: "Суші-шаурма з лососем", price: 260 },
-            { id: "d8", cat: "sushi", station: "🍣 СУШІ-ЦЕХ", title: "Суші-шаурма «Чікен»", price: 250 },
-            { id: "d9", cat: "sushi", station: "🍣 СУШІ-ЦЕХ", title: "Філадельфія Темпура", price: 270 },
-            { id: "d10", cat: "sushi", station: "🍣 СУШІ-ЦЕХ", title: "Рол Чеддер з креветкою", price: 240 },
-            { id: "d11", cat: "sets", station: "🍣 СУШІ-ЦЕХ", title: "Сет «Дубайський»", price: 1050 },
-            { id: "d12", cat: "sets", station: "🍣 СУШІ-ЦЕХ", title: "Сет «Сирний»", price: 1030 },
-            { id: "d13", cat: "pizza", station: "🍕 ПІЦЕРІЯ", title: "Піца «Чотири м'яса»", price: 260 },
-            { id: "d14", cat: "pizza", station: "🍕 ПІЦЕРІЯ", title: "Піца «Бургер»", price: 250 },
-            { id: "d15", cat: "pizza", station: "🍕 ПІЦЕРІЯ", title: "Пінерлі курка-гриби", price: 170 },
-            { id: "d16", cat: "pizza", station: "🍕 ПІЦЕРІЯ", title: "Пінерлі Грецька", price: 150 },
-            { id: "b1", cat: "bar", station: "🍸 БАР", title: "Лимонад фірмовий 0.4л", price: 85 },
-            { id: "b2", cat: "bar", station: "🍸 БАР", title: "Мохіто б/а 0.4л", price: 95 },
-            { id: "b3", cat: "bar", station: "🍸 БАР", title: "Капучино / Лате", price: 65 },
-            { id: "b4", cat: "bar", station: "🍸 БАР", title: "Coca-Cola 0.5л", price: 50 }
+        // Вбудована база основних страв і коктейлів + автоматичне підвантаження ВСІХ 531 позицій з domino5.ps.me!
+        let POS_MENU = [
+            { id: "fb_1", cat: "Головні страви", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Шашлик свинячий", price: 380, isCocktail: false },
+            { id: "fb_2", cat: "Головні страви", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Шашлик курячий 270г", price: 300, isCocktail: false },
+            { id: "fb_3", cat: "Головні страви", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Стейк «Нью-Йорк» 250г", price: 680, isCocktail: false },
+            { id: "fb_4", cat: "Головні страви", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Стейк «Рібай» 320г", price: 730, isCocktail: false },
+            { id: "fb_5", cat: "Головні страви", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Люля Кебаб", price: 260, isCocktail: false },
+            { id: "fb_6", cat: "Головні страви", station: "🔥 МАНГАЛ / ГАРЯЧИЙ ЦЕХ", title: "Гриль Сет", price: 1300, isCocktail: false },
+            { id: "fb_7", cat: "Японія", station: "🍣 СУШІ-ЦЕХ", title: "Суші-шаурма з лососем та ікрою", price: 260, isCocktail: false },
+            { id: "fb_8", cat: "Японія", station: "🍣 СУШІ-ЦЕХ", title: "Гаряча суші-шаурма «Чікен»", price: 250, isCocktail: false },
+            { id: "fb_9", cat: "Японія", station: "🍣 СУШІ-ЦЕХ", title: "Філадельфія класична 270г", price: 330, isCocktail: false },
+            { id: "fb_10", cat: "Японія", station: "🍣 СУШІ-ЦЕХ", title: "Золотий Дракон 300г", price: 450, isCocktail: false },
+            { id: "fb_11", cat: "Піца", station: "🍕 ПІЦЕРІЯ", title: "40см Піца «Доміно»", price: 400, isCocktail: false },
+            { id: "fb_12", cat: "Піца", station: "🍕 ПІЦЕРІЯ", title: "30см Піца «Доміно»", price: 300, isCocktail: false },
+            { id: "fb_13", cat: "Піца", station: "🍕 ПІЦЕРІЯ", title: "30см Піца «Чотири м'яса»", price: 300, isCocktail: false },
+            { id: "fb_14", cat: "Піца", station: "🍕 ПІЦЕРІЯ", title: "Пінерлі з куркою і грибами", price: 170, isCocktail: false },
+            { id: "fb_c1", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"Куба лібре\" 250мл", price: 100, isCocktail: true },
+            { id: "fb_c2", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"ДжинТонік\" 250мл", price: 80, isCocktail: true },
+            { id: "fb_c3", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"Апероль Шприц\"", price: 150, isCocktail: true },
+            { id: "fb_c4", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"Секс на пляжі\"", price: 150, isCocktail: true },
+            { id: "fb_c5", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"Текіла санрайз\"", price: 130, isCocktail: true },
+            { id: "fb_c6", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"Лонг-Айленд\"", price: 200, isCocktail: true },
+            { id: "fb_c7", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"Негроні\"", price: 180, isCocktail: true },
+            { id: "fb_c8", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"Порн Стар Мартіні\"", price: 200, isCocktail: true },
+            { id: "fb_c9", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"Віскі Сауер\"", price: 280, isCocktail: true },
+            { id: "fb_c10", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Май Тай", price: 230, isCocktail: true },
+            { id: "fb_c11", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Шот \"Б-52\"", price: 130, isCocktail: true },
+            { id: "fb_c12", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Шот \"Байрактар\"", price: 130, isCocktail: true },
+            { id: "fb_c13", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"Мохіто\" б/а", price: 80, isCocktail: true },
+            { id: "fb_c14", cat: "Коктейлі", station: "🍸 БАР (КОКТЕЙЛІ)", title: "Коктейль \"Лагуна\" б/а", price: 90, isCocktail: true }
         ];
+        let POS_CATS = ["Головні страви", "Коктейлі", "Японія", "Піца"];
 
         let state = {
             updatedAt: 0,
@@ -769,6 +640,7 @@
                 { id: "s3", name: "Адмін Залу", role: "admin", roleLabel: "Адміністратор", pin: "3333" },
                 { id: "s4", name: "Власник", role: "owner", roleLabel: "Власник «Доміно»", pin: "7777" }
             ],
+            takeawayOrders: [],
             runners: [],
             onlineBookings: [],
             closedChecks: []
@@ -776,19 +648,22 @@
 
         let currentUser = null;
         let activePaneId = "paneHall";
+        let termMode = "table"; // "table" | "takeaway"
         let activeTable = null;
+        let activeTakeaway = null;
         let workingItems = [];
+        let workingService5 = false;
         let posMenuCat = "all";
+        let posSearchQ = "";
         let editSelectedId = "t1";
         let lastDeletedTable = null;
         let isDraggingOrEditing = false;
+        let layoutSaveSeq = 0;
         let saveTimer = null;
         let posZoom = 1;
-        let edZoom = 1;
 
         (function initWallHitboxes() {
-            const layer = document.getElementById("wallHitboxesLayer");
-            layer.innerHTML = WALL_OBSTACLES.map((w) =>
+            document.getElementById("wallHitboxesLayer").innerHTML = WALL_OBSTACLES.map((w) =>
                 `<div class="wall-hb" data-wid="${w.id}" style="left:${w.x}px;top:${w.y}px;width:${w.w}px;height:${w.h}px;"></div>`
             ).join("");
         })();
@@ -797,88 +672,55 @@
             document.getElementById("editorStage").classList.toggle("show-hitboxes", e.target.checked);
         });
 
-        /* === СИСТЕМА ХІТБОКСІВ ТА WINDOWS SNAP ПРИЛИПАННЯ === */
+        /* ХІТБОКСИ ТА ПРИЛИПАННЯ ВІКОН */
         function rectsOverlap(ax, ay, aw, ah, bx, by, bw, bh, gap) {
             return ax < bx + bw + gap && ax + aw + gap > bx && ay < by + bh + gap && ay + ah + gap > by;
         }
-
         function clampToStage(x, y, w, h) {
-            return {
-                x: Math.max(STAGE_MIN_X, Math.min(STAGE_MAX_X - w, x)),
-                y: Math.max(STAGE_MIN_Y, Math.min(STAGE_MAX_Y - h, y))
-            };
+            return { x: Math.max(STAGE_MIN_X, Math.min(STAGE_MAX_X - w, x)), y: Math.max(STAGE_MIN_Y, Math.min(STAGE_MAX_Y - h, y)) };
         }
-
         function getCollisions(x, y, w, h, ignoreId) {
             const hits = [];
-            if (x < STAGE_MIN_X || y < STAGE_MIN_Y || x + w > STAGE_MAX_X || y + h > STAGE_MAX_Y) {
-                hits.push({ type: "bounds", id: "bounds" });
-            }
+            if (x < STAGE_MIN_X || y < STAGE_MIN_Y || x + w > STAGE_MAX_X || y + h > STAGE_MAX_Y) hits.push({ type: "bounds", id: "bounds" });
             for (const obs of WALL_OBSTACLES) {
-                if (rectsOverlap(x, y, w, h, obs.x, obs.y, obs.w, obs.h, WALL_GAP)) {
-                    hits.push({ type: "wall", id: obs.id, box: obs, gap: WALL_GAP });
-                }
+                if (rectsOverlap(x, y, w, h, obs.x, obs.y, obs.w, obs.h, WALL_GAP)) hits.push({ type: "wall", id: obs.id, box: obs, gap: WALL_GAP });
             }
             for (const other of (state.tables || [])) {
                 if (other.id === ignoreId) continue;
-                if (rectsOverlap(x, y, w, h, other.x, other.y, other.w, other.h, TABLE_GAP)) {
-                    hits.push({ type: "table", id: other.id, box: other, gap: TABLE_GAP });
-                }
+                if (rectsOverlap(x, y, w, h, other.x, other.y, other.w, other.h, TABLE_GAP)) hits.push({ type: "table", id: other.id, box: other, gap: TABLE_GAP });
             }
             return hits;
         }
 
-        // Магнітне вирівнювання вікна до сусідніх вікон столів як у Windows Snap
         function applyMagneticWindowSnap(x, y, w, h, ignoreId) {
-            if (!document.getElementById("snapGridChk").checked) return { x: Math.round(x), y: Math.round(y) };
-            let sx = Math.round(x / 4) * 4;
-            let sy = Math.round(y / 4) * 4;
-            const SNAP_DIST = 9;
-
+            if (!document.getElementById("snapGridChk").checked) return clampToStage(Math.round(x), Math.round(y), w, h);
+            let sx = Math.round(x / 4) * 4, sy = Math.round(y / 4) * 4;
             for (const other of (state.tables || [])) {
                 if (other.id === ignoreId) continue;
-                // Вирівнювання по одній лінії з сусіднім вікном
-                if (Math.abs(sx - other.x) <= SNAP_DIST) sx = other.x;
-                else if (Math.abs((sx + w) - (other.x + other.w)) <= SNAP_DIST) sx = other.x + other.w - w;
-                // Прилипання впритул зліва/справа з урахуванням TABLE_GAP
-                else if (Math.abs(sx - (other.x + other.w + TABLE_GAP)) <= SNAP_DIST) sx = other.x + other.w + TABLE_GAP;
-                else if (Math.abs((sx + w + TABLE_GAP) - other.x) <= SNAP_DIST) sx = other.x - w - TABLE_GAP;
-
-                if (Math.abs(sy - other.y) <= SNAP_DIST) sy = other.y;
-                else if (Math.abs((sy + h) - (other.y + other.h)) <= SNAP_DIST) sy = other.y + other.h - h;
-                else if (Math.abs(sy - (other.y + other.h + TABLE_GAP)) <= SNAP_DIST) sy = other.y + other.h + TABLE_GAP;
-                else if (Math.abs((sy + h + TABLE_GAP) - other.y) <= SNAP_DIST) sy = other.y - h - TABLE_GAP;
+                if (Math.abs(sx - other.x) <= 8) sx = other.x;
+                else if (Math.abs(sx - (other.x + other.w + TABLE_GAP)) <= 8) sx = other.x + other.w + TABLE_GAP;
+                else if (Math.abs((sx + w + TABLE_GAP) - other.x) <= 8) sx = other.x - w - TABLE_GAP;
+                if (Math.abs(sy - other.y) <= 8) sy = other.y;
+                else if (Math.abs(sy - (other.y + other.h + TABLE_GAP)) <= 8) sy = other.y + other.h + TABLE_GAP;
+                else if (Math.abs((sy + h + TABLE_GAP) - other.y) <= 8) sy = other.y - h - TABLE_GAP;
             }
             return clampToStage(sx, sy, w, h);
         }
 
-        function solveValidDropPosition(wantX, wantY, w, h, ignoreId, prevValidX, prevValidY) {
+        function solveValidDropPosition(wantX, wantY, w, h, ignoreId, prevX, prevY) {
             const snapped = applyMagneticWindowSnap(wantX, wantY, w, h, ignoreId);
             const directHits = getCollisions(snapped.x, snapped.y, w, h, ignoreId);
-            if (directHits.length === 0) {
-                return { x: snapped.x, y: snapped.y, blocked: false, hits: [] };
-            }
+            if (directHits.length === 0) return { x: snapped.x, y: snapped.y, blocked: false, hits: [] };
 
-            const candidates = [
-                { x: snapped.x, y: prevValidY },
-                { x: prevValidX, y: snapped.y }
-            ];
-
+            const candidates = [{ x: snapped.x, y: prevY }, { x: prevX, y: snapped.y }];
             directHits.forEach((hObj) => {
                 if (!hObj.box) return;
                 const b = hObj.box, g = hObj.gap;
                 candidates.push(
-                    { x: b.x - g - w, y: snapped.y },
-                    { x: b.x + b.w + g, y: snapped.y },
-                    { x: snapped.x, y: b.y - g - h },
-                    { x: snapped.x, y: b.y + b.h + g },
-                    { x: b.x - g - w, y: prevValidY },
-                    { x: b.x + b.w + g, y: prevValidY },
-                    { x: prevValidX, y: b.y - g - h },
-                    { x: prevValidX, y: b.y + b.h + g }
+                    { x: b.x - g - w, y: snapped.y }, { x: b.x + b.w + g, y: snapped.y },
+                    { x: snapped.x, y: b.y - g - h }, { x: snapped.x, y: b.y + b.h + g }
                 );
             });
-
             let best = null, bestDist = Infinity;
             for (const cand of candidates) {
                 const cl = clampToStage(Math.round(cand.x), Math.round(cand.y), w, h);
@@ -887,23 +729,21 @@
                     if (dist < bestDist) { bestDist = dist; best = cl; }
                 }
             }
-            if (best) return { x: best.x, y: best.y, blocked: true, hits: directHits };
-            return { x: prevValidX, y: prevValidY, blocked: true, hits: directHits };
+            return best ? { x: best.x, y: best.y, blocked: true, hits: directHits } : { x: prevX, y: prevY, blocked: true, hits: directHits };
         }
 
         function findNearestFreeSpot(prefX, prefY, w, h, ignoreId) {
             const start = clampToStage(Math.round(prefX), Math.round(prefY), w, h);
             if (getCollisions(start.x, start.y, w, h, ignoreId).length === 0) return start;
-
-            for (let radius = 12; radius <= 900; radius += 12) {
-                for (let dx = -radius; dx <= radius; dx += 12) {
-                    for (const dy of [-radius, radius]) {
+            for (let r = 10; r <= 850; r += 10) {
+                for (let dx = -r; dx <= r; dx += 10) {
+                    for (const dy of [-r, r]) {
                         const p = clampToStage(start.x + dx, start.y + dy, w, h);
                         if (getCollisions(p.x, p.y, w, h, ignoreId).length === 0) return p;
                     }
                 }
-                for (let dy = -radius + 12; dy <= radius - 12; dy += 12) {
-                    for (const dx of [-radius, radius]) {
+                for (let dy = -r + 10; dy <= r - 10; dy += 10) {
+                    for (const dx of [-r, r]) {
                         const p = clampToStage(start.x + dx, start.y + dy, w, h);
                         if (getCollisions(p.x, p.y, w, h, ignoreId).length === 0) return p;
                     }
@@ -913,61 +753,44 @@
         }
 
         function highlightConflicts(hits) {
-            const tableIds = new Set(hits.filter((h) => h.type === "table").map((h) => h.id));
-            const wallIds = new Set(hits.filter((h) => h.type === "wall").map((h) => h.id));
-            document.querySelectorAll("#editorTablesLayer .cad-table").forEach((el) => {
-                el.classList.toggle("hb-conflict", tableIds.has(el.dataset.tid));
-            });
-            document.querySelectorAll("#wallHitboxesLayer .wall-hb").forEach((el) => {
-                el.classList.toggle("hb-hit", wallIds.has(el.dataset.wid));
-            });
+            const tIds = new Set(hits.filter((h) => h.type === "table").map((h) => h.id));
+            const wIds = new Set(hits.filter((h) => h.type === "wall").map((h) => h.id));
+            document.querySelectorAll("#editorTablesLayer .cad-table").forEach((el) => el.classList.toggle("hb-conflict", tIds.has(el.dataset.tid)));
+            document.querySelectorAll("#wallHitboxesLayer .wall-hb").forEach((el) => el.classList.toggle("hb-hit", wIds.has(el.dataset.wid)));
         }
 
-        function updateAlignmentGuides(x, y, w, h, ignoreId) {
-            const gx = document.getElementById("alignGuideX");
-            const gy = document.getElementById("alignGuideY");
-            let matchY = null, matchX = null;
-            for (const other of (state.tables || [])) {
-                if (other.id === ignoreId) continue;
-                if (Math.abs(other.y - y) <= 1) matchY = y;
-                else if (Math.abs((other.y + other.h) - (y + h)) <= 1) matchY = y + h;
-                if (Math.abs(other.x - x) <= 1) matchX = x;
-                else if (Math.abs((other.x + other.w) - (x + w)) <= 1) matchX = x + w;
-            }
-            if (matchY !== null) { gx.style.display = "block"; gx.style.top = Math.round(matchY) + "px"; } else gx.style.display = "none";
-            if (matchX !== null) { gy.style.display = "block"; gy.style.left = Math.round(matchX) + "px"; } else gy.style.display = "none";
-        }
-
-        /* === СИНХРОНІЗАЦІЯ === */
+        /* СИНХРОНІЗАЦІЯ ТА ПІДВАНТАЖЕННЯ ВСІХ 531 СТРАВ З DOMINO5.PS.ME */
         function broadcastLocal(st) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
             if (bc) bc.postMessage(st);
         }
 
-        async function loadServerState() {
-            if (activePaneId === "paneEditor" || isDraggingOrEditing) return;
-            let localSt = null;
-            try { localSt = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (_) {}
-            if (localSt && Array.isArray(localSt.tables) && localSt.tables.length && localSt.updatedAt > state.updatedAt) {
-                state = localSt; renderAll();
+        let menuLoadedOnce = false;
+        async function loadServerState(withMenu) {
+            if (activePaneId === "paneEditor" || isDraggingOrEditing || layoutSaveSeq > 0) {
+                if (!withMenu) return;
             }
             try {
-                const r = await fetch("/api/poster");
+                const url = withMenu ? "/api/poster?menu=1" : "/api/poster";
+                const r = await fetch(url);
                 const d = await r.json();
-                if (d && d.ok && d.state) {
-                    document.getElementById("posterTokenStatus").textContent = d.livePoster
-                        ? "✅ Підключено (прямий автодрук у Poster POS)"
-                        : "⚡ Демо-режим (Web-бігунки + Telegram; додайте POSTER_API_TOKEN у Vercel для каси)";
-                    if (localSt && localSt.updatedAt > d.state.updatedAt) {
-                        await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "hydrate_state", clientState: localSt }) });
-                    } else if (d.state.updatedAt >= state.updatedAt) {
-                        state = d.state; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderAll();
+                if (d && d.ok) {
+                    if (Array.isArray(d.menuItems) && d.menuItems.length > 30) {
+                        POS_MENU = d.menuItems;
+                        POS_CATS = [...new Set(POS_MENU.map((x) => x.cat))];
+                        menuLoadedOnce = true;
+                        renderPosMenuCats();
+                    }
+                    if (d.state && activePaneId !== "paneEditor" && !isDraggingOrEditing) {
+                        state = d.state;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        renderAll();
                     }
                 }
             } catch (_) {}
         }
-        loadServerState();
-        setInterval(loadServerState, 6000);
+        loadServerState(true);
+        setInterval(() => loadServerState(!menuLoadedOnce), 7000);
         if (bc) bc.onmessage = (e) => { if (e.data && !isDraggingOrEditing && activePaneId !== "paneEditor") { state = e.data; renderAll(); } };
 
         /* АВТОРИЗАЦІЯ */
@@ -997,13 +820,9 @@
             switchPane("paneHall");
             renderAll();
         }
-
         document.getElementById("pinLoginBtn").addEventListener("click", () => loginWithPin(document.getElementById("pinInput").value));
         document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") loginWithPin(e.target.value); });
-        document.getElementById("logoutBtn").addEventListener("click", () => {
-            currentUser = null; document.getElementById("pinInput").value = "";
-            document.getElementById("loginScreen").classList.remove("hidden");
-        });
+        document.getElementById("logoutBtn").addEventListener("click", () => { currentUser = null; document.getElementById("pinInput").value = ""; document.getElementById("loginScreen").classList.remove("hidden"); });
 
         function switchPane(id) {
             activePaneId = id;
@@ -1011,11 +830,12 @@
             document.querySelectorAll("#navTabs .n-tab").forEach((t) => t.classList.toggle("active", t.dataset.pane === id));
             if (id === "paneEditor") { syncEditorFields(); renderEditor(); }
             if (id === "paneHall") renderHall();
+            if (id === "paneReport") renderShiftReport();
         }
         document.querySelectorAll("#navTabs .n-tab").forEach((t) => t.addEventListener("click", () => switchPane(t.dataset.pane)));
         document.getElementById("jumpToEditorBtn").addEventListener("click", () => switchPane("paneEditor"));
 
-        /* МАСШТАБ */
+        /* МАСШТАБ ЗАЛУ */
         function setPosZoom(z) {
             posZoom = Math.min(1.35, Math.max(0.32, Number(z.toFixed(2))));
             document.getElementById("posStage").style.transform = `scale(${posZoom})`;
@@ -1030,46 +850,40 @@
             setPosZoom(avail < 1120 ? avail / 1120 : 1);
         });
 
-        function setEdZoom(z) {
-            edZoom = Math.min(1.35, Math.max(0.32, Number(z.toFixed(2))));
-            document.getElementById("editorStage").style.transform = `scale(${edZoom})`;
-            document.getElementById("edZoomHolder").style.width = Math.round(1120 * edZoom) + "px";
-            document.getElementById("edZoomHolder").style.height = Math.round(610 * edZoom) + "px";
-            document.getElementById("edZoomVal").textContent = Math.round(edZoom * 100) + "%";
-        }
-        document.getElementById("edZoomIn").addEventListener("click", () => setEdZoom(edZoom + 0.12));
-        document.getElementById("edZoomOut").addEventListener("click", () => setEdZoom(edZoom - 0.12));
-        document.getElementById("edZoomFit").addEventListener("click", () => {
-            const avail = document.getElementById("edPlanWrap").clientWidth - 28;
-            setEdZoom(avail < 1120 ? avail / 1120 : 1);
-        });
-
-        function drawTableInner(t) {
+        /* ВІДМАЛЬОВКА СТОЛУ ЗА ЙОГО РЕАЛЬНИМИ t.w ТА t.h (РОЗМІР НІКОЛИ НЕ СКИДАЄТЬСЯ!) */
+        function drawTableInner(t, inEditor) {
             const label = t.num.replace("Стіл ", "");
             const pairs = Math.max(1, Math.min(5, Math.floor((t.seatsCount || 4) / 2)));
-            const sw = t.surfW || 50, sh = t.surfH || 72, st = t.status || "free";
-            const sum = (t.orderItems || []).reduce((s, i) => s + i.price * i.qty, 0);
+            const st = t.status || "free";
+            const sub = (t.orderItems || []).reduce((s, i) => s + i.price * i.qty, 0);
+            const sum = sub + (t.serviceFeeEnabled ? Math.round(sub * 0.05) : 0);
 
             let badge = `<span class="tbl-badge b-free">Вільний</span>`;
             if (st === "reserved") badge = `<span class="tbl-badge b-res">🔒 ${t.resTime || "Бронь"} ${t.resName ? "• " + t.resName : ""}</span>`;
             if (st === "occupied") badge = `<span class="tbl-badge b-occ">${sum} ₴ • ${t.waiter || "Зал"}</span>`;
+            const commentPill = t.tableComment ? `<span class="tbl-comment-pill">💬 ${t.tableComment}</span>` : "";
 
+            const topPad = inEditor ? 56 : 44;
             if (t.orient === "horiz") {
-                return `${badge}<div class="furn">
+                const visW = Math.max(36, (t.w || 110) - 38);
+                const visH = Math.max(32, (t.h || 100) - topPad);
+                return `${badge}${commentPill}<div class="furn">
                     <div class="c-row">${`<span class="seat"></span>`.repeat(pairs)}</div>
                     <div class="furn-mid">
                         ${t.endPos === "top" ? `<span class="seat lft"></span>` : ""}
-                        <div class="top-surf" style="width:${sh}px;height:${sw}px;"><strong>${label}</strong><small>${t.cap}</small></div>
+                        <div class="top-surf" style="width:${visW}px;height:${visH}px;"><strong>${label}</strong><small>${t.cap}</small></div>
                         ${t.endPos === "bottom" ? `<span class="seat rgt"></span>` : ""}
                     </div>
                     <div class="c-row">${`<span class="seat"></span>`.repeat(pairs)}</div>
                 </div>`;
             }
-            return `${badge}<div class="furn">
+            const visW = Math.max(36, (t.w || 104) - 46);
+            const visH = Math.max(38, (t.h || 112) - topPad);
+            return `${badge}${commentPill}<div class="furn">
                 ${t.endPos === "top" ? `<span class="seat"></span>` : ""}
                 <div class="furn-mid">
                     <div class="c-col">${`<span class="seat lft"></span>`.repeat(pairs)}</div>
-                    <div class="top-surf" style="width:${sw}px;height:${sh}px;"><strong>${label}</strong><small>${t.cap}</small></div>
+                    <div class="top-surf" style="width:${visW}px;height:${visH}px;"><strong>${label}</strong><small>${t.cap}</small></div>
                     <div class="c-col">${`<span class="seat rgt"></span>`.repeat(pairs)}</div>
                 </div>
                 ${t.endPos === "bottom" ? `<span class="seat"></span>` : ""}
@@ -1087,7 +901,7 @@
                 b.className = `cad-table st-${t.status || "free"}`;
                 b.style.left = t.x + "px"; b.style.top = t.y + "px";
                 b.style.width = t.w + "px"; b.style.height = t.h + "px";
-                b.innerHTML = drawTableInner(t);
+                b.innerHTML = drawTableInner(t, false);
                 b.addEventListener("click", () => openTableTerminal(t));
                 layer.appendChild(b);
             });
@@ -1096,86 +910,237 @@
             document.getElementById("stOcc").textContent = o;
         }
 
-        /* ТЕРМІНАЛ ОФІЦІАНТА */
+        /* === ТЕРМІНАЛ СТОЛУ ТА ЗАМОВЛЕНЬ "З СОБОЮ" === */
         const termModal = document.getElementById("tableTerminalModal");
+
+        function populateWaiterSelect(selectedName) {
+            const sel = document.getElementById("termWaiterSelect");
+            const list = state.staff || [];
+            sel.innerHTML = list.map((u) => `<option value="${u.name}" ${u.name === selectedName ? "selected" : ""}>${u.name} (${u.roleLabel})</option>`).join("");
+        }
+
         function openTableTerminal(t) {
+            termMode = "table";
             activeTable = t;
+            activeTakeaway = null;
             workingItems = JSON.parse(JSON.stringify(t.orderItems || []));
-            document.getElementById("termTableTitle").textContent = `${t.num} ${t.waiter ? "• Фіцик: " + t.waiter : ""}`;
+            workingService5 = Boolean(t.serviceFeeEnabled);
+
+            const assigned = t.waiter || (currentUser ? currentUser.name : "Назар");
+            populateWaiterSelect(assigned);
+
+            document.getElementById("termTableTitle").textContent = `${t.num}`;
             document.getElementById("termTableMeta").textContent = `${t.zone} • ${t.cap}`;
+            document.getElementById("boxForTableRes").style.display = "flex";
+            document.getElementById("boxForTakeawayClient").style.display = "none";
+            document.getElementById("tableCommentInput").value = t.tableComment || "";
             document.getElementById("termNoteInput").value = t.orderNote || "";
             document.getElementById("resTimeInput").value = t.resTime || "19:00";
             document.getElementById("resNameInput").value = t.resName || "";
-            renderPosDishes(); renderWorkingCheck();
+
+            renderPosMenuCats();
+            renderPosDishes();
+            renderWorkingCheck();
             termModal.classList.add("open");
         }
+
+        function openTakeawayTerminal(twObj) {
+            termMode = "takeaway";
+            activeTable = null;
+            activeTakeaway = twObj || {
+                id: "tw-" + Date.now(),
+                num: "Нове «З собою»",
+                clientName: "",
+                comment: "",
+                waiter: currentUser ? currentUser.name : "Адмін Залу",
+                serviceFeeEnabled: false,
+                orderItems: []
+            };
+            workingItems = JSON.parse(JSON.stringify(activeTakeaway.orderItems || []));
+            workingService5 = Boolean(activeTakeaway.serviceFeeEnabled);
+
+            populateWaiterSelect(activeTakeaway.waiter);
+            document.getElementById("termTableTitle").textContent = `🥡 ${activeTakeaway.num}`;
+            document.getElementById("termTableMeta").textContent = "Поза картою залу (вкладка Замовлення)";
+            document.getElementById("boxForTableRes").style.display = "none";
+            document.getElementById("boxForTakeawayClient").style.display = "block";
+            document.getElementById("twClientInput").value = activeTakeaway.clientName || "";
+            document.getElementById("tableCommentInput").value = activeTakeaway.comment || "";
+            document.getElementById("termNoteInput").value = "";
+
+            renderPosMenuCats();
+            renderPosDishes();
+            renderWorkingCheck();
+            termModal.classList.add("open");
+        }
+
+        document.getElementById("quickNewTakeawayBtn").addEventListener("click", () => openTakeawayTerminal(null));
+        document.getElementById("newTakeawayBtn").addEventListener("click", () => openTakeawayTerminal(null));
         document.getElementById("closeTermBtn").addEventListener("click", () => termModal.classList.remove("open"));
+
+        function renderPosMenuCats() {
+            const box = document.getElementById("posMenuCats");
+            const prio = ["Головні страви", "Коктейлі", "Японія", "Піца", "Шаурма, хот-дог, сулугуні", "Салати", "Гарячі закуски", "Холодні закуски", "Закуски до пива", "Перші страви", "Гарнір", "Сніданки", "Десерти", "Морозиво", "Безалкогольні напої", "Алкогольні напої", "Соус", "Банкетні страви", "Загальне", "Одноразова тара"];
+            const sorted = [...POS_CATS].sort((a, b) => (prio.indexOf(a) === -1 ? 99 : prio.indexOf(a)) - (prio.indexOf(b) === -1 ? 99 : prio.indexOf(b)));
+            box.innerHTML = `<button type="button" class="n-tab ${posMenuCat === "all" ? "active" : ""}" data-c="all">Усе (${POS_MENU.length})</button>` +
+                sorted.map((c) => `<button type="button" class="n-tab ${posMenuCat === c ? "active" : ""}" data-c="${c}">${c === "Коктейлі" ? "🍸 " + c : c}</button>`).join("");
+            box.querySelectorAll(".n-tab").forEach((b) => b.addEventListener("click", () => {
+                posMenuCat = b.dataset.c; renderPosMenuCats(); renderPosDishes();
+            }));
+        }
+
+        document.getElementById("posSearchInput").addEventListener("input", (e) => {
+            posSearchQ = e.target.value.trim().toLowerCase();
+            renderPosDishes();
+        });
 
         function renderPosDishes() {
             const grid = document.getElementById("posDishesGrid");
-            const list = POS_MENU.filter((d) => posMenuCat === "all" || d.cat === posMenuCat);
+            const list = POS_MENU.filter((d) =>
+                (posMenuCat === "all" || d.cat === posMenuCat) &&
+                (!posSearchQ || d.title.toLowerCase().includes(posSearchQ) || (d.sub || "").toLowerCase().includes(posSearchQ))
+            ).slice(0, 120);
+
             grid.innerHTML = list.map((d) => `
                 <button type="button" class="p-dish" data-id="${d.id}">
-                    <small>${d.station.replace(/^[^\s]+\s/, "")}</small>
-                    <strong>${d.title}</strong>
+                    <div>
+                        <small>${d.isCocktail ? "🍸 КОКТЕЙЛЬ" : (d.sub || d.cat)}</small>
+                        <strong style="display:block;">${d.title}</strong>
+                    </div>
                     <span>${d.price} ₴</span>
                 </button>
             `).join("");
+
             grid.querySelectorAll("[data-id]").forEach((b) => b.addEventListener("click", () => {
                 const dish = POS_MENU.find((x) => x.id === b.dataset.id);
+                if (!dish) return;
                 const ex = workingItems.find((x) => x.id === dish.id);
-                if (ex) ex.qty++; else workingItems.push({ ...dish, qty: 1, sentQty: 0 });
+                if (ex) ex.qty++;
+                else workingItems.push({ id: dish.id, title: dish.title, price: dish.price, qty: 1, sentQty: 0, station: dish.station, isCocktail: Boolean(dish.isCocktail) });
                 renderWorkingCheck();
             }));
         }
 
-        document.querySelectorAll("#posMenuCats .n-tab").forEach((b) => b.addEventListener("click", () => {
-            document.querySelectorAll("#posMenuCats .n-tab").forEach((x) => x.classList.remove("active"));
-            b.classList.add("active"); posMenuCat = b.dataset.c; renderPosDishes();
-        }));
-        document.querySelectorAll(".n-chip").forEach((c) => c.addEventListener("click", () => {
-            const inp = document.getElementById("termNoteInput");
-            inp.value = inp.value ? `${inp.value}, ${c.dataset.note}` : c.dataset.note;
-        }));
-
         function renderWorkingCheck() {
             const box = document.getElementById("termCheckList");
+            const subtotal = workingItems.reduce((s, i) => s + i.price * i.qty, 0);
+            const fee5 = workingService5 ? Math.round(subtotal * 0.05) : 0;
+            const total = subtotal + fee5;
+
+            const sBtn = document.getElementById("serviceFeeBtn");
+            sBtn.classList.toggle("on", workingService5);
+            document.getElementById("serviceFeeLabel").textContent = workingService5
+                ? "✅ Обслуговування 5% додано в чек"
+                : "🛎️ + Пробити обслуговування (5%)";
+            document.getElementById("serviceFeeAmount").textContent = `+${Math.round(subtotal * 0.05)} ₴`;
+
+            document.getElementById("termSubInfo").textContent = workingService5
+                ? `Страви: ${subtotal} ₴ + 5% (${fee5} ₴)`
+                : `Страви: ${subtotal} ₴`;
+            document.getElementById("termTotalSum").textContent = `${total} ₴`;
+
             if (workingItems.length === 0) {
-                box.innerHTML = `<p style="color:var(--muted); text-align:center; padding:34px 10px; font-size:13px;">Натискайте на страви ліворуч, щоб набрати чек для столу</p>`;
-                document.getElementById("termTotalSum").textContent = "0 ₴";
+                box.innerHTML = `<p style="color:var(--muted); text-align:center; padding:28px 10px; font-size:12.5px;">Оберіть страви або коктейлі ліворуч</p>`;
                 return;
             }
             box.innerHTML = workingItems.map((i) => {
                 const unsent = i.qty - (i.sentQty || 0);
-                const tag = unsent > 0 ? `<span style="color:var(--signal); font-size:11px; font-weight:700;">+${unsent} на кухню</span>` : `<span style="color:var(--free); font-size:11px;">✓ пробито</span>`;
+                const tag = unsent > 0 ? `<span style="color:var(--signal); font-size:10.5px; font-weight:700;">+${unsent} на бігунок</span>` : `<span style="color:var(--free); font-size:10.5px;">✓ на кухні</span>`;
                 return `<div class="chk-row">
-                    <div><strong>${i.title}</strong><br>${tag}</div>
-                    <div style="display:flex; align-items:center; gap:10px;">
+                    <div><strong>${i.isCocktail ? "🍸 " : ""}${i.title}</strong><br>${tag}</div>
+                    <div style="display:flex; align-items:center; gap:8px;">
                         <span>${i.price * i.qty} ₴</span>
                         <div class="chk-qty"><button type="button" data-dec="${i.id}">−</button><b>${i.qty}</b><button type="button" data-inc="${i.id}">+</button></div>
                     </div>
                 </div>`;
             }).join("");
+
             box.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => { const it = workingItems.find((x) => x.id === b.dataset.inc); if (it) it.qty++; renderWorkingCheck(); }));
             box.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => {
                 const idx = workingItems.findIndex((x) => x.id === b.dataset.dec);
                 if (idx > -1) { workingItems[idx].qty--; if (workingItems[idx].qty <= 0) workingItems.splice(idx, 1); }
                 renderWorkingCheck();
             }));
-            document.getElementById("termTotalSum").textContent = workingItems.reduce((s, i) => s + i.price * i.qty, 0) + " ₴";
         }
 
+        // Кнопка 5% Обслуговування
+        document.getElementById("serviceFeeBtn").addEventListener("click", async () => {
+            workingService5 = !workingService5;
+            renderWorkingCheck();
+            if (termMode === "table" && activeTable && activeTable.status === "occupied") {
+                const r = await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "update_table_meta", targetType: "table", tableId: activeTable.id, serviceFeeEnabled: workingService5 }) });
+                const d = await r.json();
+                if (d.ok) { state = d.state; broadcastLocal(state); renderHall(); }
+            }
+        });
+
+        // Перекидання столу на іншого офіціанта
+        document.getElementById("transferWaiterBtn").addEventListener("click", async () => {
+            const newW = document.getElementById("termWaiterSelect").value;
+            const r = await fetch("/api/poster", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    action: "update_table_meta",
+                    targetType: termMode,
+                    tableId: activeTable ? activeTable.id : null,
+                    takeawayId: activeTakeaway ? activeTakeaway.id : null,
+                    waiter: newW
+                })
+            });
+            const d = await r.json();
+            if (d.ok) {
+                state = d.state; broadcastLocal(state); renderAll();
+                alert(`Стіл перекинуто на офіціанта: ${newW}`);
+            }
+        });
+
+        // Збереження коментаря до столу
+        document.getElementById("saveTableCommentBtn").addEventListener("click", async () => {
+            const comm = document.getElementById("tableCommentInput").value.trim();
+            const r = await fetch("/api/poster", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    action: "update_table_meta",
+                    targetType: termMode,
+                    tableId: activeTable ? activeTable.id : null,
+                    takeawayId: activeTakeaway ? activeTakeaway.id : null,
+                    tableComment: comm,
+                    clientName: document.getElementById("twClientInput").value.trim()
+                })
+            });
+            const d = await r.json();
+            if (d.ok) { state = d.state; broadcastLocal(state); renderAll(); }
+        });
+
+        // Пробиття в Poster -> Бігунок на кухню
         document.getElementById("punchPosterBtn").addEventListener("click", async () => {
-            if (!activeTable || workingItems.length === 0) return alert("Додайте хоча б одну страву в чек!");
+            if (workingItems.length === 0) return alert("Додайте страви або напої в чек!");
             const btn = document.getElementById("punchPosterBtn");
-            btn.disabled = true; btn.textContent = "Відправка в Poster & на кухню...";
+            btn.disabled = true; btn.textContent = "Пробиваємо бігунок...";
             try {
                 const res = await fetch("/api/poster", {
                     method: "POST", headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ action: "waiter_punch", tableId: activeTable.id, waiterName: currentUser ? currentUser.name : "Офіціант", items: workingItems, note: document.getElementById("termNoteInput").value })
+                    body: JSON.stringify({
+                        action: "waiter_punch",
+                        targetType: termMode,
+                        tableId: activeTable ? activeTable.id : null,
+                        takeawayId: activeTakeaway ? activeTakeaway.id : null,
+                        clientName: document.getElementById("twClientInput").value.trim(),
+                        waiterName: document.getElementById("termWaiterSelect").value,
+                        tableComment: document.getElementById("tableCommentInput").value.trim(),
+                        serviceFeeEnabled: workingService5,
+                        items: workingItems,
+                        note: document.getElementById("termNoteInput").value.trim()
+                    })
                 });
                 const d = await res.json();
-                if (d.ok) { state = d.state; broadcastLocal(state); termModal.classList.remove("open"); renderAll(); showRunnerReceipt(d.runner); }
+                if (d.ok) {
+                    state = d.state; broadcastLocal(state);
+                    termModal.classList.remove("open");
+                    if (termMode === "takeaway") switchPane("paneTakeaway");
+                    renderAll();
+                    showRunnerReceipt(d.runner);
+                }
             } catch (_) { alert("Помилка зв'язку"); }
             finally { btn.disabled = false; btn.textContent = "🔥 ПРОБИТИ В POSTER → БІГУНОК НА КУХНЮ"; }
         });
@@ -1183,101 +1148,249 @@
         function showRunnerReceipt(r) {
             if (!r) return;
             const stHtml = Object.entries(r.stations || {}).map(([stName, items]) => `
-                <div class="runner-station">
-                    <h4>${stName}</h4>
-                    ${items.map((x) => `<div class="runner-line"><span>${x.title}</span><span>x${x.qty}</span></div>`).join("")}
-                </div>
+                <div class="runner-station"><h4>${stName}</h4>${items.map((x) => `<div class="runner-line"><span>${x.title}</span><span>x${x.qty}</span></div>`).join("")}</div>
             `).join("");
             document.getElementById("runnerPrintArea").innerHTML = `
                 <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:8px;">
-                    <strong style="font-size:18px;">КАФЕ «ДОМІНО» • БІГУНОК</strong><br>
-                    <span>#${r.id} • Час: ${r.time}</span>
+                    <strong style="font-size:17px;">КАФЕ «ДОМІНО» • БІГУНОК</strong><br><span>#${r.id} • ${r.time}</span>
                 </div>
-                <div style="margin-top:8px; font-size:14px;">
-                    <div><b>СТІЛ:</b> ${r.tableNum} (${r.zone})</div>
+                <div style="margin-top:8px; font-size:13.5px;">
+                    <div><b>КУДИ:</b> ${r.tableNum} (${r.zone})</div>
                     <div><b>ОФІЦІАНТ:</b> ${r.waiter}</div>
                     ${r.note ? `<div style="background:#000;color:#fff;padding:4px 6px;margin-top:5px;font-weight:700;">КОМЕНТАР: ${r.note}</div>` : ""}
                 </div>
                 ${stHtml}
-                <div style="border-top:2px dashed #000; margin-top:12px; padding-top:6px; font-size:11px; text-align:center;">
-                    ${r.posterSynced ? "✓ АВТОДРУК POSTER POS ВИКОНАНО" : "✓ ВІДПРАВЛЕНО НА КУХНЮ ТА В TELEGRAM"}
-                </div>
             `;
             document.getElementById("runnerModal").classList.add("open");
         }
         document.getElementById("closeRunnerModal").addEventListener("click", () => document.getElementById("runnerModal").classList.remove("open"));
 
-        async function closeTablePay(payMethod) {
-            if (!activeTable) return;
-            const r = await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "close_table", tableId: activeTable.id, payMethod, waiterName: currentUser ? currentUser.name : "Офіціант" }) });
+        // Закриття столу або "З собою": ГОТІВКА або МОНОБАНК
+        async function closeCurrentOrder(payMethod) {
+            if (workingItems.length === 0) return alert("Чек порожній!");
+            // Якщо були непробиті позиції — спочатку зберігаємо їх у замовлення
+            if (termMode === "table" && activeTable) {
+                activeTable.orderItems = workingItems;
+            }
+            const r = await fetch("/api/poster", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    action: "close_order",
+                    targetType: termMode,
+                    tableId: activeTable ? activeTable.id : null,
+                    takeawayId: activeTakeaway ? activeTakeaway.id : null,
+                    payMethod,
+                    waiterName: document.getElementById("termWaiterSelect").value,
+                    serviceFeeEnabled: workingService5
+                })
+            });
             const d = await r.json();
             if (d.ok) { state = d.state; broadcastLocal(state); termModal.classList.remove("open"); renderAll(); }
         }
-        document.getElementById("payCardBtn").addEventListener("click", () => closeTablePay("Картка"));
-        document.getElementById("payCashBtn").addEventListener("click", () => closeTablePay("Готівка"));
+        document.getElementById("payCashBtn").addEventListener("click", () => closeCurrentOrder("Готівка"));
+        document.getElementById("payMonoBtn").addEventListener("click", () => closeCurrentOrder("Монобанк"));
 
         async function changeStatus(st) {
             if (!activeTable) return;
-            const r = await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "set_table_status", tableId: activeTable.id, status: st, resTime: document.getElementById("resTimeInput").value, resName: document.getElementById("resNameInput").value }) });
+            const r = await fetch("/api/poster", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    action: "set_table_status", tableId: activeTable.id, status: st,
+                    resTime: document.getElementById("resTimeInput").value,
+                    resName: document.getElementById("resNameInput").value,
+                    tableComment: document.getElementById("tableCommentInput").value.trim()
+                })
+            });
             const d = await r.json();
             if (d.ok) { state = d.state; broadcastLocal(state); termModal.classList.remove("open"); renderAll(); }
         }
         document.getElementById("setResBtn").addEventListener("click", () => changeStatus("reserved"));
         document.getElementById("setFreeBtn").addEventListener("click", () => changeStatus("free"));
 
-        /* =========================================================================
-           ВІКОННА СИСТЕМА WINDOWS 11 (8-СТОРОННІЙ РЕСАЙЗ + AERO SNAP + ХІТБОКСИ)
-           ========================================================================= */
+        /* === ВКЛАДКА "ЗАМОВЛЕННЯ З СОБОЮ" === */
+        function renderTakeawayTab() {
+            const list = state.takeawayOrders || [];
+            document.getElementById("twCount").textContent = list.length;
+            const grid = document.getElementById("takeawayGrid");
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="info-card" style="color:var(--muted);">Активних замовлень «З собою» зараз немає. Натисніть «➕ Створити замовлення З собою».</div>`;
+            } else {
+                grid.innerHTML = list.map((tw) => {
+                    const sub = (tw.orderItems || []).reduce((s, i) => s + i.price * i.qty, 0);
+                    const sum = sub + (tw.serviceFeeEnabled ? Math.round(sub * 0.05) : 0);
+                    return `<div class="info-card" style="border-color:rgba(245,158,11,0.45);">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                            <strong style="color:var(--signal); font-size:15px;">🥡 ${tw.num}</strong>
+                            <span style="font-size:12px; color:var(--muted);">👨‍🍳 ${tw.waiter}</span>
+                        </div>
+                        <div style="font-size:13px; font-weight:700; margin-bottom:4px;">👤 ${tw.clientName || "Гість з собою"}</div>
+                        ${tw.comment ? `<div style="font-size:12px; color:#c4b5fd; margin-bottom:8px;">💬 ${tw.comment}</div>` : ""}
+                        <div style="font-size:12.5px; border-top:1px solid var(--line); padding-top:8px; margin-bottom:10px;">
+                            ${(tw.orderItems || []).map((i) => `<div>• ${i.title} × <b>${i.qty}</b> (${i.price * i.qty} ₴)</div>`).join("")}
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong class="display" style="font-size:16px; color:var(--signal);">${sum} ₴</strong>
+                            <button type="button" class="btn btn-ghost" data-opentw="${tw.id}">Відкрити / Закрити →</button>
+                        </div>
+                    </div>`;
+                }).join("");
+                grid.querySelectorAll("[data-opentw]").forEach((b) => b.addEventListener("click", () => {
+                    const tw = list.find((x) => x.id === b.dataset.opentw);
+                    if (tw) openTakeawayTerminal(tw);
+                }));
+            }
+        }
+
+        /* === ЗВІТ КОЖНОГО ОФІЦІАНТА (КОКТЕЙЛІ / КАСА / ГОТІВКА / МОНОБАНК / 5% ОБСЛУГОВУВАННЯ) === */
+        let currentReportPayload = null;
+        function syncReportFilterOptions() {
+            const sel = document.getElementById("reportWaiterFilter");
+            const prev = sel.value;
+            const isManager = currentUser && (currentUser.role === "admin" || currentUser.role === "owner");
+            const names = [...new Set([...(state.staff || []).map((s) => s.name), ...(state.closedChecks || []).map((c) => c.waiter)])];
+
+            let opts = "";
+            if (isManager) {
+                opts += `<option value="__ALL__">Увесь заклад (Усі офіціанти)</option>`;
+                opts += names.map((n) => `<option value="${n}">${n}</option>`).join("");
+            } else if (currentUser) {
+                opts = `<option value="${currentUser.name}">Мій звіт: ${currentUser.name}</option>`;
+            }
+            sel.innerHTML = opts;
+            if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+        }
+        document.getElementById("reportWaiterFilter").addEventListener("change", renderShiftReport);
+
+        function renderShiftReport() {
+            syncReportFilterOptions();
+            const filterVal = document.getElementById("reportWaiterFilter").value || "__ALL__";
+            const checks = (state.closedChecks || []).filter((c) => filterVal === "__ALL__" || c.waiter === filterVal);
+
+            let totalKas = 0, cashSum = 0, monoSum = 0, cardSum = 0, serviceSum = 0, cocktailsCount = 0, cocktailsMoney = 0;
+            const cockMap = {};
+
+            checks.forEach((c) => {
+                totalKas += c.total || 0;
+                serviceSum += c.serviceFee || 0;
+                if (c.payMethod === "Готівка") cashSum += c.total || 0;
+                else if (c.payMethod === "Монобанк") monoSum += c.total || 0;
+                else cardSum += c.total || 0;
+
+                cocktailsCount += c.cocktailsCount || 0;
+                (c.cocktailsDetails || []).forEach((cd) => {
+                    cockMap[cd.title] = (cockMap[cd.title] || 0) + cd.qty;
+                    cocktailsMoney += cd.sum || 0;
+                });
+            });
+
+            document.getElementById("repCocktails").textContent = `${cocktailsCount} шт.`;
+            document.getElementById("repCocktailsSum").textContent = cocktailsMoney > 0 ? `на суму ${cocktailsMoney} ₴` : "за закритими чеками";
+            document.getElementById("repTotalKas").textContent = `${totalKas} ₴`;
+            document.getElementById("repChecksCount").textContent = `${checks.length} закритих чеків`;
+            document.getElementById("repCash").textContent = `${cashSum} ₴`;
+            document.getElementById("repMono").textContent = `${monoSum} ₴`;
+            document.getElementById("repService").textContent = `${serviceSum} ₴`;
+
+            const cocktailBreakdown = Object.entries(cockMap).map(([title, qty]) => ({ title, qty }));
+            document.getElementById("repCocktailList").innerHTML = cocktailBreakdown.length === 0
+                ? "За цю зміну коктейлі ще не закривались."
+                : cocktailBreakdown.map((c) => `<div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--line);"><span>🍸 ${c.title}</span><b style="color:var(--signal);">${c.qty} шт.</b></div>`).join("");
+
+            document.getElementById("repChecksBody").innerHTML = checks.map((c) => `
+                <tr>
+                    <td>${c.time}</td>
+                    <td><b>${c.label || c.tableNum}</b></td>
+                    <td>${c.waiter}</td>
+                    <td><span style="color:${c.payMethod === "Монобанк" ? "#d8b4fe" : "var(--free)"}; font-weight:700;">${c.payMethod === "Монобанк" ? "🐾 Монобанк" : "💵 " + c.payMethod}</span></td>
+                    <td>${c.cocktailsCount || 0} шт.</td>
+                    <td>${c.serviceFee || 0} ₴</td>
+                    <td><b style="color:var(--signal);">${c.total} ₴</b></td>
+                </tr>
+            `).join("");
+
+            currentReportPayload = {
+                waiterTitle: filterVal === "__ALL__" ? "Усі офіціанти (Загальний)" : filterVal,
+                totalKas, cashSum, monoSum, cardSum, serviceSum, cocktailsCount, cocktailBreakdown, checksCount: checks.length
+            };
+        }
+
+        document.getElementById("tgShiftReportBtn").addEventListener("click", async () => {
+            if (!currentReportPayload) renderShiftReport();
+            const btn = document.getElementById("tgShiftReportBtn");
+            btn.textContent = "Відправляємо...";
+            await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "send_waiter_report", ...currentReportPayload }) });
+            btn.textContent = "✅ Звіт у Telegram!";
+            setTimeout(() => btn.textContent = "📤 Відправити звіт у Telegram", 2200);
+        });
+
+        document.getElementById("printShiftReportBtn").addEventListener("click", () => {
+            if (!currentReportPayload) renderShiftReport();
+            const p = currentReportPayload;
+            document.getElementById("runnerPrintArea").innerHTML = `
+                <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:8px;">
+                    <strong style="font-size:17px;">ЗВІТ ЗМІНИ • ДОМІНО</strong><br>
+                    <span>Офіціант: <b>${p.waiterTitle}</b></span>
+                </div>
+                <div style="margin-top:8px; font-size:14px; line-height:1.6;">
+                    <div>ЗАГАЛЬНА КАСА: <b>${p.totalKas} грн</b></div>
+                    <div>💵 ГОТІВКА: <b>${p.cashSum} грн</b></div>
+                    <div>🐾 МОНОБАНК: <b>${p.monoSum} грн</b></div>
+                    <div>🛎️ ОБСЛУГОВУВАННЯ 5%: <b>${p.serviceSum} грн</b></div>
+                    <div>🍸 ПРОДАНО КОКТЕЙЛІВ: <b>${p.cocktailsCount} шт.</b></div>
+                    <div>ЗАКРИТО ЧЕКІВ: <b>${p.checksCount}</b></div>
+                </div>
+                <div class="runner-station">
+                    <h4>КОКТЕЙЛІ ЗА ЗМІНУ</h4>
+                    ${p.cocktailBreakdown.length ? p.cocktailBreakdown.map((c) => `<div class="runner-line"><span>${c.title}</span><span>x${c.qty}</span></div>`).join("") : "<div>Немає</div>"}
+                </div>
+            `;
+            document.getElementById("runnerModal").classList.add("open");
+        });
+
+        /* === WINDOWS 11 КОНСТРУКТОР ВІКОН СТОЛІВ (ХІТБОКСИ БЕЗ СКИДАННЯ РОЗМІРУ!) === */
         async function persistLayoutNow() {
+            const mySeq = ++layoutSaveSeq;
             const badge = document.getElementById("saveStatusBadge");
             badge.textContent = "⏳ Збереження...";
             state.updatedAt = Date.now();
             broadcastLocal(state);
             try {
-                const r = await fetch("/api/poster", {
+                await fetch("/api/poster", {
                     method: "POST", headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ action: "save_layout", tables: state.tables })
                 });
-                const d = await r.json();
-                if (d && d.ok && d.state) { state = d.state; broadcastLocal(state); }
-                badge.textContent = "✅ Збережено на сайті гостей!";
+                if (mySeq === layoutSaveSeq) {
+                    layoutSaveSeq = 0;
+                    badge.textContent = "✅ Розміри й посадку збережено!";
+                }
             } catch (_) {
+                layoutSaveSeq = 0;
                 badge.textContent = "✅ Збережено локально";
             }
             renderHall();
         }
 
         function scheduleAutoSave() {
-            document.getElementById("saveStatusBadge").textContent = "● Є зміни...";
             clearTimeout(saveTimer);
-            saveTimer = setTimeout(persistLayoutNow, 450);
+            saveTimer = setTimeout(persistLayoutNow, 350);
         }
 
         function syncEditorFields() {
             const list = state.tables || [];
-            document.getElementById("edTotalCount").textContent = list.length;
             const t = list.find((x) => x.id === editSelectedId) || list[0];
             if (!t) return;
             editSelectedId = t.id;
             document.getElementById("edNum").value = t.num;
-            document.getElementById("edSurfW").value = t.surfW || 50;
-            document.getElementById("edSurfH").value = t.surfH || 72;
-            document.getElementById("edWVal").textContent = t.surfW || 50;
-            document.getElementById("edHVal").textContent = t.surfH || 72;
+            document.getElementById("edWinW").value = t.w;
+            document.getElementById("edWinH").value = t.h;
+            document.getElementById("edWVal").textContent = t.w;
+            document.getElementById("edHVal").textContent = t.h;
             document.getElementById("edOrient").value = t.orient || "vert";
             document.getElementById("edEndPos").value = t.endPos || "";
-
-            const seatKey = `${t.seatsCount || 4}|${t.cap || "4 ос."}`;
-            const seatSel = document.getElementById("edSeats");
-            if ([...seatSel.options].some((o) => o.value === seatKey)) seatSel.value = seatKey;
-
-            const zgSel = document.getElementById("edZoneGroup");
-            const matchOpt = [...zgSel.options].find((o) => o.value.startsWith((t.group || "main45") + "|"));
-            if (matchOpt) zgSel.value = matchOpt.value;
         }
 
         function deleteTableById(id) {
-            if ((state.tables || []).length <= 1) return alert("У залі має залишатися хоча б 1 стіл!");
+            if ((state.tables || []).length <= 1) return alert("Має залишитись хоча б 1 стіл!");
             const idx = state.tables.findIndex((x) => x.id === id);
             if (idx === -1) return;
             lastDeletedTable = state.tables[idx];
@@ -1286,11 +1399,10 @@
             document.getElementById("undoDeleteBtn").style.display = "inline-flex";
             syncEditorFields(); renderEditor(); persistLayoutNow();
         }
-
         document.getElementById("undoDeleteBtn").addEventListener("click", () => {
             if (!lastDeletedTable) return;
-            const freePos = findNearestFreeSpot(lastDeletedTable.x, lastDeletedTable.y, lastDeletedTable.w, lastDeletedTable.h, lastDeletedTable.id);
-            if (freePos) { lastDeletedTable.x = freePos.x; lastDeletedTable.y = freePos.y; }
+            const p = findNearestFreeSpot(lastDeletedTable.x, lastDeletedTable.y, lastDeletedTable.w, lastDeletedTable.h, lastDeletedTable.id);
+            if (p) { lastDeletedTable.x = p.x; lastDeletedTable.y = p.y; }
             state.tables.push(lastDeletedTable);
             editSelectedId = lastDeletedTable.id;
             lastDeletedTable = null;
@@ -1301,59 +1413,41 @@
         function duplicateTable(src) {
             if (!src) return;
             const spot = findNearestFreeSpot(src.x + src.w + 10, src.y, src.w, src.h, null);
-            if (!spot) return alert("Поруч немає вільного місця без перетину хітбоксів!");
+            if (!spot) return alert("Поруч немає місця без перетину хітбоксів!");
             const copy = JSON.parse(JSON.stringify(src));
             copy.id = "t" + Date.now();
             copy.num = `Стіл №${state.tables.length + 1}`;
             copy.x = spot.x; copy.y = spot.y;
-            copy.status = "free"; copy.orderItems = []; copy.waiter = "";
+            copy.status = "free"; copy.orderItems = []; copy.waiter = ""; copy.tableComment = "";
             state.tables.push(copy);
             editSelectedId = copy.id;
-            syncEditorFields(); renderEditor(); persistLayoutNow();
-        }
-
-        function rotateTableWindow(t) {
-            const nextOrient = t.orient === "horiz" ? "vert" : "horiz";
-            const nextW = t.h;
-            const nextH = t.w;
-            const spot = findNearestFreeSpot(t.x, t.y, nextW, nextH, t.id);
-            if (!spot) return;
-            t.orient = nextOrient;
-            t.w = nextW; t.h = nextH;
-            t.x = spot.x; t.y = spot.y;
             syncEditorFields(); renderEditor(); persistLayoutNow();
         }
 
         function renderEditor() {
             const layer = document.getElementById("editorTablesLayer");
             layer.innerHTML = "";
-            document.getElementById("edTotalCount").textContent = (state.tables || []).length;
-
             const dropGhost = document.getElementById("dropTargetGhost");
             const dropTag = document.getElementById("dropTargetTag");
 
             (state.tables || []).forEach((t) => {
                 const isSel = t.id === editSelectedId;
-                const shortName = t.num.replace("Стіл ", "");
                 const div = document.createElement("div");
                 div.dataset.tid = t.id;
                 div.className = `cad-table win-box st-${t.status || "free"} ${isSel ? "edit-sel" : ""}`;
-                div.style.left = t.x + "px";
-                div.style.top = t.y + "px";
-                div.style.width = t.w + "px";
-                div.style.height = t.h + "px";
+                div.style.left = t.x + "px"; div.style.top = t.y + "px";
+                div.style.width = t.w + "px"; div.style.height = t.h + "px";
 
-                // Шапка вікна Windows + меблі столу + всі 8 граней і кутів розтягування Windows!
                 div.innerHTML = `
                     <div class="win-titlebar">
-                        <span class="win-title-txt">⠿ ${shortName}</span>
+                        <span>⠿ ${t.num.replace("Стіл ", "")} (${t.w}×${t.h})</span>
                         <div class="win-ctrls">
-                            <button type="button" class="win-btn win-rot" title="Повернути 90°">↻</button>
-                            <button type="button" class="win-btn win-dup" title="Дублювати вікно">⧉</button>
-                            <button type="button" class="win-btn win-close" title="Закрити (Видалити)">✕</button>
+                            <button type="button" class="win-btn win-rot" title="Повернути">↻</button>
+                            <button type="button" class="win-btn win-dup" title="Дублювати">⧉</button>
+                            <button type="button" class="win-btn win-close" title="Видалити">✕</button>
                         </div>
                     </div>
-                    ${drawTableInner(t)}
+                    ${drawTableInner(t, true)}
                     <div class="rz-handle rz-n" data-dir="n"></div>
                     <div class="rz-handle rz-s" data-dir="s"></div>
                     <div class="rz-handle rz-w" data-dir="w"></div>
@@ -1364,22 +1458,24 @@
                     <div class="rz-handle rz-se" data-dir="se"></div>
                 `;
 
-                // Кнопки шапки вікна [↻] [⧉] [✕]
                 div.querySelectorAll(".win-btn").forEach((b) => b.addEventListener("pointerdown", (e) => e.stopPropagation()));
                 div.querySelector(".win-close").addEventListener("click", (e) => { e.stopPropagation(); deleteTableById(t.id); });
                 div.querySelector(".win-dup").addEventListener("click", (e) => { e.stopPropagation(); duplicateTable(t); });
-                div.querySelector(".win-rot").addEventListener("click", (e) => { e.stopPropagation(); rotateTableWindow(t); });
+                div.querySelector(".win-rot").addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const nw = t.h, nh = t.w;
+                    const spot = findNearestFreeSpot(t.x, t.y, nw, nh, t.id);
+                    if (spot) { t.orient = t.orient === "horiz" ? "vert" : "horiz"; t.w = nw; t.h = nh; t.x = spot.x; t.y = spot.y; syncEditorFields(); renderEditor(); persistLayoutNow(); }
+                });
 
-                // 8-НАПРАВЛЕНЕ РОЗТЯГУВАННЯ ВІКНА ЗА БУДЬ-ЯКУ ГРАНЬ ЧИ КУТ (ЯК У WINDOWS!)
+                // 8-НАПРАВЛЕНЕ РОЗТЯГУВАННЯ ВІКНА БЕЗ СКИДАННЯ РОЗМІРУ І З ТОЧНИМ УПОРОМ У ХІТБОКС!
                 div.querySelectorAll(".rz-handle").forEach((handle) => {
                     handle.addEventListener("pointerdown", (e) => {
-                        e.stopPropagation();
-                        e.preventDefault();
+                        e.stopPropagation(); e.preventDefault();
                         const dir = handle.dataset.dir;
                         handle.setPointerCapture(e.pointerId);
                         isDraggingOrEditing = true;
                         editSelectedId = t.id;
-                        document.querySelectorAll("#editorTablesLayer .cad-table").forEach((el) => el.classList.toggle("edit-sel", el.dataset.tid === t.id));
                         div.classList.add("is-resizing");
 
                         const startX = e.clientX, startY = e.clientY;
@@ -1388,44 +1484,40 @@
                         let curX = origX, curY = origY, curW = origW, curH = origH;
 
                         function onResizeMove(ev) {
-                            const dx = (ev.clientX - startX) / edZoom;
-                            const dy = (ev.clientY - startY) / edZoom;
+                            const dx = ev.clientX - startX, dy = ev.clientY - startY;
+                            let wantX = origX, wantY = origY, wantW = origW, wantH = origH;
 
-                            let nx = origX, ny = origY, nw = origW, nh = origH;
-                            if (dir.includes("e")) nw = Math.max(MIN_WIN_W, Math.min(MAX_WIN_W, Math.round(origW + dx)));
-                            if (dir.includes("s")) nh = Math.max(MIN_WIN_H, Math.min(MAX_WIN_H, Math.round(origH + dy)));
-                            if (dir.includes("w")) {
-                                nw = Math.max(MIN_WIN_W, Math.min(MAX_WIN_W, Math.round(origW - dx)));
-                                nx = origRight - nw;
-                            }
-                            if (dir.includes("n")) {
-                                nh = Math.max(MIN_WIN_H, Math.min(MAX_WIN_H, Math.round(origH - dy)));
-                                ny = origBottom - nh;
-                            }
+                            if (dir.includes("e")) wantW = Math.max(MIN_WIN_W, Math.min(MAX_WIN_W, Math.round(origW + dx)));
+                            if (dir.includes("s")) wantH = Math.max(MIN_WIN_H, Math.min(MAX_WIN_H, Math.round(origH + dy)));
+                            if (dir.includes("w")) { wantW = Math.max(MIN_WIN_W, Math.min(MAX_WIN_W, Math.round(origW - dx))); wantX = origRight - wantW; }
+                            if (dir.includes("n")) { wantH = Math.max(MIN_WIN_H, Math.min(MAX_WIN_H, Math.round(origH - dy))); wantY = origBottom - wantH; }
 
-                            const allHits = getCollisions(nx, ny, nw, nh, t.id);
-                            highlightConflicts(allHits);
+                            highlightConflicts(getCollisions(wantX, wantY, wantW, wantH, t.id));
 
-                            if (allHits.length === 0) {
-                                curX = nx; curY = ny; curW = nw; curH = nh;
-                            } else {
-                                // Незалежне ковзання по осях X та Y при упорі однієї сторони в хітбокс
-                                if (getCollisions(nx, curY, nw, curH, t.id).length === 0) { curX = nx; curW = nw; }
-                                if (getCollisions(curX, ny, curW, nh, t.id).length === 0) { curY = ny; curH = nh; }
+                            // Покрокова доводка точно до межі сусіднього хітбокса по осі X
+                            const stepsX = Math.max(Math.abs(wantW - curW), Math.abs(wantX - curX));
+                            for (let s = 1; s <= stepsX; s++) {
+                                const tx = Math.round(curX + ((wantX - curX) * s) / stepsX);
+                                const tw = Math.round(curW + ((wantW - curW) * s) / stepsX);
+                                if (getCollisions(tx, curY, tw, curH, t.id).length === 0) { curX = tx; curW = tw; break; }
                             }
+                            if (getCollisions(wantX, curY, wantW, curH, t.id).length === 0) { curX = wantX; curW = wantW; }
+
+                            // Покрокова доводка по осі Y
+                            if (getCollisions(curX, wantY, curW, wantH, t.id).length === 0) { curY = wantY; curH = wantH; }
 
                             t.x = curX; t.y = curY; t.w = curW; t.h = curH;
-                            const visW = Math.max(36, curW - 46);
-                            const visH = Math.max(42, curH - 54);
-                            if (t.orient === "horiz") { t.surfH = visW; t.surfW = visH; }
-                            else { t.surfW = visW; t.surfH = visH; }
+                            t.surfW = Math.max(34, curW - 46);
+                            t.surfH = Math.max(38, curH - 56);
 
-                            div.style.left = curX + "px";
-                            div.style.top = curY + "px";
-                            div.style.width = curW + "px";
-                            div.style.height = curH + "px";
+                            div.style.left = curX + "px"; div.style.top = curY + "px";
+                            div.style.width = curW + "px"; div.style.height = curH + "px";
+                            div.querySelector(".win-titlebar span").textContent = `⠿ ${t.num.replace("Стіл ", "")} (${curW}×${curH})`;
                             const surf = div.querySelector(".top-surf");
-                            if (surf) { surf.style.width = visW + "px"; surf.style.height = visH + "px"; }
+                            if (surf) {
+                                surf.style.width = (t.orient === "horiz" ? Math.max(36, curW - 38) : Math.max(36, curW - 46)) + "px";
+                                surf.style.height = (t.orient === "horiz" ? Math.max(32, curH - 56) : Math.max(38, curH - 56)) + "px";
+                            }
                             syncEditorFields();
                         }
 
@@ -1439,92 +1531,55 @@
                             renderEditor();
                             persistLayoutNow();
                         }
-
                         handle.addEventListener("pointermove", onResizeMove);
                         handle.addEventListener("pointerup", onResizeEnd);
                         handle.addEventListener("pointercancel", onResizeEnd);
                     });
                 });
 
-                // ПЕРЕМІЩЕННЯ ВІКНА СТОЛУ 1:1 ЯК У WINDOWS + СКЛЯНИЙ КОНТУР AERO SNAP
+                // ПЛАВНИЙ ПЕРЕНОС ВІКНА СТОЛУ ЯК У WINDOWS
                 div.addEventListener("pointerdown", (e) => {
                     if (e.button && e.button !== 0) return;
                     e.preventDefault();
-
                     editSelectedId = t.id;
-                    document.querySelectorAll("#editorTablesLayer .cad-table").forEach((el) => {
-                        el.classList.toggle("edit-sel", el.dataset.tid === t.id);
-                    });
+                    document.querySelectorAll("#editorTablesLayer .cad-table").forEach((el) => el.classList.toggle("edit-sel", el.dataset.tid === t.id));
                     syncEditorFields();
 
                     div.setPointerCapture(e.pointerId);
                     isDraggingOrEditing = true;
+                    const startX = e.clientX, startY = e.clientY, origX = t.x, origY = t.y;
+                    let validX = origX, validY = origY, moved = false;
 
-                    const startClientX = e.clientX;
-                    const startClientY = e.clientY;
-                    const origX = t.x;
-                    const origY = t.y;
-                    let validX = origX;
-                    let validY = origY;
-                    let moved = false;
-
-                    dropGhost.style.left = validX + "px";
-                    dropGhost.style.top = validY + "px";
-                    dropGhost.style.width = t.w + "px";
-                    dropGhost.style.height = t.h + "px";
+                    dropGhost.style.left = validX + "px"; dropGhost.style.top = validY + "px";
+                    dropGhost.style.width = t.w + "px"; dropGhost.style.height = t.h + "px";
                     dropGhost.style.display = "block";
-                    dropTag.textContent = `🪟 Прилипне сюди (${validX}, ${validY})`;
-
                     div.classList.add("is-dragging");
 
                     function onWinMove(ev) {
-                        // Абсолютно плавний рух вікна 1-в-1 за мишкою без ступінчатих ривків!
-                        const dx = (ev.clientX - startClientX) / edZoom;
-                        const dy = (ev.clientY - startClientY) / edZoom;
+                        const dx = ev.clientX - startX, dy = ev.clientY - startY;
                         if (Math.abs(dx) > 1.5 || Math.abs(dy) > 1.5) moved = true;
-
                         const floatPos = clampToStage(origX + dx, origY + dy, t.w, t.h);
-                        div.style.left = floatPos.x + "px";
-                        div.style.top = floatPos.y + "px";
+                        div.style.left = floatPos.x + "px"; div.style.top = floatPos.y + "px";
 
-                        // Розраховуємо валідну позицію Windows Aero Snap без перетину хітбоксів
                         const solved = solveValidDropPosition(floatPos.x, floatPos.y, t.w, t.h, t.id, validX, validY);
-                        validX = solved.x;
-                        validY = solved.y;
-
-                        div.classList.toggle("drag-blocked", solved.blocked);
-                        dropGhost.style.left = validX + "px";
-                        dropGhost.style.top = validY + "px";
-                        dropTag.textContent = solved.blocked
-                            ? `⛔ Хітбокс зайнятий • Прилипне поруч`
-                            : `🪟 Стане сюди (${validX}, ${validY})`;
-
+                        validX = solved.x; validY = solved.y;
+                        dropGhost.style.left = validX + "px"; dropGhost.style.top = validY + "px";
+                        dropTag.textContent = solved.blocked ? `⛔ Хітбокс • Стане поруч` : `🪟 Стане сюди`;
                         highlightConflicts(solved.hits);
-                        updateAlignmentGuides(validX, validY, t.w, t.h, t.id);
                     }
 
                     function onWinUp() {
                         div.removeEventListener("pointermove", onWinMove);
                         div.removeEventListener("pointerup", onWinUp);
                         div.removeEventListener("pointercancel", onWinUp);
-
-                        // Плавна доводка вікна у фінальну рамку Aero Snap як у Windows 11!
-                        div.classList.remove("is-dragging", "drag-blocked");
-                        div.style.left = validX + "px";
-                        div.style.top = validY + "px";
-
+                        div.classList.remove("is-dragging");
+                        div.style.left = validX + "px"; div.style.top = validY + "px";
                         dropGhost.style.display = "none";
-                        document.getElementById("alignGuideX").style.display = "none";
-                        document.getElementById("alignGuideY").style.display = "none";
                         highlightConflicts([]);
-
-                        t.x = validX;
-                        t.y = validY;
+                        t.x = validX; t.y = validY;
                         isDraggingOrEditing = false;
-
                         if (moved) persistLayoutNow();
                     }
-
                     div.addEventListener("pointermove", onWinMove);
                     div.addEventListener("pointerup", onWinUp);
                     div.addEventListener("pointercancel", onWinUp);
@@ -1534,82 +1589,31 @@
             });
         }
 
-        // Шаблони нових вікон столів
-        const ADD_PRESETS = {
-            "2": { seatsCount: 2, cap: "2 ос.", surfW: 44, surfH: 50, endPos: null },
-            "4": { seatsCount: 4, cap: "4 ос.", surfW: 52, surfH: 72, endPos: null },
-            "5": { seatsCount: 5, cap: "4–5 ос.", surfW: 48, surfH: 68, endPos: "top" },
-            "7": { seatsCount: 7, cap: "6–7 ос.", surfW: 54, surfH: 100, endPos: "bottom" },
-            "9": { seatsCount: 9, cap: "8–10 ос.", surfW: 60, surfH: 132, endPos: "top" }
-        };
-
-        document.querySelectorAll("[data-addtpl]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                const p = ADD_PRESETS[btn.dataset.addtpl] || ADD_PRESETS["4"];
-                const w = p.surfW + 46, h = p.surfH + 54;
-                const spot = findNearestFreeSpot(190, 246, w, h, null);
-                if (!spot) return alert("У залі не залишилось вільного місця для вікна такого розміру!");
-
-                const nextNum = (state.tables || []).length + 1;
-                const newTbl = {
-                    id: "t" + Date.now(),
-                    num: `Стіл №${nextNum}`,
-                    zone: "Основний зал",
-                    group: p.seatsCount >= 7 ? "6" : "main45",
-                    cap: p.cap,
-                    seatsCount: p.seatsCount,
-                    orient: "vert",
-                    endPos: p.endPos,
-                    surfW: p.surfW,
-                    surfH: p.surfH,
-                    w, h,
-                    x: spot.x, y: spot.y,
-                    status: "free", resTime: "", resName: "", waiter: "", orderItems: []
-                };
-                state.tables.push(newTbl);
-                editSelectedId = newTbl.id;
-                syncEditorFields(); renderEditor(); persistLayoutNow();
-            });
-        });
-
-        document.getElementById("dupTableBtn").addEventListener("click", () => {
-            const src = (state.tables || []).find((x) => x.id === editSelectedId);
-            duplicateTable(src);
-        });
-        document.getElementById("delTableBtn").addEventListener("click", () => deleteTableById(editSelectedId));
-
-        document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-            if (!confirm("Повернути стандартну схему Кафе «Доміно» на 15 столів?")) return;
-            state.tables = JSON.parse(JSON.stringify(BASE_15_TABLES));
-            editSelectedId = "t1";
-            syncEditorFields(); renderEditor(); persistLayoutNow();
-        });
-
-        function updateSelectedTableFromInputs() {
+        // Повзунки ширини й висоти вікна без скидання
+        function updateFromSliders() {
             const t = (state.tables || []).find((x) => x.id === editSelectedId);
             if (!t) return;
-            const nextSurfW = Number(document.getElementById("edSurfW").value);
-            const nextSurfH = Number(document.getElementById("edSurfH").value);
-            const nextOrient = document.getElementById("edOrient").value;
-            const nextW = (nextOrient === "horiz" ? nextSurfH : nextSurfW) + 46;
-            const nextH = (nextOrient === "horiz" ? nextSurfW : nextSurfH) + 54;
-
-            const spot = findNearestFreeSpot(t.x, t.y, nextW, nextH, t.id);
-            if (!spot) { syncEditorFields(); return; }
+            const nextW = Number(document.getElementById("edWinW").value);
+            const nextH = Number(document.getElementById("edWinH").value);
             t.num = document.getElementById("edNum").value || t.num;
-            t.surfW = nextSurfW; t.surfH = nextSurfH;
-            t.orient = nextOrient;
+            t.orient = document.getElementById("edOrient").value;
             t.endPos = document.getElementById("edEndPos").value || null;
-            t.w = nextW; t.h = nextH;
-            t.x = spot.x; t.y = spot.y;
-            document.getElementById("edWVal").textContent = t.surfW;
-            document.getElementById("edHVal").textContent = t.surfH;
+
+            if (getCollisions(t.x, t.y, nextW, nextH, t.id).length === 0) {
+                t.w = nextW; t.h = nextH;
+            } else {
+                const spot = findNearestFreeSpot(t.x, t.y, nextW, nextH, t.id);
+                if (spot) { t.x = spot.x; t.y = spot.y; t.w = nextW; t.h = nextH; }
+            }
+            t.surfW = Math.max(34, t.w - 46);
+            t.surfH = Math.max(38, t.h - 56);
+            document.getElementById("edWVal").textContent = t.w;
+            document.getElementById("edHVal").textContent = t.h;
             renderEditor();
             scheduleAutoSave();
         }
-        ["edNum", "edSurfW", "edSurfH", "edOrient", "edEndPos"].forEach((id) => {
-            document.getElementById(id).addEventListener("input", updateSelectedTableFromInputs);
-        });
+        ["edNum", "edWinW", "edWinH", "edOrient", "edEndPos"].forEach((id) => document.getElementById(id).addEventListener("input", updateFromSliders));
+
         document.getElementById("edSeats").addEventListener("change", (e) => {
             const t = (state.tables || []).find((x) => x.id === editSelectedId);
             if (!t) return;
@@ -1625,67 +1629,74 @@
             renderEditor(); scheduleAutoSave();
         });
 
+        const ADD_PRESETS = {
+            "2": { seatsCount: 2, cap: "2 ос.", w: 90, h: 98, endPos: null },
+            "4": { seatsCount: 4, cap: "4 ос.", w: 110, h: 116, endPos: null },
+            "5": { seatsCount: 5, cap: "4–5 ос.", w: 104, h: 118, endPos: "top" },
+            "7": { seatsCount: 7, cap: "6–7 ос.", w: 112, h: 164, endPos: "bottom" },
+            "9": { seatsCount: 9, cap: "8–10 ос.", w: 118, h: 196, endPos: "top" }
+        };
+        document.querySelectorAll("[data-addtpl]").forEach((btn) => btn.addEventListener("click", () => {
+            const p = ADD_PRESETS[btn.dataset.addtpl] || ADD_PRESETS["4"];
+            const spot = findNearestFreeSpot(190, 246, p.w, p.h, null);
+            if (!spot) return alert("Немає вільного місця без перетину хітбоксів!");
+            const newTbl = {
+                id: "t" + Date.now(), num: `Стіл №${state.tables.length + 1}`, zone: "Основний зал", group: p.seatsCount >= 7 ? "6" : "main45",
+                cap: p.cap, seatsCount: p.seatsCount, orient: "vert", endPos: p.endPos,
+                w: p.w, h: p.h, surfW: p.w - 46, surfH: p.h - 56, x: spot.x, y: spot.y, status: "free", orderItems: []
+            };
+            state.tables.push(newTbl); editSelectedId = newTbl.id; syncEditorFields(); renderEditor(); persistLayoutNow();
+        }));
+
+        document.getElementById("dupTableBtn").addEventListener("click", () => duplicateTable((state.tables || []).find((x) => x.id === editSelectedId)));
+        document.getElementById("delTableBtn").addEventListener("click", () => deleteTableById(editSelectedId));
+        document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+            if (!confirm("Повернути стандартні 15 столів Доміно?")) return;
+            state.tables = JSON.parse(JSON.stringify(BASE_15_TABLES)); editSelectedId = "t1"; syncEditorFields(); renderEditor(); persistLayoutNow();
+        });
         document.getElementById("saveLayoutBtn").addEventListener("click", persistLayoutNow);
 
-        /* БІГУНКИ, БРОНІ ТА КАБІНЕТ ВЛАСНИКА */
-        function renderRunnersAndBookings() {
+        /* БІГУНКИ ТА КАБІНЕТ ВЛАСНИКА */
+        function renderRunnersAndOwner() {
             document.getElementById("runnersCount").textContent = (state.runners || []).length;
             document.getElementById("runnersGrid").innerHTML = (state.runners || []).length === 0
-                ? `<p style="color:var(--muted);">Поки немає пробитих бігунків за поточну зміну.</p>`
+                ? `<p style="color:var(--muted);">Поки немає пробитих бігунків за зміну.</p>`
                 : state.runners.map((r) => `
                     <div class="info-card">
-                        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
                             <strong style="color:var(--signal);">${r.tableNum} • #${r.id}</strong>
-                            <span style="font-size:12px; color:var(--muted);">${r.time} • Фіцик: ${r.waiter}</span>
+                            <span style="font-size:12px; color:var(--muted);">${r.time} • ${r.waiter}</span>
                         </div>
-                        ${r.note ? `<div style="background:rgba(245,158,11,0.15); color:#fde68a; padding:5px 8px; border-radius:8px; font-size:12px; margin-bottom:8px;">⚠️ ${r.note}</div>` : ""}
-                        ${Object.entries(r.stations || {}).map(([st, list]) => `
-                            <div style="margin-top:6px; font-size:12.5px;">
-                                <b style="color:#a1a1aa;">${st}:</b>
-                                ${list.map((i) => `<div>• ${i.title} × <b>${i.qty}</b></div>`).join("")}
-                            </div>
-                        `).join("")}
+                        ${r.note ? `<div style="background:rgba(245,158,11,0.14); color:#fde68a; padding:4px 8px; border-radius:8px; font-size:12px; margin-bottom:6px;">⚠️ ${r.note}</div>` : ""}
+                        ${Object.entries(r.stations || {}).map(([st, list]) => `<div style="margin-top:5px; font-size:12.5px;"><b style="color:#a1a1aa;">${st}:</b>${list.map((i) => `<div>• ${i.title} × <b>${i.qty}</b></div>`).join("")}</div>`).join("")}
                     </div>
                 `).join("");
 
             document.getElementById("bookingsGrid").innerHTML = (state.onlineBookings || []).length === 0
-                ? `<p style="color:var(--muted);">Нових онлайн-замовлень із сайту поки немає.</p>`
+                ? `<p style="color:var(--muted);">Онлайн-заявок із сайту поки немає.</p>`
                 : state.onlineBookings.map((b) => `
                     <div class="info-card">
                         <strong style="color:var(--signal);">${b.tableInfo}</strong>
-                        <div style="font-size:13px; margin:4px 0;">👤 ${b.name} • <a href="tel:${b.phone}" style="color:var(--free);">${b.phone}</a></div>
-                        <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Отримано о ${b.time} • Сума: <b>${b.total} ₴</b></div>
-                        ${(b.items || []).map((i) => `<div style="font-size:12.5px;">• ${i.title} × ${i.qty}</div>`).join("")}
+                        <div style="font-size:13px; margin:4px 0;">👤 ${b.name} • ${b.phone}</div>
+                        <div style="font-size:12px; color:var(--muted);">О ${b.time} • Сума: <b>${b.total} ₴</b></div>
                     </div>
                 `).join("");
-        }
 
-        function renderOwnerDashboard() {
             const closed = state.closedChecks || [];
-            const closedSum = closed.reduce((s, c) => s + c.total, 0);
-            const openSum = (state.tables || []).reduce((s, t) => s + (t.orderItems || []).reduce((a, i) => a + i.price * i.qty, 0), 0);
-            document.getElementById("kpiClosed").textContent = closedSum + " ₴";
-            document.getElementById("kpiOpen").textContent = openSum + " ₴";
-            document.getElementById("kpiCount").textContent = closed.length;
-            document.getElementById("kpiAvg").textContent = (closed.length ? Math.round(closedSum / closed.length) : 0) + " ₴";
-
-            const waiters = (state.staff || []).filter((s) => s.role === "waiter" || closed.some((c) => c.waiter === s.name));
-            document.getElementById("waiterStatsBody").innerHTML = waiters.map((w) => {
-                const wChecks = closed.filter((c) => c.waiter === w.name);
-                const wSum = wChecks.reduce((s, c) => s + c.total, 0);
-                const wOpen = (state.tables || []).filter((t) => t.status === "occupied" && t.waiter === w.name).length;
-                return `<tr><td><b>${w.name}</b></td><td>${wChecks.length}</td><td>${wOpen}</td><td style="color:var(--signal); font-weight:700;">${wSum} ₴</td></tr>`;
+            const names = [...new Set([...(state.staff || []).map((s) => s.name), ...closed.map((c) => c.waiter)])];
+            document.getElementById("waiterStatsBody").innerHTML = names.map((n) => {
+                const wc = closed.filter((c) => c.waiter === n);
+                const cks = wc.reduce((s, x) => s + (x.cocktailsCount || 0), 0);
+                const srv = wc.reduce((s, x) => s + (x.serviceFee || 0), 0);
+                const cash = wc.filter((x) => x.payMethod === "Готівка").reduce((s, x) => s + x.total, 0);
+                const mono = wc.filter((x) => x.payMethod === "Монобанк").reduce((s, x) => s + x.total, 0);
+                const tot = wc.reduce((s, x) => s + x.total, 0);
+                return `<tr><td><b>${n}</b></td><td>${wc.length}</td><td>🍸 ${cks}</td><td>${srv} ₴</td><td>${cash} ₴</td><td style="color:#d8b4fe;">${mono} ₴</td><td><b style="color:var(--signal);">${tot} ₴</b></td></tr>`;
             }).join("");
 
             document.getElementById("staffListBody").innerHTML = (state.staff || []).map((u) => `
-                <tr>
-                    <td><b>${u.name}</b></td>
-                    <td>${u.roleLabel}</td>
-                    <td><code>${u.pin}</code></td>
-                    <td>${u.role !== "owner" ? `<button type="button" class="btn btn-red" data-delstaff="${u.id}" style="padding:3px 8px; font-size:11px;">✕</button>` : ""}</td>
-                </tr>
+                <tr><td><b>${u.name}</b></td><td>${u.roleLabel}</td><td><code>${u.pin}</code></td><td>${u.role !== "owner" ? `<button type="button" class="btn btn-red" data-delstaff="${u.id}" style="padding:2px 7px; font-size:11px;">✕</button>` : ""}</td></tr>
             `).join("");
-
             document.querySelectorAll("[data-delstaff]").forEach((b) => b.addEventListener("click", async () => {
                 const updated = state.staff.filter((s) => s.id !== b.dataset.delstaff);
                 const r = await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "save_staff", staff: updated }) });
@@ -1694,17 +1705,18 @@
             }));
         }
 
+        document.getElementById("resetShiftBtn").addEventListener("click", async () => {
+            if (!confirm("Закрити поточний день і обнулити звіти зміни?")) return;
+            const r = await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "reset_shift" }) });
+            const d = await r.json();
+            if (d.ok) { state = d.state; broadcastLocal(state); renderAll(); }
+        });
+
         document.getElementById("addStaffForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const role = document.getElementById("newStaffRole").value;
             const roleMap = { waiter: "Офіціант (Фіцик)", admin: "Адміністратор", owner: "Власник" };
-            const updated = [...(state.staff || []), {
-                id: "st-" + Date.now(),
-                name: document.getElementById("newStaffName").value.trim(),
-                role,
-                roleLabel: roleMap[role],
-                pin: document.getElementById("newStaffPin").value.trim()
-            }];
+            const updated = [...(state.staff || []), { id: "st-" + Date.now(), name: document.getElementById("newStaffName").value.trim(), role, roleLabel: roleMap[role], pin: document.getElementById("newStaffPin").value.trim() }];
             const r = await fetch("/api/poster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "save_staff", staff: updated }) });
             const d = await r.json();
             if (d.ok) { state = d.state; broadcastLocal(state); e.target.reset(); renderAll(); }
@@ -1713,12 +1725,10 @@
         function renderAll() {
             renderQuickRoles();
             renderHall();
-            if (activePaneId === "paneEditor") {
-                syncEditorFields();
-                renderEditor();
-            }
-            renderRunnersAndBookings();
-            renderOwnerDashboard();
+            renderTakeawayTab();
+            renderShiftReport();
+            if (activePaneId === "paneEditor" && !isDraggingOrEditing) { syncEditorFields(); renderEditor(); }
+            renderRunnersAndOwner();
         }
         renderAll();
     </script>
